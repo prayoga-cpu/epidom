@@ -394,7 +394,10 @@ export const SiteHeader = memo(function SiteHeader({
       {/* Right side */}
       <div className="flex items-center gap-3">
         <div className="hidden items-center gap-3 lg:flex">
-          <LangSwitcher urlDriven />
+          {/* Only the website has a page per language (/en/pricing): on the
+              store list and the profile a URL-driven switch went to a 404
+              (/en/stores), so there it switches the app's language in place. */}
+          <LangSwitcher urlDriven={variant === "landing"} />
           {showThemeToggle && <ThemeToggle />}
           {mounted && showLogin && (
             <Link
@@ -530,7 +533,7 @@ export const SiteHeader = memo(function SiteHeader({
                     )}
                   </div>
                   <div className="flex-shrink-0">
-                    <LangSwitcher dropUp urlDriven />
+                    <LangSwitcher dropUp urlDriven={variant === "landing"} />
                   </div>
                   {showThemeToggle && (
                     <div className="flex-shrink-0">

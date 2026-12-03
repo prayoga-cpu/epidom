@@ -169,8 +169,77 @@ describe("the tones themselves", () => {
     render(<FeedbackButton tone="surface" />);
     const button = screen.getByRole("button", { name: "feedback.buttonLabel" });
     expect(button.getAttribute("style") ?? "").not.toMatch(CREAM);
-    expect(button.className).toContain("text-muted-foreground");
-    // 40 px, like the theme toggle beside it.
-    expect(button.className).toContain("size-10");
+    const classes = button.className.split(/\s+/);
+    // On a phone: 40 px and muted, like the theme toggle beside it.
+    expect(classes).toEqual(expect.arrayContaining(["max-sm:size-10", "max-sm:text-muted-foreground"]));
+    // From sm (the drawer on an iPad) as in 3.54.0: 36 px in the text colour.
+    // An unprefixed size-10 or muted colour would change the iPad drawer.
+    expect(classes).toEqual(expect.arrayContaining(["h-9", "w-9", "text-foreground"]));
+    expect(classes).not.toContain("size-10");
+    expect(classes).not.toContain("text-muted-foreground");
+  });
+});
+
+/** The colour an inline style ends up with, as jsdom serialises it ("rgba(251, 249, 228, 0.55)"). */
+const alphaOf = (color: string) => {
+  const m = color.match(/rgba\([^)]*,\s*([\d.]+)\)/);
+  return m ? Number(m[1]) : 1;
+};
+
+// Each of these was measured failing in Chromium (3.54.1) and fixed; a revert
+// must fail here, not only in a browser audit.
+describe("the contrast fixes stay fixed", () => {
+  it("cream language menu: the names of the other languages are 0.55 cream, not 0.32 (2.8:1 on navy)", () => {
+    render(<LangSwitcher />);
+    fireEvent.click(screen.getByRole("button"));
+    const others = screen.getAllByRole("option").filter((o) => o.getAttribute("aria-selected") !== "true");
+    expect(others.length).toBeGreaterThan(0);
+    for (const option of others) {
+      const name = option.querySelectorAll("span")[2] as HTMLElement;
+      expect(name.style.color, option.textContent ?? "").toMatch(CREAM);
+      expect(alphaOf(name.style.color)).toBeGreaterThanOrEqual(0.55);
+    }
+  });
+
+  it("surface language menu: the tick is gold pulled toward the text colour (plain gold-600 was 2.6:1)", () => {
+    render(<LangSwitcher tone="surface" />);
+    fireEvent.click(screen.getByRole("button"));
+    const active = screen.getAllByRole("option").find((o) => o.getAttribute("aria-selected") === "true")!;
+    const tick = active.querySelector("svg path") as SVGPathElement;
+    expect(tick.getAttribute("style")).toMatch(/color-mix\(in srgb, var\(--epi-gold-600\) 60%, var\(--foreground\)\)/);
+  });
+});
+
+// The trigger and its options set `outline: none` inline, so keyboard focus had
+// no indicator at all (WCAG 2.4.7). On a phone a ring replaces it; from sm the
+// switcher stays as it was, so every new class carries the max-sm: prefix.
+describe("LangSwitcher keyboard focus and phone sizes", () => {
+  const unprefixed = (el: Element) =>
+    el.className
+      .toString()
+      .split(/\s+/)
+      .filter((c) => c && !c.startsWith("max-sm:"));
+
+  it.each(["dark", "surface"] as const)("%s tone: a focus ring on the trigger and on each option, phone only", (tone) => {
+    render(<LangSwitcher tone={tone} />);
+    const trigger = screen.getByRole("button");
+    expect(trigger.className).toContain("max-sm:focus-visible:ring-[3px]");
+    expect(unprefixed(trigger)).toEqual([]);
+    expect(trigger.getAttribute("style")).toContain("outline: none");
+    fireEvent.click(trigger);
+    for (const option of screen.getAllByRole("option")) {
+      expect(option.className).toContain("max-sm:focus-visible:ring-2");
+      expect(unprefixed(option)).toEqual([]);
+    }
+  });
+
+  it("the language codes in the menu are 12 px on a phone and 11 px from sm", () => {
+    render(<LangSwitcher tone="surface" />);
+    fireEvent.click(screen.getByRole("button"));
+    for (const option of screen.getAllByRole("option")) {
+      const code = option.querySelectorAll("span")[1] as HTMLElement;
+      expect(code.className.split(/\s+/)).toEqual(["text-[11px]", "max-sm:text-xs"]);
+      expect(code.style.fontSize).toBe("");
+    }
   });
 });

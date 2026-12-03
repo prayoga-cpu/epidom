@@ -97,6 +97,15 @@ export default function LangSwitcher({
 
   const current = LANGUAGE_OPTIONS.find((o) => o.value === locale) ?? LANGUAGE_OPTIONS[0];
 
+  // Keyboard focus: the inline `outline: none` below removes the browser's own
+  // ring, so a focused switcher showed nothing. Drawn on a phone (the menu
+  // drawer, the website's phone menu, the setup wizard); from sm the switcher
+  // is unchanged. The surface tone uses the same ring as the drawer's buttons.
+  const focusRing =
+    tone === "surface"
+      ? "max-sm:focus-visible:ring-ring/50"
+      : "max-sm:focus-visible:ring-[color:var(--epi-gold-400)]/60";
+
   const triggerStyle: React.CSSProperties = {
     display: "inline-flex",
     alignItems: "center",
@@ -130,6 +139,7 @@ export default function LangSwitcher({
     <div ref={ref} style={{ position: "relative", display: "inline-block" }} className={className}>
       <button
         onClick={() => setOpen((v) => !v)}
+        className={`max-sm:focus-visible:ring-[3px] ${focusRing}`}
         style={{
           ...triggerStyle,
           border: `1px solid ${open ? c.openBorder : c.border}`,
@@ -168,6 +178,7 @@ export default function LangSwitcher({
                 key={opt.value}
                 role="option"
                 aria-selected={active}
+                className={`max-sm:focus-visible:ring-2 max-sm:focus-visible:ring-inset ${focusRing}`}
                 onClick={() => {
                   setLocale(opt.value);
                   setOpen(false);
@@ -204,9 +215,10 @@ export default function LangSwitcher({
                 }}
               >
                 <span style={{ fontSize: 15, lineHeight: 1, flexShrink: 0 }}>{opt.flag}</span>
+                {/* 11 px from sm; 12 px on a phone, the phone standard's floor. */}
                 <span
+                  className="text-[11px] max-sm:text-xs"
                   style={{
-                    fontSize: 11,
                     fontFamily: "var(--epi-font-body)",
                     fontWeight: 700,
                     letterSpacing: "0.1em",

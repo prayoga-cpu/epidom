@@ -303,6 +303,17 @@ describe("Sidebar quick controls (phone drawer)", () => {
       expect(screen.getByTestId(id), id).toHaveAttribute("data-tone", "surface");
     }
   });
+
+  // It was a 16 px tap target (text-xs, no height); Help above it is 40 px.
+  // The drawer also opens on an iPad, where it stays as it was: max-sm: only.
+  it("the Changelog row is 40 px tall on a phone", () => {
+    renderSidebar("OPERATIONS");
+    const changelog = screen.getByRole("link", { name: /footer\.linkChangelog/ });
+    expect(changelog).toHaveAttribute("href", "/store/store-1/changelog");
+    const classes = changelog.className.split(/\s+/);
+    expect(classes).toContain("max-sm:min-h-10");
+    expect(classes.filter((c) => /^min-h-/.test(c))).toEqual([]);
+  });
 });
 
 // The Help centre is a footer link, not a rail item: every plan, never locked.

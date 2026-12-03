@@ -11,8 +11,10 @@ import { FeedbackDialog } from "./feedback-dialog";
 interface FeedbackButtonProps {
   /**
    * "topbar" (default) is cream on the navy rail and its More popover.
-   * "surface" follows the page theme, for the light (or dark) card of the phone
-   * menu drawer — the same two tones as ThemeToggle, which sits beside it.
+   * "surface" follows the page theme, for the light (or dark) card of the menu
+   * drawer — the same two tones as ThemeToggle, which sits beside it. On a phone
+   * it is 40 px and muted like that toggle; from sm (the drawer on an iPad) it
+   * keeps its 3.54.0 look, 36 px in the text colour.
    */
   tone?: "topbar" | "surface";
 }
@@ -34,7 +36,10 @@ export function FeedbackButton({ tone = "topbar" }: FeedbackButtonProps) {
             className={cn(
               "h-9 w-9 shrink-0",
               tone === "topbar" && "hover:bg-white/10",
-              tone === "surface" && "text-muted-foreground hover:text-foreground size-10"
+              // Phone classes only (max-sm:): the drawer also opens on an iPad,
+              // where this button must stay exactly as it was before 3.54.1.
+              tone === "surface" &&
+                "text-foreground hover:text-foreground sm:hover:bg-white/10 max-sm:size-10 max-sm:text-muted-foreground max-sm:hover:text-foreground"
             )}
             style={tone === "topbar" ? { color: "var(--epi-cream-50)" } : undefined}
             onClick={() => setOpen(true)}

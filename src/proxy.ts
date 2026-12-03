@@ -245,7 +245,8 @@ export default async function proxy(req: NextRequest) {
   // a redirect: some are permanent and cacheable, and must carry no cookie;
   // the page they lead to sets it.
   const isRedirect = response.status >= 300 && response.status < 400;
-  if (!req.nextUrl.pathname.startsWith("/api/") && !isRedirect) {
+  // 204: a demo session's fetch bounced by demoExit, not a page either.
+  if (!req.nextUrl.pathname.startsWith("/api/") && !isRedirect && response.status !== 204) {
     applyConsentModeCookie(req, response);
     // Where a sign-up comes from: the last referral link or sales page, and
     // the last ad's campaign tags (src/lib/attribution/cookies.ts).
@@ -287,15 +288,31 @@ const DEMO_SCOPE = ["/store/", "/@", "/api/", "/demo", "/go/", "/r/"];
  * A demo session that navigates anywhere else (register, login, the store list,
  * the website) is over: the cookie is dropped and the same URL is served signed
  * out, so "Start free" or a typed /register shows the real sign-up, never the
- * demo account. Prefetches are skipped: the app warms links from inside the
- * demo, and a warm-up must not end the visit.
+ * demo account.
+ *
+ * Only a page load ends it ("end"): the browser says `Sec-Fetch-Mode: navigate`,
+ * or sends no fetch metadata at all (an old browser: ended as before). A request
+ * the page makes itself with fetch() (`Sec-Fetch-Dest: empty`) gets "bounce":
+ * those are the App Router's prefetches and client-side navigations, and Next 16
+ * deletes `next-router-prefetch` (with the other flight headers) before this
+ * proxy runs, so a prefetch cannot be told from a click. A prefetch must not end
+ * the visit: on a desktop the rail's upgrade links (/pricing) are prefetched on
+ * the first page, which signed every desktop demo out. So both get an empty 204,
+ * which is not a Flight payload: the router drops the prefetch, and turns a click
+ * into a full page load, which comes back here as "end". Anything else (an image,
+ * a font) is left alone.
  */
-function leavesDemo(req: NextRequest, path: string): boolean {
-  if (req.method !== "GET" || req.headers.get(RSC_PREFETCH_HEADER) === "1") return false;
+function demoExit(req: NextRequest, path: string): "end" | "bounce" | null {
+  if (req.method !== "GET") return null;
   if (DEMO_SCOPE.some((prefix) => path === prefix.replace(/\/$/, "") || path.startsWith(prefix))) {
-    return false;
+    return null;
   }
-  return hasDemoSession(req);
+  if (!hasDemoSession(req)) return null;
+  const prefetch = req.headers.get(RSC_PREFETCH_HEADER) === "1";
+  const mode = req.headers.get("sec-fetch-mode");
+  if (!prefetch && (mode === null || mode === "navigate")) return "end";
+  if (prefetch || req.headers.get("sec-fetch-dest") === "empty") return "bounce";
+  return null;
 }
 
 async function routeRequest(req: NextRequest): Promise<NextResponse> {
@@ -305,7 +322,11 @@ async function routeRequest(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: DEMO_READ_ONLY.message, ...DEMO_READ_ONLY }, { status: 403 });
   }
 
-  if (leavesDemo(req, path)) {
+  const exit = demoExit(req, path);
+  if (exit === "bounce") {
+    return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
+  if (exit === "end") {
     const out = NextResponse.redirect(req.nextUrl, 307);
     expireSessionCookies(out.cookies, {
       vercelEnv: process.env.VERCEL_ENV,

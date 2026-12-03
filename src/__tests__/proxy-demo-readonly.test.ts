@@ -82,3 +82,49 @@ describe("proxy: the public demo session is read-only", () => {
     expect(res.headers.get("set-cookie") ?? "").not.toMatch(/session_token=;/);
   });
 });
+
+// Next 16 deletes `next-router-prefetch` (and the other flight headers) before
+// the proxy runs, so in a real browser a prefetch looked like a page load: on a
+// desktop the rail's upgrade links (/pricing?…) are prefetched on the first
+// page, and every desktop demo was signed out by its own prefetches (3.54.1).
+// The browser's fetch metadata survives: only a page load ends the demo.
+describe("proxy: what ends a demo visit, as a browser sends it", () => {
+  const PAGE_LOAD = { "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" };
+  // An App Router prefetch or client-side navigation: fetch() from the page.
+  const ROUTER_FETCH = { "sec-fetch-mode": "cors", "sec-fetch-dest": "empty" };
+
+  it.each(["/pricing?upgrade=true&required=OPERATIONS", "/pricing?trial=true", "/stores", "/register"])(
+    "a fetch from the page to %s keeps the session: an empty 204, which the router drops (prefetch) or turns into a page load (click)",
+    async (url) => {
+      const res = await call("GET", url, DEMO, ROUTER_FETCH);
+      expect(res.status).toBe(204);
+      expect(res.headers.get("cache-control")).toBe("no-store");
+      expect(res.headers.get("set-cookie") ?? "").not.toMatch(/session_token=;/);
+    }
+  );
+
+  it("that page load ends it: cookie cleared, same page served signed out", async () => {
+    const res = await call("GET", "/pricing?trial=true", DEMO, PAGE_LOAD);
+    expect(res.status).toBe(307);
+    const location = new URL(res.headers.get("location")!);
+    expect(`${location.pathname}${location.search}`).toBe("/pricing?trial=true");
+    expect(res.headers.get("set-cookie") ?? "").toMatch(/session_token=;/);
+  });
+
+  it("an image or a font outside the demo neither ends it nor is emptied", async () => {
+    for (const dest of ["image", "font", "style"]) {
+      const res = await call("GET", "/fonts/brand.woff2", DEMO, {
+        "sec-fetch-mode": "no-cors",
+        "sec-fetch-dest": dest,
+      });
+      expect(res.status, dest).not.toBe(204);
+      expect(res.headers.get("set-cookie") ?? "", dest).not.toMatch(/session_token=;/);
+    }
+  });
+
+  it("inside the demo, and for anyone else, a fetch is answered as usual", async () => {
+    expect((await call("GET", "/store/s1/home", DEMO, ROUTER_FETCH)).status).not.toBe(204);
+    expect((await call("GET", "/stores", "realtoken123", ROUTER_FETCH)).status).not.toBe(204);
+    expect((await call("GET", "/pricing", null, ROUTER_FETCH)).status).not.toBe(204);
+  });
+});

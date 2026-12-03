@@ -23,7 +23,9 @@ vi.mock("@/components/lang/i18n-provider", () => ({
   useI18n: () => ({ t: (key: string) => key, locale: h.locale }),
 }));
 vi.mock("@/components/lang/lang-switcher", () => ({
-  default: () => <div data-testid="lang-switcher" />,
+  default: ({ urlDriven = false }: { urlDriven?: boolean }) => (
+    <div data-testid="lang-switcher" data-url-driven={String(urlDriven)} />
+  ),
 }));
 
 import { SiteHeader } from "../site-header";
@@ -384,6 +386,48 @@ describe("SiteHeader surface", () => {
   it("the website keeps its glass bar", () => {
     render(<SiteHeader />);
     expect(bar()).not.toHaveAttribute("data-app");
+  });
+});
+
+// Only the website has a page per language (/en/pricing). A URL-driven switch
+// on the store list sent /stores to /en/stores, /id/stores, /th/stores: 404.
+describe("SiteHeader language switch", () => {
+  const switchers = () => screen.getAllByTestId("lang-switcher");
+
+  it("the website switches by URL, in the header and in the phone menu", () => {
+    render(<SiteHeader />);
+    openMobileMenu();
+    expect(switchers()).toHaveLength(2);
+    for (const s of switchers()) expect(s).toHaveAttribute("data-url-driven", "true");
+  });
+
+  it("the store list and the profile switch the app's language in place", () => {
+    h.session = SIGNED_IN;
+    h.path = "/stores";
+    render(<SiteHeader variant="authenticated" showNav showLogout showThemeToggle />);
+    openMobileMenu();
+    expect(switchers()).toHaveLength(2);
+    for (const s of switchers()) expect(s).toHaveAttribute("data-url-driven", "false");
+  });
+});
+
+// Measured on the navy phone menu in 3.54.1: « Menu » at opacity 0.4 was 3.6:1
+// and the section headings at /40 were 3.7:1.
+describe("SiteHeader phone menu legibility", () => {
+  it("« Menu » is cream at 0.6 and the section headings are cream /60", () => {
+    h.locale = "en";
+    render(<SiteHeader />);
+    const dialog = openMobileMenu();
+    const sheet = within(dialog);
+    expect(sheet.getByText("common.nav.menu").style.opacity).toBe("0.6");
+    fireEvent.click(sheet.getByRole("button", { name: "common.nav.resources" }));
+    const headings = [...dialog.querySelectorAll("p")].filter((p) =>
+      p.className.includes("uppercase")
+    );
+    expect(headings.length).toBeGreaterThan(0);
+    for (const heading of headings) {
+      expect(heading.className).toContain("text-[var(--epi-cream-50)]/60");
+    }
   });
 });
 

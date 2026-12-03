@@ -300,9 +300,11 @@ function MobileSidebar({ navigation }: { navigation: NavSection[] }) {
               <span>{t("nav.help")}</span>
             </Link>
           )}
+          {/* 40 px tall on a phone, like Help above it (it was a 16 px tap
+              target); from sm, as before. */}
           <Link
             href={storeId ? `/store/${storeId}/changelog` : "/changelog"}
-            className="text-muted-foreground hover:text-foreground flex items-center justify-between gap-2 text-xs transition-colors"
+            className="text-muted-foreground hover:text-foreground flex items-center justify-between gap-2 text-xs transition-colors max-sm:min-h-10"
           >
             <span>{t("footer.linkChangelog")}</span>
             <span className="font-medium">{`v${APP_VERSION}`}</span>
