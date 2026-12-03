@@ -34,8 +34,11 @@ export function FilterBar({
   className,
 }: FilterBarProps) {
   return (
-    <div className={cn("flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center", className)}>
-      <div className="relative min-w-[200px] flex-1">
+    <div className={cn(
+        "grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:flex-wrap sm:items-center",
+        className
+      )}>
+      <div className="relative col-span-2 min-w-[200px] flex-1 sm:col-span-1">
         <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
         <Input
           value={searchValue}
@@ -46,7 +49,7 @@ export function FilterBar({
       </div>
       {children}
       {hasActiveFilters && (
-        <Button variant="ghost" size="sm" onClick={onClearFilters} className="shrink-0">
+        <Button variant="ghost" size="sm" onClick={onClearFilters} className="col-span-2 shrink-0 sm:col-span-1">
           <X className="mr-1 h-4 w-4" />
           {clearLabel}
         </Button>

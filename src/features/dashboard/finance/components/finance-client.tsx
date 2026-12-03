@@ -177,11 +177,11 @@ function KpiCard({
   return (
     <Card>
       <CardHeader className="pb-1">
-        <CardTitle className="text-muted-foreground text-sm font-medium">{label}</CardTitle>
+        <CardTitle className="text-muted-foreground text-xs font-medium sm:text-sm">{label}</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap items-baseline gap-x-2">
-          <p className={`text-2xl font-bold tabular-nums ${valueClassName ?? ""}`}>{value}</p>
+          <p className={`text-lg font-bold tabular-nums break-words sm:text-2xl ${valueClassName ?? ""}`}>{value}</p>
           {delta}
         </div>
         {sub && <div className="text-muted-foreground mt-0.5 space-y-0.5 text-xs">{sub}</div>}
@@ -1522,9 +1522,9 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
       <ClaudeConnectorPromo surface="finance" storeId={storeId} />
 
       {/* Filters */}
-      <div className="flex flex-wrap gap-4">
+      <div className="grid grid-cols-2 gap-x-2 gap-y-2 sm:flex sm:flex-wrap sm:gap-4">
         <div className="space-y-1">
-          <Label htmlFor="finance-date-range">{t("common.datePicker.dateRange")}</Label>
+          <Label htmlFor="finance-date-range" className="text-xs sm:text-sm">{t("common.datePicker.dateRange")}</Label>
           {/* While a shift drives the range, from/to hold full ISO datetimes
               that a <input type="date"> can't represent — show the resolved
               window as read-only text instead of feeding it a value it would
@@ -1543,7 +1543,7 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
           )}
         </div>
         <div className="space-y-1">
-          <Label>{t("pages.financeShiftSession")}</Label>
+          <Label className="text-xs sm:text-sm">{t("pages.financeShiftSession")}</Label>
           <Select value={shiftId} onValueChange={setShiftId}>
             <SelectTrigger className="w-full sm:w-64">
               <SelectValue placeholder={t("filters.allShifts")} />
@@ -1563,9 +1563,9 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
           </Select>
         </div>
         <div className="space-y-1">
-          <Label>{t("pages.financeStaff")}</Label>
+          <Label className="text-xs sm:text-sm">{t("pages.financeStaff")}</Label>
           <Select value={staffId} onValueChange={setStaffId}>
-            <SelectTrigger className="w-44">
+            <SelectTrigger className="w-full sm:w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -1582,9 +1582,9 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
           </Select>
         </div>
         <div className="space-y-1">
-          <Label>{t("pages.financeCategory")}</Label>
+          <Label className="text-xs sm:text-sm">{t("pages.financeCategory")}</Label>
           <Select value={categoryId} onValueChange={setCategoryId}>
-            <SelectTrigger className="w-44">
+            <SelectTrigger className="w-full sm:w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -1599,9 +1599,9 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
           </Select>
         </div>
         <div className="space-y-1">
-          <Label>{t("common.department")}</Label>
+          <Label className="text-xs sm:text-sm">{t("common.department")}</Label>
           <Select value={department} onValueChange={setDepartment}>
-            <SelectTrigger className="w-44">
+            <SelectTrigger className="w-full sm:w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -1618,9 +1618,9 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
           </Select>
         </div>
         <div className="space-y-1">
-          <Label>{t("pages.financeChannel")}</Label>
+          <Label className="text-xs sm:text-sm">{t("pages.financeChannel")}</Label>
           <Select value={channel} onValueChange={setChannel}>
-            <SelectTrigger className="w-44">
+            <SelectTrigger className="w-full sm:w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -1634,9 +1634,9 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
           </Select>
         </div>
         <div className="space-y-1">
-          <Label>{t("pages.financePaymentMethod")}</Label>
+          <Label className="text-xs sm:text-sm">{t("pages.financePaymentMethod")}</Label>
           <Select value={paymentMethod} onValueChange={setPaymentMethod}>
-            <SelectTrigger className="w-44">
+            <SelectTrigger className="w-full sm:w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -1655,13 +1655,13 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
             comparison anyway. Hidden rather than silently producing a NaN
             range. */}
         {shiftId === ALL && (
-          <div className="flex items-end gap-2 pb-1.5">
+          <div className="col-span-2 flex items-end gap-2 pb-1.5 sm:col-span-1">
             <Switch
               id="finance-compare-previous"
               checked={comparePrevious}
               onCheckedChange={setComparePrevious}
             />
-            <Label htmlFor="finance-compare-previous" className="cursor-pointer font-normal">
+            <Label htmlFor="finance-compare-previous" className="cursor-pointer text-xs font-normal sm:text-sm">
               {t("pages.financeComparePrevious")}
             </Label>
           </div>
@@ -1678,7 +1678,7 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
       {/* KPI cards — the P&L's headline lines, in statement order */}
       {scopeNote("pl")}
       {summary.isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-[108px] w-full" />
           ))}
@@ -1694,7 +1694,7 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
           />
         </div>
       ) : s ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
           <KpiCard
             label={t("pages.financeRevenue")}
             value={formatOrderPrice(s.revenue)}

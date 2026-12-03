@@ -96,14 +96,14 @@ export function AlertsTable({ alerts, storeId, onViewDetails }: AlertsTableProps
   };
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-3 sm:space-y-6">
       {alertsBySupplier.map((supplierGroup, idx) => (
         <div
           key={idx}
-          className="bg-card relative z-0 rounded-xl border p-4 shadow-md transition-shadow hover:z-10 hover:shadow-lg sm:p-5"
+          className="bg-card relative z-0 rounded-xl border p-3 shadow-md transition-shadow hover:z-10 hover:shadow-lg sm:p-5"
         >
           {/* Supplier Header */}
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <div className="mb-2 flex flex-row items-center justify-between gap-2 sm:mb-4 sm:gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
               <p
                 className={onViewDetails ? "cursor-pointer truncate text-base font-semibold" : "truncate text-base font-semibold"}
@@ -118,10 +118,10 @@ export function AlertsTable({ alerts, storeId, onViewDetails }: AlertsTableProps
           </div>
 
           {/* Materials Table with Progress Bars */}
-          <div className="-mx-4 overflow-x-auto sm:mx-0">
-            <div className="min-w-[580px] px-4 sm:px-0">
+          <div className="overflow-x-auto">
+            <div className="sm:min-w-[580px]">
               <div className="overflow-hidden rounded-lg border shadow-sm">
-                <div className="from-foreground/90 to-foreground/80 text-background flex bg-gradient-to-r px-4 py-3 text-xs font-bold">
+                <div className="from-foreground/90 to-foreground/80 text-background hidden bg-gradient-to-r px-4 py-3 text-xs font-bold sm:flex">
                   <div className="w-2/6">{t("alerts.table.material")}</div>
                   <div className="w-2/6 text-center">{t("alerts.table.stockLevel")}</div>
                   <div className="w-1/6 text-center">{t("alerts.table.currentStock")}</div>
@@ -131,22 +131,23 @@ export function AlertsTable({ alerts, storeId, onViewDetails }: AlertsTableProps
                   {supplierGroup.items.map((alert) => (
                     <li
                       key={alert.id}
-                      className="hover:bg-muted/30 flex items-center px-4 py-3 text-sm transition-colors"
+                      className="hover:bg-muted/30 px-3 py-2 text-sm transition-colors max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:gap-x-3 max-sm:gap-y-1 sm:flex sm:items-center sm:px-4 sm:py-3"
                     >
-                      <div className="w-2/6 font-medium">
+                      <div className="font-medium sm:w-2/6">
                         {alert.materialName}
                         <span className="text-muted-foreground ml-2 text-xs">({alert.materialSku})</span>
                       </div>
-                      <div className="w-2/6 px-3">
+                      <div className="max-sm:col-start-1 max-sm:row-start-2 sm:w-2/6 sm:px-3">
                         <Progress
                           value={Math.min(alert.stockPercentage, 100)}
                           className="bg-muted h-2 [&>div]:bg-red-600"
                         />
                       </div>
-                      <div className="w-1/6 text-center font-semibold text-red-600 dark:text-red-400">
+                      <div className="font-semibold text-red-600 max-sm:col-start-2 max-sm:row-start-1 max-sm:text-right sm:w-1/6 sm:text-center dark:text-red-400">
                         {Number(alert.currentStock)} {alert.unit}
                       </div>
-                      <div className="w-1/6 text-center font-semibold text-emerald-600 dark:text-emerald-400">
+                      <div className="font-semibold text-emerald-600 max-sm:col-start-2 max-sm:row-start-2 max-sm:text-right max-sm:text-xs sm:w-1/6 sm:text-center dark:text-emerald-400">
+                        <span className="text-muted-foreground font-normal sm:hidden">{t("alerts.table.minStock")} </span>
                         {Number(alert.minStock)} {alert.unit}
                       </div>
                     </li>
@@ -158,7 +159,7 @@ export function AlertsTable({ alerts, storeId, onViewDetails }: AlertsTableProps
 
           {/* Action Buttons — deep-link into Management's Stock tab, where
               reordering/refilling now lives. */}
-          <div className="mt-4 flex flex-wrap justify-end gap-2">
+          <div className="mt-3 flex flex-wrap justify-end gap-2 sm:mt-4">
             {supplierGroup.supplier.id === "no-supplier" ? (
               <Button variant="outline" size="sm" disabled>
                 {t("alerts.actions.noSupplier")}
@@ -188,7 +189,7 @@ export function AlertsTable({ alerts, storeId, onViewDetails }: AlertsTableProps
           </div>
 
           {/* Date Footer */}
-          <div className="mt-3 text-right">
+          <div className="mt-2 text-right sm:mt-3">
             <span className="text-muted-foreground text-xs">
               {formatDate(supplierGroup.items[0].createdAt)}
             </span>

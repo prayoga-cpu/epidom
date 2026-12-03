@@ -24,7 +24,7 @@ export function BatchFlowDiagram() {
   };
 
   return (
-    <figure className="m-0 w-full">
+    <figure className="m-0 w-full min-w-0">
       {/* Wide but scrollable rather than squashed: below ~420px the three
           stages would compress into illegibility, so the figure scrolls
           inside its own container and the page never moves sideways. */}

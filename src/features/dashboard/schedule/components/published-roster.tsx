@@ -120,7 +120,7 @@ export function PublishedRoster({
     pending && (roster.fetchStatus === "paused" || imagesQuery.fetchStatus === "paused");
 
   return (
-    <div className="space-y-4 p-4 sm:p-6">
+    <div className="space-y-3 p-1 sm:space-y-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-2">
         <Button
           size="icon"

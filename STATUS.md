@@ -1,5 +1,20 @@
 # STATUS.md
 
+## 3.54.0 — List density below sm: Customers rows, Finance/Stock filters, Alerts, Staff (2026-12-03)
+
+Follow-up to 3.53.0 (owner approved). Phone only; every change is a phone class beside an `sm:` class, or `max-sm:`.
+
+- [x] **Customers**: below `sm` one compact row per customer (`usePhone`, `src/hooks/use-phone.ts`), the 720 px table from `sm`. A structural switch rather than a CSS hide, because rendering both doubles every text node and 22 tests look text up. The three totals are one row (`grid-cols-3`).
+- [x] **Primitives**: `StatCard` value `text-xl sm:text-2xl`, label `text-xs sm:text-sm`; `FilterBar` is a 2-column grid on a phone (search and Clear span both).
+- [x] **Finance**: filters two columns, labels `text-xs`, triggers `w-full sm:w-44`; KPI tiles two columns, value `text-lg sm:text-2xl`. Scroll height of the page at 390 px: 1992 to 1448 px.
+- [x] **Stock** (`edit-stock`): Record Waste / Import CSV / Export are one 3-column row on a phone (stacked at `sm` as before).
+- [x] **Alerts**: the 580 px table showed only two columns on a phone; each item is two lines below `sm` (name and current stock, bar and minimum).
+- [x] **Staff**: usernames were `text-[8px]` (below the 12 px floor), now `text-xs`; the empty « — » is hidden on a phone; tighter spacing. Schedule, My schedule, Published roster, My pay: `p-1` on a phone. Shifts: labels `text-xs`.
+- [x] **Production** (off state): the page was wider than a phone and clipped its text (`min-w-0` on the card and the figure).
+- [ ] **POS / cashier surfaces untouched on purpose.** Orders live in the POS history (cashier), so they were not changed.
+- [ ] Not done: Shifts and Schedule keep their wide tables / week grid (they scroll sideways by design); Staff keeps its two stacked buttons per member; the Stock and Finance detail tabs and dialogs were not reviewed.
+- Operator to-do: none.
+
 ## 3.53.0 — Phone density (Instagram proportions) + a top bar that hides on scroll (2026-12-03)
 
 Owner's rule of 2026-12-03 (`~/.claude/MOBILE-UI.md`), phone only (below `sm`, 640 px); iPad and desktop are pixel-identical by construction (every change is an unprefixed phone class beside an `sm:` class that restores the old size).

@@ -9,6 +9,12 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.54.0] - 2026-12-03 · ux
+
+- **Lists and filters are tighter on a phone.** Customers now shows one compact row per customer (name and spend, then contact, visits and last visit) instead of a wide table that scrolled sideways, and its three totals share one row. Finance puts its filters in two columns with small labels and its figures in two columns, so the first screen holds a third less scrolling before the first number. Stock lines its Search, filters and its three action buttons in rows rather than six full-width bars. Alerts shows each low-stock item on two lines (name and level, then the bar and the minimum) instead of a table cut off at the right edge. Staff members, the schedule and Shifts lose their extra padding and spacing, and usernames are readable instead of 8 px.
+- **A fix on the way.** Production's "turn it on" page was wider than a phone, so its text was cut at both edges; it now fits.
+- Tablets (iPad included) and desktop are unchanged.
+
 ## [3.53.0] - 2026-12-03 · ux
 
 - **Phone screens are tighter, in the proportions of Instagram.** On a phone, page titles are now 20 px and semibold instead of 24 to 36 px bold, so the first screen of Home, Customers, Staff, Finance, Alerts, Schedule, Shifts, Billing, the stores list and the checkout result shows more and shouts less. From a tablet up (iPad included) every title keeps exactly the size it had.

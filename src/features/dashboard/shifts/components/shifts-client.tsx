@@ -175,7 +175,7 @@ export function ShiftsClient({
 
       <div className="flex flex-wrap items-start gap-4">
         <div className="space-y-1">
-          <Label htmlFor="shifts-date-range">{t("common.datePicker.dateRange")}</Label>
+          <Label htmlFor="shifts-date-range" className="text-xs sm:text-sm">{t("common.datePicker.dateRange")}</Label>
           <DateRangeField
             id="shifts-date-range"
             from={from}
@@ -187,7 +187,7 @@ export function ShiftsClient({
           />
         </div>
         <div className="space-y-1">
-          <Label>{t("pages.attendanceFilterStaff")}</Label>
+          <Label className="text-xs sm:text-sm">{t("pages.attendanceFilterStaff")}</Label>
           <Select value={staffId} onValueChange={setStaffId}>
             <SelectTrigger className="w-48">
               <SelectValue />

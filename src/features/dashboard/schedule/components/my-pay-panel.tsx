@@ -57,7 +57,7 @@ export function MyPayPanel({ storeId }: { storeId: string }) {
   const currency = data?.currency ?? "IDR";
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-4 p-4 sm:p-6">
+    <div className="mx-auto w-full max-w-xl space-y-3 p-1 sm:space-y-4 sm:p-6">
       <div className="flex items-center justify-between gap-2">
         <Button
           type="button"
