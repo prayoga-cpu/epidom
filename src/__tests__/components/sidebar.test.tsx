@@ -14,7 +14,23 @@ vi.mock("@/features/dashboard/shared/hooks/use-current-store", () => ({
 vi.mock("@/features/dashboard/shared/store-switcher", () => ({
   StoreSwitcher: () => null,
 }));
-vi.mock("@/components/lang/lang-switcher", () => ({ default: () => null }));
+// Probes that show which tone each quick control was given (the drawer is a
+// light card in light mode; the default tones are cream for the navy bars).
+vi.mock("@/components/lang/lang-switcher", () => ({
+  default: ({ tone = "dark" }: { tone?: string }) => (
+    <span data-testid="lang-switcher" data-tone={tone} />
+  ),
+}));
+vi.mock("@/features/dashboard/shared/theme-toggle", () => ({
+  ThemeToggle: ({ tone = "topbar" }: { tone?: string }) => (
+    <span data-testid="theme-toggle" data-tone={tone} />
+  ),
+}));
+vi.mock("@/features/dashboard/feedback/components/feedback-button", () => ({
+  FeedbackButton: ({ tone = "topbar" }: { tone?: string }) => (
+    <span data-testid="feedback-button" data-tone={tone} />
+  ),
+}));
 // The drawer's install / offline footer needs providers this test does not mount.
 vi.mock("@/features/dashboard/shared/pwa-install-dialog", () => ({
   OfflineSyncTrigger: () => null,
@@ -275,6 +291,17 @@ describe("Sidebar grouping (phone drawer)", () => {
     expect(hrefs()).toContain("/store/store-1/management");
     // The category strip steps aside while searching.
     expect(screen.queryByRole("button", { name: "nav.sections.general" })).toBeNull();
+  });
+});
+
+// 3.54.1: the owner could not see the drawer's language switcher. It rendered
+// in its default cream-on-navy tone on the drawer's white card.
+describe("Sidebar quick controls (phone drawer)", () => {
+  it("renders language, theme and feedback in the card's own tone, never the navy-bar cream", () => {
+    renderSidebar("OPERATIONS");
+    for (const id of ["lang-switcher", "theme-toggle", "feedback-button"]) {
+      expect(screen.getByTestId(id), id).toHaveAttribute("data-tone", "surface");
+    }
   });
 });
 

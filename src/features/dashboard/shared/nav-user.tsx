@@ -100,7 +100,7 @@ function RoleBadge({ actingAsStaff }: { actingAsStaff: boolean }) {
       {t("nav.staff")}
     </span>
   ) : (
-    <span className="shrink-0 rounded-full border border-violet-400/40 bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-violet-600 uppercase">
+    <span className="shrink-0 rounded-full border border-violet-400/40 bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-violet-600 uppercase dark:text-violet-300">
       Beta
     </span>
   );
@@ -304,8 +304,9 @@ function DrawerAction({
       className={cn(
         "flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors active:scale-[0.98]",
         tone === "default" && "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
-        tone === "danger" && "text-red-500 hover:bg-red-500/10",
-        tone === "admin" && "text-red-500 hover:bg-red-500/10",
+        // red-600 in light mode: red-500 on the white drawer is 3.8:1.
+        tone === "danger" && "text-red-600 hover:bg-red-500/10 dark:text-red-500",
+        tone === "admin" && "text-red-600 hover:bg-red-500/10 dark:text-red-500",
         tone === "revenue" && "text-emerald-600 hover:bg-emerald-500/10 dark:text-emerald-400",
         tone === "partner" && "text-amber-600 hover:bg-amber-500/10 dark:text-amber-400"
       )}

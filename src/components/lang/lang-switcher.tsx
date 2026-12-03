@@ -25,10 +25,12 @@ export default function LangSwitcher({
   dropUp?: boolean;
   urlDriven?: boolean;
   /**
-   * "dark" (default) is the cream-on-navy look for the dark marketing/app
-   * topbars. "surface" follows the page theme (light or dark) through the
-   * design tokens, for pages that sit on the normal background such as the
-   * setup wizard.
+   * "dark" (default) is the cream-on-navy look for the navy bars: the website
+   * header, the phone/tablet top bar and the desktop rail. "surface" follows the
+   * page theme (light or dark) through the design tokens, for anything on a
+   * normal background or card, such as the setup wizard and the phone menu
+   * drawer. `control-tones.test.tsx` fails when a default-toned one is
+   * rendered anywhere else.
    */
   tone?: "dark" | "surface";
 }) {
@@ -50,7 +52,9 @@ export default function LangSwitcher({
           shortActive: "var(--foreground)",
           label: "var(--muted-foreground)",
           labelActive: "var(--foreground)",
-          check: "var(--epi-gold-600)",
+          // Gold pulled toward the text colour: plain gold-600 was 2.6:1 on the
+          // active row in light mode; this is dark gold there, pale gold in dark.
+          check: "color-mix(in srgb, var(--epi-gold-600) 60%, var(--foreground))",
         }
       : {
           border: "rgba(255,255,255,0.12)",
@@ -66,7 +70,8 @@ export default function LangSwitcher({
           hoverBg: "rgba(255,255,255,0.05)",
           short: "rgba(251,249,228,0.55)",
           shortActive: "var(--epi-gold-400)",
-          label: "rgba(251,249,228,0.32)",
+          // 0.55 like the codes beside them: at 0.32 the language names were 2.8:1 on the navy menu.
+          label: "rgba(251,249,228,0.55)",
           labelActive: "var(--epi-cream-100)",
           check: "var(--epi-gold-400)",
         };
@@ -232,7 +237,7 @@ export default function LangSwitcher({
                   >
                     <path
                       d="M2 5.5l2.5 2.5 4.5-5"
-                      stroke={c.check}
+                      style={{ stroke: c.check }}
                       strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"

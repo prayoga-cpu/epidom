@@ -9,6 +9,13 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.54.1] - 2026-12-03 · fix
+
+- **The language button in the phone menu can be seen again.** In light mode, the menu that opens from the top right of the dashboard drew the language button (the globe and « EN ») in cream on a white card, so it was invisible. It now takes the menu's own colours, in light and in dark mode, and so do the light/dark switch and the bug-report button beside it. It had looked like this since the website redesign in May.
+- **Every language in the language list is readable.** In the list that opens from the top bar, the desktop sidebar and the website, the languages you were not using (Français, Indonesia, ไทย…) were a faint grey on navy. They are now as clear as their codes. In the phone menu and the setup wizard, the tick beside your language is a deeper gold, so it shows on the light background.
+- **The store list and the profile page in light mode.** Their top bar was a see-through navy that turned grey on a light page, so the language button, the light/dark switch and the logo were hard to read. It is solid navy in light mode now. Dark mode and the website are unchanged.
+- **Small readability fixes in the phone menus.** « Log Out » (and « Admin Panel ») is a deeper red in light mode, and the « Beta » badge can be read in dark mode. In the website's phone menu, the « Menu » heading and the section headings are brighter.
+
 ## [3.54.0] - 2026-12-03 · ux
 
 - **Lists and filters are tighter on a phone.** Customers now shows one compact row per customer (name and spend, then contact, visits and last visit) instead of a wide table that scrolled sideways, and its three totals share one row. Finance puts its filters in two columns with small labels and its figures in two columns, so the first screen holds a third less scrolling before the first number. Stock lines its Search, filters and its three action buttons in rows rather than six full-width bars. Alerts shows each low-stock item on two lines (name and level, then the bar and the minimum) instead of a table cut off at the right edge. Staff members, the schedule and Shifts lose their extra padding and spacing, and usernames are readable instead of 8 px.

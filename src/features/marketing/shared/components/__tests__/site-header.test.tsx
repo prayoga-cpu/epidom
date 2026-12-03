@@ -368,6 +368,25 @@ describe("SiteHeader dropdown menus", () => {
   });
 });
 
+// The store list and the profile follow the light / dark theme; the website is
+// always dark. globals.css makes the app pages' bar solid navy in light mode
+// (`:root:not(.dark) .epi-floating-nav[data-app]`), where the glass turned grey
+// under the cream language switcher, theme toggle and logo (about 2:1).
+describe("SiteHeader surface", () => {
+  const bar = () => screen.getByRole("navigation", { name: "common.nav.mainHeader" });
+
+  it("an app page (store list, profile) marks its bar as an app bar", () => {
+    h.session = SIGNED_IN;
+    render(<SiteHeader variant="authenticated" showLogout showThemeToggle />);
+    expect(bar()).toHaveAttribute("data-app");
+  });
+
+  it("the website keeps its glass bar", () => {
+    render(<SiteHeader />);
+    expect(bar()).not.toHaveAttribute("data-app");
+  });
+});
+
 describe("resolveMenu", () => {
   it("leaves out a landing page that has no version in the visitor's language, and an emptied section", async () => {
     const { resolveMenu } = await import("../../lib/landing-nav");
