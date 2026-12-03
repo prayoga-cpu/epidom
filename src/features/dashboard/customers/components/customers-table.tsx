@@ -5,6 +5,7 @@ import { useI18n } from "@/components/lang/i18n-provider";
 import { useCurrency } from "@/components/providers/currency-provider";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { usePhone } from "@/hooks/use-phone";
 import {
   Table,
   TableBody,
@@ -95,6 +96,7 @@ export function CustomersTable({
   const { t } = useI18n();
   const { currency, formatPrice: rawFormatPrice } = useCurrency();
   const fmt = useCustomerFormatters();
+  const phone = usePhone();
 
   // lifetimeSpend is a LITERAL amount in the store's display currency (Order.total
   // is stored that way). Passing `currency` as the second argument is what stops
@@ -104,62 +106,97 @@ export function CustomersTable({
 
   return (
     <div className="space-y-3">
-      <ScrollFrame>
-        <Table>
-          <ColumnHeaders loyaltyEnabled={loyaltyEnabled} />
-          <TableBody>
-            {customers.map((customer) => {
-              // Phone first: it is what a cashier searches by and what is unique.
-              const contact = [customer.phone, customer.email].filter(Boolean).join(" · ");
-              return (
-                <TableRow
-                  key={customer.id}
-                  className="cursor-pointer"
+      {/* Phone: a compact row per customer — name and spend on the first line,
+          contact and visits on the second — instead of a 720 px table that
+          shows two columns and scrolls sideways. From sm the table is unchanged. */}
+      {phone ? (
+        <ul className="divide-border -mx-2 divide-y border-y">
+          {customers.map((customer) => {
+            const contact = [customer.phone, customer.email].filter(Boolean).join(" · ");
+            return (
+              <li key={customer.id}>
+                <button
+                  type="button"
                   onClick={() => onSelect(customer)}
+                  className="focus-visible:ring-ring hover:bg-muted/40 flex min-h-12 w-full flex-col justify-center gap-0.5 px-2 py-1.5 text-left focus-visible:ring-2 focus-visible:outline-none"
                 >
-                  <TableCell className="px-4 py-2">
-                    {/* A real button, always visible: the row click is a
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="min-w-0 truncate text-sm font-semibold">{customer.name}</span>
+                    <span className="shrink-0 text-sm tabular-nums">
+                      {formatPrice(customer.lifetimeSpend)}
+                    </span>
+                  </span>
+                  <span className="text-muted-foreground flex items-baseline justify-between gap-2 text-xs">
+                    <span className="min-w-0 truncate">
+                      {contact || fmt.date(customer.createdAt)}
+                    </span>
+                    <span className="shrink-0 tabular-nums">
+                      {fmt.number(customer.orderCount)} · {fmt.date(customer.lastOrderAt)}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <ScrollFrame>
+          <Table>
+            <ColumnHeaders loyaltyEnabled={loyaltyEnabled} />
+            <TableBody>
+              {customers.map((customer) => {
+                // Phone first: it is what a cashier searches by and what is unique.
+                const contact = [customer.phone, customer.email].filter(Boolean).join(" · ");
+                return (
+                  <TableRow
+                    key={customer.id}
+                    className="cursor-pointer"
+                    onClick={() => onSelect(customer)}
+                  >
+                    <TableCell className="px-4 py-2">
+                      {/* A real button, always visible: the row click is a
                         convenience, never the only way in (keyboard, touch). */}
-                    <button
-                      type="button"
-                      className="focus-visible:ring-ring flex min-h-10 max-w-64 min-w-0 flex-col items-start justify-center rounded-sm text-left focus-visible:ring-2 focus-visible:outline-none"
-                    >
-                      <span className="max-w-full truncate font-medium">{customer.name}</span>
-                      {contact && (
-                        <span className="text-muted-foreground max-w-full truncate text-xs">
-                          {contact}
-                        </span>
-                      )}
-                    </button>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground px-4 py-2">
-                    {fmt.date(customer.createdAt)}
-                  </TableCell>
-                  {loyaltyEnabled && (
-                    <>
-                      <TableCell className="text-muted-foreground px-4 py-2">
-                        {fmt.date(customer.memberSince)}
-                      </TableCell>
-                      <TableCell className="px-4 py-2 text-right tabular-nums">
-                        {fmt.number(customer.points)}
-                      </TableCell>
-                    </>
-                  )}
-                  <TableCell className="px-4 py-2 text-right tabular-nums">
-                    {formatPrice(customer.lifetimeSpend)}
-                  </TableCell>
-                  <TableCell className="px-4 py-2 text-right tabular-nums">
-                    {fmt.number(customer.orderCount)}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground px-4 py-2">
-                    {fmt.date(customer.lastOrderAt)}
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </ScrollFrame>
+                      <button
+                        type="button"
+                        className="focus-visible:ring-ring flex min-h-10 max-w-64 min-w-0 flex-col items-start justify-center rounded-sm text-left focus-visible:ring-2 focus-visible:outline-none"
+                      >
+                        <span className="max-w-full truncate font-medium">{customer.name}</span>
+                        {contact && (
+                          <span className="text-muted-foreground max-w-full truncate text-xs">
+                            {contact}
+                          </span>
+                        )}
+                      </button>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground px-4 py-2">
+                      {fmt.date(customer.createdAt)}
+                    </TableCell>
+                    {loyaltyEnabled && (
+                      <>
+                        <TableCell className="text-muted-foreground px-4 py-2">
+                          {fmt.date(customer.memberSince)}
+                        </TableCell>
+                        <TableCell className="px-4 py-2 text-right tabular-nums">
+                          {fmt.number(customer.points)}
+                        </TableCell>
+                      </>
+                    )}
+                    <TableCell className="px-4 py-2 text-right tabular-nums">
+                      {formatPrice(customer.lifetimeSpend)}
+                    </TableCell>
+                    <TableCell className="px-4 py-2 text-right tabular-nums">
+                      {fmt.number(customer.orderCount)}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground px-4 py-2">
+                      {fmt.date(customer.lastOrderAt)}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </ScrollFrame>
+      )}
 
       {hasMore && (
         <div className="flex justify-center">

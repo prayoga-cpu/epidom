@@ -549,7 +549,7 @@ export function StaffClient({
           ID-based"). The hint line makes that existing behavior explicit
           rather than implicit, so it isn't mistaken for a regular staff row
           that merely happens to carry the OWNER role (e.g. a seeded one). */}
-      <div className="bg-muted/30 flex items-center gap-3 rounded-lg border px-4 py-3">
+      <div className="bg-muted/30 flex items-center gap-3 rounded-lg border px-3 py-2 sm:px-4 sm:py-3">
         <Crown className="h-4 w-4 shrink-0 text-amber-500" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">{currentUserName}</p>
@@ -562,7 +562,7 @@ export function StaffClient({
       </div>
 
       {/* Mobile/Tablet: Card Layout */}
-      <div className="space-y-3 lg:hidden">
+      <div className="space-y-0 sm:space-y-3 lg:hidden">
         {isLoading ? (
           <p className="text-muted-foreground py-8 text-center text-sm">{t("common.loading")}</p>
         ) : staff.length === 0 ? (
@@ -574,17 +574,17 @@ export function StaffClient({
           staff.map((member) => (
             <div
               key={member.id}
-              className="sm:bg-muted/50 space-y-2 border-b p-2 sm:space-y-3 sm:rounded-lg sm:border sm:p-4"
+              className="sm:bg-muted/50 space-y-1.5 border-b p-2 sm:space-y-3 sm:rounded-lg sm:border sm:p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{member.name}</p>
                   {member.username ? (
-                    <span className="text-muted-foreground mt-0.5 flex items-center gap-1 text-[8px] sm:text-xs">
+                    <span className="text-muted-foreground mt-0.5 flex items-center gap-1 text-xs">
                       @{member.username}
                     </span>
                   ) : (
-                    <span className="text-muted-foreground/50 text-[8px] sm:text-xs">—</span>
+                    <span className="text-muted-foreground/50 hidden text-xs sm:inline">—</span>
                   )}
                 </div>
                 <Badge variant="secondary">{displayRoleLabel(member)}</Badge>

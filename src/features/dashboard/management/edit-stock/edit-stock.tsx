@@ -512,11 +512,11 @@ export function EditStockCard() {
             </Select>
           </FilterBar>
 
-          <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row">
+          <div className="flex w-full flex-col gap-2 max-sm:grid max-sm:grid-cols-3 md:w-auto md:flex-row">
             <Button
               variant="outline"
               size="sm"
-              className="w-full md:w-auto"
+              className="w-full max-sm:px-2 max-sm:text-xs md:w-auto"
               onClick={() => openWaste()}
             >
               <Trash2 className="mr-1 hidden h-4 w-4 sm:inline" />
@@ -529,7 +529,7 @@ export function EditStockCard() {
                   size="sm"
                   onClick={handleCSVImport}
                   disabled={!advancedReportsAccess}
-                  className="w-full md:w-auto"
+                  className="w-full max-sm:px-2 max-sm:text-xs md:w-auto"
                 >
                   <Upload className="mr-1 hidden h-4 w-4 sm:inline" />
                   {t("management.editStock.importCSV")}
@@ -549,7 +549,7 @@ export function EditStockCard() {
                     filename="stock-inventory"
                     size="sm"
                     disabled={!advancedReportsAccess}
-                    className="w-full md:w-auto"
+                    className="w-full max-sm:px-2 max-sm:text-xs md:w-auto"
                   />
                 </div>
               </TooltipTrigger>

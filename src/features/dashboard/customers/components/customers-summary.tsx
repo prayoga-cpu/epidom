@@ -46,7 +46,7 @@ export function CustomersSummary({
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-hidden="true">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3" aria-hidden="true">
         <TileSkeleton />
         <TileSkeleton />
         <TileSkeleton />
@@ -56,7 +56,7 @@ export function CustomersSummary({
 
   if (loyaltyEnabled && summary) {
     return (
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <StatCard label={t("customers.summary.members")} value={fmt.number(summary.members)} />
         <StatCard
           label={t("customers.summary.nonMembers")}
@@ -74,7 +74,7 @@ export function CustomersSummary({
   // and useful, and it's all we can say. Nothing renders if we don't have it.
   if (totalCount === undefined) return null;
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
       <StatCard label={t("customers.summary.total")} value={fmt.number(totalCount)} />
     </div>
   );

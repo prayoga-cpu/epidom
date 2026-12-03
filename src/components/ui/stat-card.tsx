@@ -17,10 +17,10 @@ export function StatCard({ label, value, subtext, className }: StatCardProps) {
   return (
     <Card className={className}>
       <CardHeader className="pb-1">
-        <CardTitle className="text-muted-foreground text-sm font-medium">{label}</CardTitle>
+        <CardTitle className="text-muted-foreground text-xs font-medium sm:text-sm">{label}</CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-2xl font-bold">{value}</p>
+        <p className="text-xl font-bold sm:text-2xl">{value}</p>
         {subtext != null && <p className="text-muted-foreground text-xs">{subtext}</p>}
       </CardContent>
     </Card>

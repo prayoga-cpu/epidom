@@ -218,7 +218,7 @@ export function ScheduleClient({
   }
 
   return (
-    <div className="space-y-4 p-4 sm:p-6">
+    <div className="space-y-3 p-1 sm:space-y-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">{t("pages.scheduleTitle")}</h1>

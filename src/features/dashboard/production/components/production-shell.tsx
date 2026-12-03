@@ -53,8 +53,8 @@ export function ProductionShell({ storeId, canManageSettings }: ProductionShellP
 
   if (!enabled) {
     return (
-      <div className="flex flex-1 items-center justify-center p-6">
-        <Card className="max-w-2xl">
+      <div className="flex flex-1 items-center justify-center p-2 sm:p-6">
+        <Card className="max-w-2xl min-w-0">
           <CardContent className="flex flex-col items-center gap-4 pt-6 text-center">
             <div className="bg-muted rounded-full p-4">
               <Factory className="text-muted-foreground h-8 w-8" />
