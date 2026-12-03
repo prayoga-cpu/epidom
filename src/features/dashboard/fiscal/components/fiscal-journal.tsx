@@ -75,7 +75,7 @@ export function FiscalJournal({ storeId }: { storeId: string }) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("fiscal.title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">{t("fiscal.title")}</h1>
         <p className="text-muted-foreground max-w-3xl text-sm">{t("fiscal.subtitle")}</p>
       </div>
 

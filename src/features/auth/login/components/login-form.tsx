@@ -141,7 +141,7 @@ export function LoginForm() {
   return (
     <div className="w-full space-y-8">
       <div className="space-y-2 text-center">
-        <h1 className="text-2xl font-bold tracking-tight" style={{ color: "var(--epi-cream-50)" }}>
+        <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight" style={{ color: "var(--epi-cream-50)" }}>
           {t("auth.welcome")}
         </h1>
         <p style={{ color: "rgba(251,249,228,0.55)" }}>{t("auth.signInToContinue")}</p>

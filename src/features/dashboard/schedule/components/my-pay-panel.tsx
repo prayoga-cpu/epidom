@@ -97,7 +97,7 @@ export function MyPayPanel({ storeId }: { storeId: string }) {
                 <p className="text-muted-foreground text-sm">
                   {isCurrentMonth ? t("pos.operational.payEarnedSoFar") : t("pos.operational.payEarnedMonth")}
                 </p>
-                <p className="text-3xl font-bold tabular-nums">{money(payroll.total, currency)}</p>
+                <p className="text-2xl font-bold tabular-nums sm:text-3xl">{money(payroll.total, currency)}</p>
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                 <span>{t("pages.payrollDaysPresent").replace("{count}", String(payroll.daysPresent))}</span>

@@ -35,7 +35,7 @@ export function AlertsClient({ initialAlerts, storeId }: AlertsClientProps) {
       {/* Header */}
       <div className="flex flex-col gap-3">
         <div className="grid gap-2">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+          <h1 className="text-xl font-semibold sm:font-bold tracking-tight sm:text-3xl md:text-4xl">
             {t("alerts.title")}
             {alertsCount > 0 && (
               <span className="text-muted-foreground ml-2 text-xl font-bold sm:text-2xl md:text-3xl">

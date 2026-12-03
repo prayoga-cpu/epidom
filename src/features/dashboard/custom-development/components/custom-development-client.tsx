@@ -158,7 +158,7 @@ export function CustomDevelopmentClient({ storeId }: CustomDevelopmentClientProp
   return (
     <div className="min-h-[calc((100vh-150px)/var(--app-zoom,1))] space-y-4">
       <div className="grid gap-1">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="text-xl font-semibold sm:font-bold tracking-tight sm:text-3xl">
           {t("pages.customDevelopmentTitle")}
         </h1>
         <p className="text-muted-foreground text-sm">{t("pages.customDevelopmentDesc")}</p>

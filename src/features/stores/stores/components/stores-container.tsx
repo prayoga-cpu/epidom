@@ -298,7 +298,7 @@ export function StoresContainer() {
         <div className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 sm:py-4 md:px-8 md:py-6">
           {/* Title and Create Button */}
           <div className="animate-slide-up flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <h1 className="text-foreground text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="text-foreground text-xl font-semibold sm:font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
               {t("stores.title")}
             </h1>
             <div className="w-full shrink-0 sm:w-auto">{renderCreateStoreButton()}</div>

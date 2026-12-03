@@ -16,6 +16,8 @@ import { EpidomLogo } from "@/features/marketing/shared/components/epidom-logo";
 interface TopbarProps {
   /** Opens the global search dialog, which PageShell owns (the desktop rail opens it too). */
   onSearch: () => void;
+  /** Phone only: the bar has scrolled out of the way (useScrollChrome). It is inert while it is. */
+  hidden?: boolean;
 }
 
 /**
@@ -23,7 +25,7 @@ interface TopbarProps {
  * search, store switcher, bell, language, quick controls and account all live in
  * the left rail (Sidebar mode="desktop").
  */
-export function Topbar({ onSearch }: TopbarProps) {
+export function Topbar({ onSearch, hidden = false }: TopbarProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   // The drawer outlives navigation (this topbar lives in the persistent
@@ -121,7 +123,8 @@ export function Topbar({ onSearch }: TopbarProps) {
   return (
     <header
       role="banner"
-      className="navbar-no-transition navbar-static fixed top-0 z-10 w-full rounded-none shadow lg:hidden"
+      inert={hidden || undefined}
+      className="topbar-collapsible navbar-no-transition navbar-static fixed top-0 z-10 w-full rounded-none shadow lg:hidden"
       style={{
         background: "var(--epi-navy-850)",
         color: "var(--epi-cream-50)",

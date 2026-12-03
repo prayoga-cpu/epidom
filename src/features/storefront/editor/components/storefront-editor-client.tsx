@@ -99,7 +99,7 @@ export function StorefrontEditorClient({ storeId }: StorefrontEditorClientProps)
     return (
       <div className="flex flex-col gap-2 sm:gap-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">
             {hasPos ? t("storefront.editor.tabs.menu") : t("storefront.editor.tabs.storeMenu")}
           </h1>
         </div>
@@ -112,7 +112,7 @@ export function StorefrontEditorClient({ storeId }: StorefrontEditorClientProps)
   return (
     <div className="flex flex-col gap-2 sm:gap-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("storefront.editor.title")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">{t("storefront.editor.title")}</h1>
         <p className="text-muted-foreground mt-1">{t("storefront.editor.subtitle")}</p>
       </div>
 

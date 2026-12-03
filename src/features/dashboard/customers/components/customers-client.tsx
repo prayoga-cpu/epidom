@@ -126,7 +126,7 @@ export function CustomersClient({ storeId, canManage }: CustomersClientProps) {
   return (
     <div className="space-y-4">
       <div className="grid gap-2">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+        <h1 className="text-xl font-semibold sm:font-bold tracking-tight sm:text-3xl md:text-4xl">
           {t("customers.page.title")}
         </h1>
         <p className="text-muted-foreground text-sm">{t("customers.page.description")}</p>

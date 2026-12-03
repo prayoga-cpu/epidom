@@ -9,6 +9,11 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.53.0] - 2026-12-03 · ux
+
+- **Phone screens are tighter, in the proportions of Instagram.** On a phone, page titles are now 20 px and semibold instead of 24 to 36 px bold, so the first screen of Home, Customers, Staff, Finance, Alerts, Schedule, Shifts, Billing, the stores list and the checkout result shows more and shouts less. From a tablet up (iPad included) every title keeps exactly the size it had.
+- **The top bar gets out of the way on a phone.** Scrolling down hides it and gives its space back to the page; the smallest scroll up brings it back, and it is always there at the top of a page, on a short page, while a menu or dialog is open, and for people who asked their system for less motion (no animation, same behaviour). It never hides on a tablet, on a desktop or on the till.
+
 ## [3.52.0] - 2026-11-22 · feat
 
 - **Field names in error messages.** A validation message used to show a raw field name ("slideSeconds: must be at least 3"). 175 more fields now have a plain name in your language ("Durée d'une diapositive : …"), including the days of the week, delivery-app links, loyalty-point settings and customer-display options.

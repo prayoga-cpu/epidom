@@ -185,7 +185,7 @@ export function AuthVisual() {
                     index === currentSlide ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
                   )}
                 >
-                  <h2 className="mb-3 bg-gradient-to-r from-white to-white/60 bg-clip-text text-3xl leading-tight font-bold whitespace-pre-line text-transparent md:text-3xl lg:text-4xl">
+                  <h2 className="mb-3 bg-gradient-to-r from-white to-white/60 bg-clip-text text-xl sm:text-3xl leading-tight font-semibold sm:font-bold whitespace-pre-line text-transparent md:text-3xl lg:text-4xl">
                     {t(`auth.visual.${slide.key}Title`)}
                   </h2>
                   <p className="max-w-md text-lg leading-relaxed text-white/60">

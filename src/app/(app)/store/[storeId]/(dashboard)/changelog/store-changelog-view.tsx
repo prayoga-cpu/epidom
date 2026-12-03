@@ -47,7 +47,7 @@ export function StoreChangelogView({ releases }: { releases: ReleaseDTO[] }) {
         <p className="text-primary text-xs font-bold tracking-[0.18em] uppercase">
           {t("changelogPage.eyebrow")}
         </p>
-        <h1 className="text-foreground mt-2 text-2xl font-semibold tracking-tight md:text-3xl">
+        <h1 className="text-foreground mt-2 text-xl sm:text-2xl font-semibold tracking-tight md:text-3xl">
           {t("changelogPage.title")}
         </h1>
         <p className="text-muted-foreground mt-2 text-sm">{t("changelogPage.subtitle")}</p>

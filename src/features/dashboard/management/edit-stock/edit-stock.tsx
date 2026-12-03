@@ -435,7 +435,7 @@ export function EditStockCard() {
     <>
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight">{t("management.editStock.title")}</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">{t("management.editStock.title")}</h2>
           <p className="text-muted-foreground text-sm">{t("management.editStock.description")}</p>
         </div>
 

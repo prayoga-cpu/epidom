@@ -311,7 +311,7 @@ export function NewsletterCampaignsView() {
     <div className="space-y-6 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">{t("adminPages.newsletter.list.title")}</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold">{t("adminPages.newsletter.list.title")}</h1>
           <p className="text-muted-foreground mt-1 text-sm">
             {t("adminPages.newsletter.list.subtitle")}
           </p>

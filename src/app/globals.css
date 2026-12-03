@@ -256,6 +256,31 @@ header[role="banner"] {
 }
 
 /* ========================================
+   PHONE TOP BAR — hides on scroll down, returns on the smallest scroll up
+   ========================================
+   Phones only (below sm, 640px): from sm up (every iPad, desktop) none of this
+   applies. `useScrollChrome` sets data-chrome="hidden" on the page-transition
+   container; the bar slides up by margin (transform is pinned to none above).
+   In @layer components on purpose: the `transition: none !important` rules
+   that pin the bar live in @layer components, and a layered !important beats
+   an unlayered one — so this must sit in the same layer and win on specificity. */
+@layer components {
+  @media (max-width: 639.98px) {
+    html .page-transition-container header.topbar-collapsible {
+      transition: margin-top 300ms ease-out !important;
+    }
+    html .page-transition-container[data-chrome="hidden"] header.topbar-collapsible {
+      margin-top: -4rem !important;
+    }
+  }
+  @media (max-width: 639.98px) and (prefers-reduced-motion: reduce) {
+    html .page-transition-container header.topbar-collapsible {
+      transition: none !important;
+    }
+  }
+}
+
+/* ========================================
    HOME PAGE SNAP SCROLL - HIDE LAYOUT FOOTER
    ======================================== */
 

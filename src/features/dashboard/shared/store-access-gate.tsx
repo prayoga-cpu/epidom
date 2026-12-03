@@ -299,7 +299,7 @@ export function StoreAccessGate({
 
             <div className="text-center">
               <ShieldCheck className="text-muted-foreground/50 mx-auto mb-3 h-8 w-8" />
-              <h2 className="text-2xl font-bold tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">
                 {t("pages.storeAccessGateTitle")}
               </h2>
               <p className="text-muted-foreground mt-1 text-sm">{t("pages.storeAccessGateDesc")}</p>

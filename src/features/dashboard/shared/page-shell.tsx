@@ -6,6 +6,7 @@ import { Topbar } from "@/features/dashboard/shared/topbar";
 import { UpgradeGateProvider } from "@/features/billing/upgrade/upgrade-modal";
 import { OfflineSyncProvider } from "@/features/dashboard/shared/offline-sync-provider";
 import { GlobalSearchDialog } from "@/features/dashboard/shared/global-search-dialog";
+import { useScrollChrome } from "@/features/dashboard/shared/hooks/use-scroll-chrome";
 
 /**
  * PageShell Component
@@ -23,22 +24,29 @@ import { GlobalSearchDialog } from "@/features/dashboard/shared/global-search-di
 export function PageShell({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const openSearch = () => setSearchOpen(true);
+  // Phones only (below sm): the top bar hides on scroll down and returns on the
+  // smallest scroll up. The scroller is the div below, not the window.
+  const { scrollerRef, hidden, rootProps } = useScrollChrome();
 
   // 100dvh, not 100vh: this box is the whole app's height with its own scroller
   // inside, and iOS Safari sizes vh as if the toolbar were hidden, which pushed the
   // last rows of a long page under the toolbar.
   return (
     <OfflineSyncProvider>
-      <div className="page-transition-container flex h-[calc(100dvh/var(--app-zoom,1))] w-full overflow-hidden">
+      <div
+        {...rootProps}
+        className="group/shell page-transition-container flex h-[calc(100dvh/var(--app-zoom,1))] w-full overflow-hidden"
+      >
         {/* Rail column (desktop only): full height, flush to the left edge */}
         <Sidebar mode="desktop" onSearch={openSearch} />
 
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Phone / tablet header: fixed, hidden at xl+ */}
-          <Topbar onSearch={openSearch} />
+          <Topbar onSearch={openSearch} hidden={hidden} />
 
           {/* Main content area: pt-14 clears the fixed header below xl only */}
-          <div className="flex min-h-0 flex-1 overflow-hidden pt-14 lg:pt-0">
+          {/* Below sm the bar can hide (useScrollChrome), and the page takes its 3.5rem back. */}
+          <div className="flex min-h-0 flex-1 overflow-hidden pt-14 max-sm:motion-safe:transition-[padding] max-sm:motion-safe:duration-300 max-sm:motion-safe:ease-out max-sm:group-data-[chrome=hidden]/shell:pt-0 lg:pt-0">
             {/* The cap is divided by the zoom so it stays a *window*-relative
               1600px rather than a layout-relative one. `zoom` scales a raw px
               cap along with everything else, so an undivided 1600px paints at
@@ -63,7 +71,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
                 auto` + padded clips its own bottom padding once scrolled to
                 the end (a longstanding Chromium flexbox/overflow quirk) —
                 splitting scroll and padding across two elements avoids it. */}
-                <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">
+                <div ref={scrollerRef} className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">
                   {/* min-h-full (not h-full) + padding on every side is right
                   for a page that's naturally taller than the viewport (the
                   common case — Stock, Finance Reports, every hand-tuned

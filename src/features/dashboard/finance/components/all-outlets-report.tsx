@@ -252,7 +252,7 @@ export function AllOutletsReport({ scopeSwitch }: AllOutletsReportProps) {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="grid gap-1">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="text-xl font-semibold sm:font-bold tracking-tight sm:text-3xl">
             {t("pages.financeTitle")}
           </h1>
           <p className="text-muted-foreground text-sm">{t("pages.financeAllOutletsDesc")}</p>
