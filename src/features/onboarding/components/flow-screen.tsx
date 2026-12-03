@@ -53,7 +53,7 @@ export function FlowTitle({
       <h1
         ref={ref}
         tabIndex={-1}
-        className="text-foreground text-3xl leading-tight font-bold tracking-tight outline-none sm:text-4xl"
+        className="text-foreground text-xl leading-tight font-semibold sm:font-bold tracking-tight outline-none sm:text-4xl"
       >
         {children}
       </h1>

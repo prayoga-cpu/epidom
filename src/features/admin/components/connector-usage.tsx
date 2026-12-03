@@ -33,7 +33,7 @@ export function ConnectorUsageView({ usage }: { usage: ConnectorUsage }) {
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold">
+          <h1 className="flex items-center gap-2 text-xl sm:text-2xl font-semibold sm:font-bold">
             <Sparkles className="h-6 w-6" aria-hidden />
             {C("title")}
             <Badge variant="outline" className="text-xs font-semibold">

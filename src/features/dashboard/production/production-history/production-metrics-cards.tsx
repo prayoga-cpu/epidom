@@ -113,7 +113,7 @@ export function ProductionMetricsCards({ batches }: ProductionMetricsCardsProps)
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <p className="text-muted-foreground text-sm font-medium">{card.title}</p>
                   <div className="flex items-baseline gap-1">
-                    <p className="text-3xl leading-none font-bold">{card.value}</p>
+                    <p className="text-2xl leading-none font-bold sm:text-3xl">{card.value}</p>
                     {card.suffix && (
                       <p className="text-muted-foreground text-base leading-none font-semibold">
                         {card.suffix}

@@ -167,7 +167,7 @@ export function ShiftsClient({
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">{t("pages.shiftsTitle")}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">{t("pages.shiftsTitle")}</h1>
         <p className="text-muted-foreground text-sm">{t("pages.shiftsDesc")}</p>
       </div>
 

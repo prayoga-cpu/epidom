@@ -164,7 +164,7 @@ export function LaunchScreen({
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="text-foreground text-2xl font-bold tracking-tight outline-none sm:text-3xl"
+            className="text-foreground text-xl font-semibold sm:font-bold tracking-tight outline-none sm:text-3xl"
           >
             {t("onboarding.launch.title")}
           </h1>

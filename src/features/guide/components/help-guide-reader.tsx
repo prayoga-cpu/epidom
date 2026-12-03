@@ -120,7 +120,7 @@ export function HelpGuideArticle({ guide, onBack }: { guide: Article; onBack: ()
         <p className="text-epi-gold-500 text-xs font-semibold tracking-[0.14em] uppercase">
           {guide.category} · {readTime(t, guide.readMinutes)}
         </p>
-        <h2 id={titleId} className="mt-2 text-2xl leading-tight font-semibold sm:text-3xl">
+        <h2 id={titleId} className="mt-2 text-xl leading-tight font-semibold sm:text-3xl">
           {guide.title}
         </h2>
         <p className="text-epi-cream-50/70 mt-2 text-sm leading-relaxed">{guide.description}</p>

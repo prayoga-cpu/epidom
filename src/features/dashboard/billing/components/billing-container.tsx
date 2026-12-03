@@ -532,7 +532,7 @@ function NoSubscriptionState() {
       <Card>
         <CardContent className="flex flex-col items-center justify-center py-16 text-center">
           <CreditCard className="text-muted-foreground mb-4 h-16 w-16" />
-          <h2 className="mb-2 text-2xl font-bold">{t("billing.noSubscription")}</h2>
+          <h2 className="mb-2 text-xl sm:text-2xl font-semibold sm:font-bold">{t("billing.noSubscription")}</h2>
           <p className="text-muted-foreground mb-6">{t("billing.noSubscriptionDesc")}</p>
           <Button onClick={() => router.push("/pricing#plans")} size="lg" className="gap-2">
             <ArrowUpCircle className="h-5 w-5" />

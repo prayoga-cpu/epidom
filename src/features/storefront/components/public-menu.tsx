@@ -617,7 +617,7 @@ export function PublicMenu({ storefront, menuCategories: initialMenuCategories }
             <span className="rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold tracking-wider uppercase">
               {t("publicOrder.menu.badge")}
             </span>
-            <h2 className="mt-2 text-2xl font-black tracking-tight">
+            <h2 className="mt-2 text-xl font-black tracking-tight sm:text-2xl">
               {t("publicOrder.menu.title")}
             </h2>
             <p className="mt-1 text-xs text-white/80">{t("publicOrder.menu.subtitle")}</p>

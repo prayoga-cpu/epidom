@@ -217,7 +217,7 @@ export function PlanCards({
     <section id="plans" aria-labelledby="plans-title" className="@container scroll-mt-6 space-y-6">
       <div className="flex flex-col items-center gap-4 text-center">
         <div className="space-y-1.5">
-          <h2 id="plans-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 id="plans-title" className="text-xl font-semibold tracking-tight sm:text-3xl">
             {t("billing.planCards.title")}
           </h2>
           <p className="text-muted-foreground text-sm">{t("billing.planCards.subtitle")}</p>
@@ -351,7 +351,7 @@ export function PlanCards({
                 </div>
 
                 <div className="flex flex-wrap items-end gap-x-2 gap-y-1">
-                  <span className="text-4xl font-semibold tracking-tight tabular-nums">
+                  <span className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
                     {price
                       ? money(yearly ? price.yearly : price.monthly)
                       : tierText(tier, "price_mo")}

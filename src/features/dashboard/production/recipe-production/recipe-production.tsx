@@ -189,7 +189,7 @@ export function RecipeProductionCard() {
     return (
       <div className="space-y-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">
             {t("management.recipeProduction.title")}
           </h2>
           <p className="text-muted-foreground text-sm">
@@ -207,7 +207,7 @@ export function RecipeProductionCard() {
     <div className="space-y-4">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">
           {t("management.recipeProduction.title")}
         </h2>
         <p className="text-muted-foreground text-sm">

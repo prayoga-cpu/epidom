@@ -67,7 +67,7 @@ export function CheckoutFailedContent() {
 
           {/* Title */}
           <div className="space-y-3">
-            <h1 className="text-foreground text-4xl font-bold tracking-tight">
+            <h1 className="text-foreground text-xl sm:text-4xl font-semibold sm:font-bold tracking-tight">
               {t(canceled ? "checkout.failed.canceledTitle" : "checkout.failed.title")}
             </h1>
             <p className="text-muted-foreground text-base">

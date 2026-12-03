@@ -1,5 +1,16 @@
 # STATUS.md
 
+## 3.53.0 — Phone density (Instagram proportions) + a top bar that hides on scroll (2026-12-03)
+
+Owner's rule of 2026-12-03 (`~/.claude/MOBILE-UI.md`), phone only (below `sm`, 640 px); iPad and desktop are pixel-identical by construction (every change is an unprefixed phone class beside an `sm:` class that restores the old size).
+
+- [x] **Page titles**: every `h1`/`h2` that was `text-2xl`..`text-4xl` is `text-xl font-semibold` on a phone and keeps its old size and weight from `sm` (`PageHeader`, Home, Customers, Staff, Finance, Alerts, Schedule, Shifts, Billing, Fiscal, Stock, Production, the stores list, checkout result, sign-in / sign-up, onboarding). POS and the marketing site are out of scope (own scales). `src/__tests__/phone-density.test.ts` fails on a bare `text-2xl`+ heading, so a new page cannot reintroduce one.
+- [x] **Already compliant, left alone**: root font is 16 px (no override), `Card` is `p-2` / `gap-0` on a phone, inputs are 16 px, there is no bottom tab bar (navigation is the top bar + drawer).
+- [x] **Top bar auto-hide** (`use-scroll-chrome.ts`, ported from expeditoo-ship): scrolling down past 64 px and 10 px of travel hides the phone top bar and gives its 3.5 rem back to the page; 8 px up shows it. Phones only (`max-width: 639.98px`), never on iPad / desktop / POS. Always shown at the top, on a page scrolling less than 200 px, while a modal locks the body, and after a page change; the hidden bar is `inert`. The transition is `margin-top` on the header (`globals.css`, in `@layer components`: the rules that pin the header with `transition: none !important` live there, and a layered `!important` beats an unlayered one, so ours must share the layer and win on specificity; the same block in `@layer base` was silently dropped by Tailwind), `motion-safe` only. Scroll events during the 380 ms transition are ignored (the resize fires a fake scroll-up). 14 tests, plus a Chromium check at 390 px (light, dark, reduced motion) and 820 px (never hides).
+- [ ] **POS / cashier surfaces untouched on purpose** (`features/pos`, `(pos-mode)`): the checkout and cart bars never hide.
+- [ ] Not done: sweep of body / meta text sizes (14 / 12 px) inside every list; the dashboard's lists are many different tables and cards and need a per-screen pass. Public storefront order bars are customer checkout controls and were not touched.
+- Operator to-do: none (no migration, no env var).
+
 ## 3.48.0 — Hosting moved to the Epidom Pro team + Fluid efficiency (2026-11-11)
 
 The Vercel project `epidom` (`prj_9RQNfl3WynvjHEYdVHQOgkXwMZ4a`, same id) was transferred from the founder's Hobby team to the Pro team `team_40PBrj63RhVgsHLIEXvDNYjb` (zero downtime: domains, 62 env records, git link, deploy hook, sin1 region all carried over; verified one by one). The old project there is paused as `epidom-legacy-hobby-oct2026` (backup only; its env is stale: fix it before unpausing).

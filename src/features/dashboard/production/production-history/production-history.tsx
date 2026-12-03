@@ -183,7 +183,7 @@ export function ProductionHistoryCard() {
     <div className="space-y-3 sm:space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">
+        <h2 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">
           {t("management.productionHistory.title")}
         </h2>
         <p className="text-muted-foreground text-sm">

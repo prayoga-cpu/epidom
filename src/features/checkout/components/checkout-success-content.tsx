@@ -171,7 +171,7 @@ export function CheckoutSuccessContent() {
 
           {/* Title */}
           <div className="space-y-3">
-            <h1 className="text-foreground text-4xl font-bold tracking-tight">
+            <h1 className="text-foreground text-xl sm:text-4xl font-semibold sm:font-bold tracking-tight">
               {t(isTrial ? "checkout.success.trialTitle" : "checkout.success.title")}
             </h1>
             <p className="text-muted-foreground">

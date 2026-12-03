@@ -214,7 +214,7 @@ export function HomeClient({ storeId, showSetupGuide, isOwner, isNewStore }: Hom
         <WelcomeTourAutoOpen isOwner={isOwner} isNewStore={isNewStore} />
 
         <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h1 className="min-h-8 text-2xl font-semibold tracking-tight">{heading}</h1>
+          <h1 className="min-h-8 text-xl sm:text-2xl font-semibold tracking-tight">{heading}</h1>
           {store?.name && (
             <span className="text-muted-foreground truncate text-sm">{store.name}</span>
           )}

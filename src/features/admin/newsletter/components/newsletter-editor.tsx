@@ -326,7 +326,7 @@ export function NewsletterEditor({ campaignId }: { campaignId?: string }) {
           <ArrowLeft className="size-4" /> {t("adminPages.newsletter.editor.all")}
         </NextLink>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold">
             {locked
               ? t("adminPages.newsletter.editor.viewTitle")
               : campaign

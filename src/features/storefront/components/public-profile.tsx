@@ -233,7 +233,7 @@ export function PublicProfile({ storefront }: PublicProfileProps) {
                 )}
               </div>
 
-              <h1 className="text-foreground mt-4 text-center text-2xl font-extrabold tracking-tight md:text-left">
+              <h1 className="text-foreground mt-4 text-center text-xl sm:text-2xl font-extrabold tracking-tight md:text-left">
                 {storefront.displayName}
               </h1>
               {storefront.tagline && (
