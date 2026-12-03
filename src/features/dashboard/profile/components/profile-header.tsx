@@ -62,7 +62,7 @@ export function ProfileHeader({ user, subscription, onUpdate }: ProfileHeaderPro
               <Button
                 size="icon"
                 variant="secondary"
-                className="absolute -right-1 -bottom-1 h-7 w-7 rounded-full shadow-lg sm:-right-2 sm:-bottom-2 sm:h-8 sm:w-8"
+                className="absolute -right-1 -bottom-1 h-8 w-8 rounded-full shadow-lg sm:-right-2 sm:-bottom-2"
                 onClick={() => setAvatarDialogOpen(true)}
               >
                 <Camera className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -71,8 +71,10 @@ export function ProfileHeader({ user, subscription, onUpdate }: ProfileHeaderPro
 
             <div className="w-full flex-1 space-y-2 text-center sm:text-left">
               <div className="flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-                <h1 className="text-xl font-bold sm:text-2xl">{user.name || t("profile.user")}</h1>
-                <Badge className="border border-violet-400/40 bg-violet-500/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-violet-600 uppercase">
+                <h1 className="text-xl font-semibold sm:text-2xl sm:font-bold">
+                  {user.name || t("profile.user")}
+                </h1>
+                <Badge className="border border-violet-400/40 bg-violet-500/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-violet-600 uppercase max-sm:text-xs max-sm:dark:text-violet-300">
                   Beta
                 </Badge>
                 {subscription && (

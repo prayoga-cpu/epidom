@@ -87,7 +87,9 @@ export function ZoomControl({ label = "stacked" }: ZoomControlProps) {
         variant="ghost"
         className={cn(
           "h-10 min-w-0 touch-manipulation rounded-sm text-sm font-semibold tabular-nums disabled:opacity-100",
-          label === "inline" ? "w-14" : "flex-1"
+          label === "inline" ? "w-14" : "flex-1",
+          // The phone drawer: 16 px like the fields above it.
+          label === "none" && "max-sm:text-base"
         )}
         disabled={isDefaultZoom}
         onClick={resetZoom}

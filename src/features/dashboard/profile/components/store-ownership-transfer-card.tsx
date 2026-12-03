@@ -77,7 +77,7 @@ export function StoreOwnershipTransferCard({ storeId, storeName }: StoreOwnershi
     <>
       <Card id="transfer-ownership" className="scroll-mt-24 border-2">
         <CardHeader className="pb-4">
-          <CardTitle className="flex items-center gap-2 text-xl font-bold">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold sm:text-xl sm:font-bold">
             <ArrowRightLeft className="h-5 w-5" aria-hidden />
             {t("pages.storeTransferCardTitle")}
           </CardTitle>

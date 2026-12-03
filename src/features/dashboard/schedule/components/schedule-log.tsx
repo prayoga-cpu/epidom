@@ -40,6 +40,7 @@ import { todayLocalISO, startOfMonthLocalISO, parseLocalISO } from "@/lib/utils/
 import { toast } from "sonner";
 import { MapPin, ImageOff, Printer, CheckCheck } from "lucide-react";
 import { DateRangeField } from "@/components/ui/date-range-field";
+import { usePhone } from "@/hooks/use-phone";
 import type { StaffRole } from "@prisma/client";
 import type { HoursReportRow } from "@/lib/attendance/hours-report";
 import { isOvertimeDecidable, type OvertimeDecisionValue } from "@/lib/attendance/overtime-approval";
@@ -115,6 +116,9 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
   const { t, formatDateTime, dateLocale } = useI18n();
   const { duration, signedDuration } = useHoursFormat();
   const queryClient = useQueryClient();
+  // Phone: the log and the hours as rows of two or three lines instead of 760 /
+  // 820 px tables that scroll sideways (a structural swap: see usePhone).
+  const phone = usePhone();
   const [from, setFrom] = useState(startOfMonthLocalISO());
   const [to, setTo] = useState(todayLocalISO());
   const [staffId, setStaffId] = useState<string>("all");
@@ -427,8 +431,8 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-start gap-4">
-        <div className="space-y-1">
+      <div className="grid grid-cols-2 items-start gap-2 sm:flex sm:flex-wrap sm:gap-4">
+        <div className="col-span-2 space-y-1">
           <Label htmlFor="schedule-log-date-range">{t("common.datePicker.dateRange")}</Label>
           <DateRangeField
             id="schedule-log-date-range"
@@ -443,7 +447,7 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
         <div className="space-y-1">
           <Label>{t("pages.attendanceFilterStaff")}</Label>
           <Select value={staffId} onValueChange={setStaffId}>
-            <SelectTrigger className="w-48">
+            <SelectTrigger className="w-full sm:w-48">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -460,7 +464,7 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
           <div className="space-y-1">
             <Label>{t("pages.overtimeFilterLabel")}</Label>
             <Select value={overtimeFilter} onValueChange={(v) => setOvertimeFilter(v as OvertimeFilter)}>
-              <SelectTrigger className="w-52">
+              <SelectTrigger className="w-full sm:w-52">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -477,7 +481,7 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
           <div className="space-y-1">
             <Label>{t("pages.scheduleLogFilterType")}</Label>
             <Select value={typeFilter} onValueChange={setTypeFilter}>
-              <SelectTrigger className="w-44">
+              <SelectTrigger className="w-full sm:w-44">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -500,7 +504,56 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
 
         <TabsContent value="log">
           <Card>
-            <CardContent className="pt-4">
+            <CardContent className="pt-4 max-sm:pt-0">
+              {phone ? (
+                // Phone: one row per entry, selfie, who and what on the first
+                // line, when and where on the second.
+                <ul className="divide-border divide-y" data-testid="attendance-log-rows">
+                  {logLoading ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("common.loading")}</li>
+                  ) : records.length === 0 ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("pages.noData")}</li>
+                  ) : (
+                    records.map((record) => (
+                      <li key={record.id} className="flex items-center gap-3 py-2">
+                        {record.selfieUrl ? (
+                          <button
+                            type="button"
+                            className="focus-visible:ring-ring block size-11 shrink-0 overflow-hidden rounded-md transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none"
+                            aria-label={t("pages.attendanceSelfieOpen").replace("{name}", record.staffName)}
+                            onClick={() => setSelfieIndex(selfies.findIndex((s) => s.id === record.id))}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={record.selfieUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
+                          </button>
+                        ) : (
+                          <span className="bg-muted/50 flex size-11 shrink-0 items-center justify-center rounded-md">
+                            <ImageOff className="text-muted-foreground/40 h-5 w-5" aria-hidden />
+                          </span>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate text-sm font-medium">{record.staffName}</span>
+                            <Badge variant={typeBadgeVariant(record.type)} className="shrink-0">
+                              {typeLabel(record.type)}
+                            </Badge>
+                          </div>
+                          <p className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs">
+                            <span className="shrink-0">{formatDateTime(record.timestamp)}</span>
+                            {record.locationLabel && (
+                              <>
+                                <span aria-hidden>·</span>
+                                <MapPin className="h-3 w-3 shrink-0" aria-hidden />
+                                <span className="truncate">{record.locationLabel}</span>
+                              </>
+                            )}
+                          </p>
+                        </div>
+                      </li>
+                    ))
+                  )}
+                </ul>
+              ) : (
               <div className="-mx-4 overflow-x-auto sm:mx-0">
                 <Table className="min-w-[760px]">
                   <TableHeader>
@@ -575,6 +628,7 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
                   </TableBody>
                 </Table>
               </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
@@ -688,7 +742,67 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
           )}
 
           <Card>
-            <CardContent className="pt-4">
+            <CardContent className="pt-4 max-sm:pt-0">
+              {phone ? (
+                // Phone: a block per day and person. The difference is the one
+                // figure on the first line; times, expected and worked under it
+                // as labelled 12 px lines; the overtime decision last.
+                <ul className="divide-border divide-y" data-testid="attendance-hours-rows">
+                  {hoursLoading ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("common.loading")}</li>
+                  ) : visibleDays.length === 0 ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("pages.noData")}</li>
+                  ) : (
+                    visibleDays.map((day) => (
+                      <li key={`${day.staffMemberId}:${day.date}`} className="space-y-1 py-2">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="min-w-0 truncate text-sm font-medium">
+                            {format(parseLocalISO(day.date), "EEE d MMM", { locale: dateLocale })} ·{" "}
+                            {day.staff?.name ?? day.staffMemberId}
+                          </span>
+                          <span
+                            className={`shrink-0 text-sm font-semibold tabular-nums ${
+                              day.differenceMinutes !== null ? differenceTone(day.differenceMinutes) : ""
+                            }`}
+                          >
+                            {day.differenceMinutes !== null ? signedDuration(day.differenceMinutes) : "—"}
+                          </span>
+                        </div>
+                        <p className="text-muted-foreground text-xs tabular-nums">
+                          {t("pages.attendanceInOutColumn")} <DayTimes day={day} />
+                        </p>
+                        {day.hasLongPair && <LongPairWarning />}
+                        <p className="text-muted-foreground flex flex-wrap items-center gap-x-1 text-xs">
+                          <span>
+                            {t("pages.attendanceExpectedColumn")}{" "}
+                            <span className="tabular-nums">{duration(day.expectedMinutes)}</span> (
+                            {expectedSourceLabel(day)})
+                          </span>
+                          <span aria-hidden>·</span>
+                          <span className="flex items-center gap-1">
+                            {t("pages.attendanceWorkedColumn")}{" "}
+                            <span className="tabular-nums">
+                              <DayStatus day={day} fallback={duration(day.workedMinutes)} />
+                            </span>
+                          </span>
+                        </p>
+                        {day.overtimeMinutes > 0 && (
+                          <div className="space-y-1 pt-0.5">
+                            <p className="text-muted-foreground text-xs">{t("pages.attendanceOvertimeMinutes")}</p>
+                            <OvertimeApprovalCell
+                              day={day}
+                              isSelf={day.staffMemberId === selfStaffMemberId}
+                              busy={deciding !== null}
+                              onDecide={(decision) => decideOvertime(day, decision)}
+                              onUndo={() => undoOvertime(day)}
+                            />
+                          </div>
+                        )}
+                      </li>
+                    ))
+                  )}
+                </ul>
+              ) : (
               <div className="-mx-4 overflow-x-auto sm:mx-0">
                 <Table className={requiresApproval ? "min-w-[980px]" : "min-w-[820px]"}>
                   <TableHeader>
@@ -757,6 +871,7 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
                   </TableBody>
                 </Table>
               </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>

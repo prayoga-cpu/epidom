@@ -67,7 +67,7 @@ export function StoreChangelogView({ releases }: { releases: ReleaseDTO[] }) {
                     {formatReleaseDate(release.releasedAt)}
                   </span>
                   <span
-                    className={`rounded px-2 py-0.5 text-[10px] font-bold tracking-[0.12em] uppercase ${tag.className}`}
+                    className={`rounded px-2 py-0.5 text-[10px] font-bold tracking-[0.12em] uppercase max-sm:text-xs ${tag.className}`}
                   >
                     {t(tag.labelKey)}
                   </span>

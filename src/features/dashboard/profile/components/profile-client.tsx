@@ -77,7 +77,9 @@ export function ProfileClient({
         />
       </div>
 
-      <div id="settings-personal" className="animate-slide-up-delayed scroll-mt-24 grid gap-4 md:grid-cols-2 md:gap-6">
+      {/* max-sm:grid-cols-1 (minmax(0, 1fr)): the implicit column grew to its
+          widest card's content and pushed the page 3 px sideways at 360 px. */}
+      <div id="settings-personal" className="animate-slide-up-delayed scroll-mt-24 grid gap-4 max-sm:grid-cols-1 md:grid-cols-2 md:gap-6">
         <PersonalInfoCard user={profileData} onUpdate={undefined} />
         <SubscriptionInfoCard subscription={profileData.subscription} />
       </div>

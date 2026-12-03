@@ -10,6 +10,7 @@ import { ChevronLeft, ChevronRight, Settings2, Send, Printer, Layers } from "luc
 import { apiClient } from "@/lib/api/client";
 import { toast } from "sonner";
 import { useI18n } from "@/components/lang/i18n-provider";
+import { usePhone } from "@/hooks/use-phone";
 import { todayLocalISO, parseLocalISO } from "@/lib/utils/date-range";
 import { addDaysToDateKey, mondayOfDateKey } from "@/lib/attendance/business-date";
 import { MyScheduleList } from "./my-schedule-list";
@@ -62,6 +63,7 @@ export function ScheduleClient({
 }: ScheduleClientProps) {
   const { t, intlLocale, dateLocale } = useI18n();
   const queryClient = useQueryClient();
+  const phone = usePhone();
   // Day keys are formatted as UTC midnight, so the weekday must be read in UTC
   // too — in the viewer's zone a viewer west of UTC gets the previous day.
   const weekdayFormatter = useMemo(
@@ -224,26 +226,55 @@ export function ScheduleClient({
           <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">{t("pages.scheduleTitle")}</h1>
         </div>
         {view === "blocks" && (
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" onClick={() => setBlocksDialogOpen(true)}>
-            <Settings2 className="mr-2 h-4 w-4" />
-            {t("pages.scheduleManageBlocks")}
+        // Phone: one row of three, with short labels ("Blocks", "Template",
+        // "Publish"); the full one stays the button's name, which contains
+        // the short one. From sm, as before.
+        <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:flex-nowrap">
+          <Button
+            size="sm"
+            variant="outline"
+            className="max-sm:min-w-0 max-sm:flex-auto"
+            aria-label={phone ? t("pages.scheduleManageBlocks") : undefined}
+            onClick={() => setBlocksDialogOpen(true)}
+          >
+            <Settings2 className="mr-2 h-4 w-4 max-sm:mr-0" />
+            <span className="truncate">
+              {phone ? t("pages.scheduleManageBlocksShort") : t("pages.scheduleManageBlocks")}
+            </span>
           </Button>
-          <Button size="sm" variant="outline" onClick={() => setApplyTemplateOpen(true)}>
-            <Layers className="mr-2 h-4 w-4" />
-            {t("pages.scheduleApplyTemplate")}
+          <Button
+            size="sm"
+            variant="outline"
+            className="max-sm:min-w-0 max-sm:flex-auto"
+            aria-label={phone ? t("pages.scheduleApplyTemplate") : undefined}
+            onClick={() => setApplyTemplateOpen(true)}
+          >
+            <Layers className="mr-2 h-4 w-4 max-sm:mr-0" />
+            <span className="truncate">
+              {phone ? t("pages.scheduleApplyTemplateShort") : t("pages.scheduleApplyTemplate")}
+            </span>
           </Button>
           <Button
             size="sm"
             variant={isRangePublished ? "secondary" : "default"}
+            className="max-sm:min-w-0 max-sm:flex-auto"
+            aria-label={
+              phone && !isRangePublished ? t("pages.schedulePublishWeek") : undefined
+            }
             onClick={handlePublishOrExport}
           >
             {isRangePublished ? (
-              <Printer className="mr-2 h-4 w-4" />
+              <Printer className="mr-2 h-4 w-4 max-sm:mr-0" />
             ) : (
-              <Send className="mr-2 h-4 w-4" />
+              <Send className="mr-2 h-4 w-4 max-sm:mr-0" />
             )}
-            {isRangePublished ? t("pages.schedulePublished") : t("pages.schedulePublishWeek")}
+            <span className="truncate">
+              {isRangePublished
+                ? t("pages.schedulePublished")
+                : phone
+                  ? t("pages.schedulePublishWeekShort")
+                  : t("pages.schedulePublishWeek")}
+            </span>
           </Button>
         </div>
         )}

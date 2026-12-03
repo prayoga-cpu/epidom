@@ -126,12 +126,27 @@ export function CustomersTable({
                       {formatPrice(customer.lifetimeSpend)}
                     </span>
                   </span>
+                  {/* Every value says what it is ("12 orders · last visit 3 Dec"):
+                      the table's column headers are not there to name them. */}
                   <span className="text-muted-foreground flex items-baseline justify-between gap-2 text-xs">
                     <span className="min-w-0 truncate">
-                      {contact || fmt.date(customer.createdAt)}
+                      {contact ||
+                        t("customers.table.phoneSince").replace("{date}", fmt.date(customer.createdAt))}
                     </span>
                     <span className="shrink-0 tabular-nums">
-                      {fmt.number(customer.orderCount)} · {fmt.date(customer.lastOrderAt)}
+                      {customer.orderCount === 1
+                        ? t("customers.table.phoneOrdersOne")
+                        : t("customers.table.phoneOrders").replace(
+                            "{count}",
+                            fmt.number(customer.orderCount)
+                          )}{" "}
+                      ·{" "}
+                      {customer.lastOrderAt
+                        ? t("customers.table.phoneLastVisit").replace(
+                            "{date}",
+                            fmt.date(customer.lastOrderAt)
+                          )
+                        : t("customers.table.phoneNoVisit")}
                     </span>
                   </span>
                 </button>

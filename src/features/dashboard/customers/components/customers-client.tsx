@@ -169,7 +169,9 @@ export function CustomersClient({ storeId, canManage }: CustomersClientProps) {
         <div className="flex flex-wrap gap-2">
           <Select value={sort} onValueChange={(value) => setSort(value as CustomerSortOption)}>
             <SelectTrigger
-              className="h-10 min-w-0 flex-1 sm:w-48 sm:flex-none"
+              // Phone: its own row, so its 16 px label is not cut beside the
+              // two buttons; from sm, as before.
+              className="h-10 min-w-0 flex-1 max-sm:basis-full sm:w-48 sm:flex-none"
               aria-label={t("customers.toolbar.sortLabel")}
             >
               <SelectValue />

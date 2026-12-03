@@ -121,7 +121,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
             // eslint-disable-next-line @next/next/no-img-element
             <img src={item.imageUrl} alt={item.name} className="h-full w-full object-cover" />
           ) : (
-            <span className="text-muted-foreground text-[10px] font-medium">
+            <span className="text-muted-foreground text-[10px] font-medium max-sm:text-xs">
               {t("storefront.menu.imageAlt")}
             </span>
           )}
@@ -134,7 +134,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
                 <TooltipTrigger asChild>
                   <Badge
                     variant="outline"
-                    className="border-blue-200 bg-blue-50 text-[10px] text-blue-700 dark:border-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
+                    className="border-blue-200 bg-blue-50 text-[10px] text-blue-700 max-sm:text-xs dark:border-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
                   >
                     <Link2 className="mr-1 size-2.5" />
                     {t("storefront.menu.fromProductBadge")}
@@ -153,7 +153,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
             {!item.productId && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Badge variant="outline" className="text-muted-foreground text-[10px]">
+                  <Badge variant="outline" className="text-muted-foreground text-[10px] max-sm:text-xs">
                     <Unlink2 className="mr-1 size-2.5" />
                     {t("storefront.menu.noStockBadge")}
                   </Badge>
@@ -164,7 +164,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
               </Tooltip>
             )}
             {isBuildYourOwnItem(item, item.product) && (
-              <Badge variant="outline" className="border-primary/30 text-primary text-[10px]">
+              <Badge variant="outline" className="border-primary/30 text-primary text-[10px] max-sm:text-xs">
                 <Layers className="mr-1 size-2.5" />
                 {t("storefront.menu.byoBadge")}
               </Badge>
@@ -185,7 +185,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
             {item.department && (
               <Badge
                 variant="outline"
-                className={`text-[10px] ${
+                className={`text-[10px] max-sm:text-xs ${
                   item.department === "KITCHEN" ? "text-amber-600" : "text-blue-600"
                 }`}
               >

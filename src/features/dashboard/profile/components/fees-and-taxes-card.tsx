@@ -46,7 +46,7 @@ export function FeesAndTaxesCard({
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <CardTitle className="text-xl font-bold">{t("profile.feesAndTaxes.title")}</CardTitle>
+              <CardTitle className="text-base font-semibold sm:text-xl sm:font-bold">{t("profile.feesAndTaxes.title")}</CardTitle>
               {settings && (
                 <Badge variant={settings.syncFinanceWithBusiness ? "default" : "outline"}>
                   {settings.syncFinanceWithBusiness

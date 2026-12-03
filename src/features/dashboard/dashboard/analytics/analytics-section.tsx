@@ -213,7 +213,9 @@ export function AnalyticsSection({ storeId, canOpenFinance = false }: AnalyticsS
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="grid gap-1">
-          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+          {/* On a phone the page's own title ("Analytics") sits right above:
+              the repeat is kept for screen readers only. */}
+          <h2 className="text-xl font-bold tracking-tight max-sm:sr-only sm:text-2xl">
             {t("dashboard.analytics.title")}
           </h2>
           <p className="text-muted-foreground text-sm">{t("dashboard.analytics.subtitle")}</p>

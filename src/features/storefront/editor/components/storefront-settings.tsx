@@ -113,7 +113,7 @@ function CustomProductsSettingsRow({ storeId }: { storeId: string }) {
   return (
     <div className="flex items-center justify-between gap-3 py-3 last:pb-0 sm:gap-4 sm:rounded-lg sm:border sm:p-4 sm:last:pb-4">
       <div className="space-y-0.5">
-        <p className="text-base font-semibold">
+        <p className="text-base font-semibold max-sm:text-sm">
           {t("storefront.settings.customProductsOnStorefront").replace(
             "{label}",
             settings?.customProductsLabel || t("pages.customProductsList")
@@ -319,7 +319,10 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
   return (
     <>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit((data) => onSubmit(data, false))} className="space-y-6">
+        <form
+          onSubmit={form.handleSubmit((data) => onSubmit(data, false))}
+          className="space-y-6 max-sm:space-y-3"
+        >
           <div className="flex h-4 justify-end">
             <div className="text-muted-foreground flex items-center gap-1.5 text-sm transition-opacity duration-300">
               {isAutoSaving && (
@@ -341,7 +344,9 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
           <Card className="border-orange-200 bg-orange-50/30">
             <CardContent className="flex flex-col items-start justify-between gap-3 pt-0 sm:gap-6 sm:pt-6 md:flex-row md:items-center">
               <div>
-                <h3 className="text-lg font-semibold">{t("storefront.settings.publishStatus")}</h3>
+                <h3 className="text-lg font-semibold max-sm:text-base">
+                  {t("storefront.settings.publishStatus")}
+                </h3>
                 <p className="text-muted-foreground mt-1 max-w-[500px] text-sm">
                   {form.watch("isPublished")
                     ? t("storefront.settings.storeActive")
@@ -353,7 +358,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
                       href={publicUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline"
+                      className="flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline max-sm:min-h-8 max-sm:break-all"
                     >
                       {publicUrl}
                       <ExternalLink className="size-3" />
@@ -379,7 +384,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
                       <Switch checked={field.value} onCheckedChange={field.onChange} />
                     </FormControl>
                     <div className="space-y-0.5">
-                      <FormLabel className="text-base font-semibold">
+                      <FormLabel className="text-base font-semibold max-sm:text-sm">
                         {t("storefront.settings.storeActiveLabel")}
                       </FormLabel>
                     </div>
@@ -419,7 +424,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
                         </div>
                         <input
                           {...field}
-                          className="flex-1 bg-transparent px-3 py-2 text-sm outline-none"
+                          className="flex-1 bg-transparent px-3 py-2 text-sm outline-none max-sm:min-w-0 max-sm:text-base"
                           placeholder={t("storefront.settings.slugPlaceholder")}
                           onChange={(e) => {
                             field.onChange(e);
@@ -687,7 +692,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
                 render={({ field }) => (
                   <FormItem className="flex items-center justify-between gap-3 py-3 first:pt-0 sm:gap-4 sm:rounded-lg sm:border sm:p-4 sm:first:pt-4">
                     <div className="space-y-0.5">
-                      <FormLabel className="text-base font-semibold">
+                      <FormLabel className="text-base font-semibold max-sm:text-sm">
                         {t("storefront.settings.onlineOrders")}
                         {!hasPosFeatures && <PosLockBadge />}
                       </FormLabel>
@@ -711,7 +716,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
                 render={({ field }) => (
                   <FormItem className="flex items-center justify-between gap-3 py-3 last:pb-0 sm:gap-4 sm:rounded-lg sm:border sm:p-4 sm:last:pb-4">
                     <div className="space-y-0.5">
-                      <FormLabel className="text-base font-semibold">
+                      <FormLabel className="text-base font-semibold max-sm:text-sm">
                         {t("storefront.settings.reservations")}
                         {!hasPosFeatures && <PosLockBadge />}
                       </FormLabel>

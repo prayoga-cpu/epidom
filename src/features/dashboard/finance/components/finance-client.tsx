@@ -3063,8 +3063,10 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
           ) : (
             <>
               {/* One subtotal per block: a block never overlaps itself, so its
-                  own days add up — different blocks do not. */}
-              <div className="-mx-4 overflow-x-auto sm:mx-0">
+                  own days add up — different blocks do not. -mx-2 on a phone:
+                  the page's own padding there is 8 px, and -mx-4 pushed the
+                  whole page 8 px sideways. */}
+              <div className="-mx-2 overflow-x-auto sm:mx-0">
                 <div className="min-w-[520px]">
                   <Table>
                     <TableHeader>
@@ -3147,7 +3149,7 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
               </div>
 
               {/* Day by day */}
-              <div className="-mx-4 overflow-x-auto sm:mx-0">
+              <div className="-mx-2 overflow-x-auto sm:mx-0">
                 <div className="min-w-[640px]">
                   <Table>
                     <TableHeader>

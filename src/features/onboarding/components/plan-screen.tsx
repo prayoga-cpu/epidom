@@ -388,23 +388,23 @@ function PlanCard({
       {paid ? (
         <span
           data-testid={`plan-${id}-paid${sfx}`}
-          className="absolute -top-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-green-600 px-3 py-1.5 text-[10px] font-bold tracking-widest whitespace-nowrap text-white uppercase sm:px-4 sm:text-[11px]"
+          className="absolute -top-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-green-600 px-3 py-1.5 text-xs font-bold tracking-widest whitespace-nowrap text-white uppercase sm:px-4 sm:text-[11px]"
         >
           <Check aria-hidden="true" className="size-3.5" strokeWidth={3} />
           {t("onboarding.flow.plan.paid")}
         </span>
       ) : pos && trial?.offered && !locked ? (
-        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[var(--epi-gold-500)] px-3 py-1.5 text-[10px] font-bold tracking-widest whitespace-nowrap text-[var(--epi-navy-900)] uppercase sm:px-4 sm:text-[11px]">
+        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[var(--epi-gold-500)] px-3 py-1.5 text-xs font-bold tracking-widest whitespace-nowrap text-[var(--epi-navy-900)] uppercase sm:px-4 sm:text-[11px]">
           {t("onboarding.flow.plan.badgeTrial")}
         </span>
       ) : null}
 
       <div className={cn("flex-wrap items-center gap-2", moreFlex)}>
-        <p className="text-muted-foreground text-[11px] font-medium tracking-widest uppercase">
+        <p className="text-muted-foreground text-[11px] font-medium tracking-widest uppercase max-sm:text-xs">
           {t(pos ? "onboarding.flow.plan.forPos" : "onboarding.flow.plan.forOps")}
         </p>
         {pos ? (
-          <span className="rounded-full border border-[var(--epi-gold-500)]/60 px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-[var(--epi-gold-600)] uppercase dark:text-[var(--epi-gold-400)]">
+          <span className="rounded-full border border-[var(--epi-gold-500)]/60 px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-[var(--epi-gold-600)] uppercase max-sm:text-xs dark:text-[var(--epi-gold-400)]">
             {t("onboarding.flow.plan.mostPopular")}
           </span>
         ) : null}
@@ -448,7 +448,7 @@ function PlanCard({
             >
               {t("onboarding.flow.plan.free")}
             </span>
-            <span className="text-muted-foreground pb-0.5 text-[10px] sm:pb-1 sm:text-sm">
+            <span className="text-muted-foreground pb-0.5 text-xs sm:pb-1 sm:text-sm">
               {t("onboarding.flow.plan.freeFor")}
             </span>
           </div>
@@ -476,7 +476,7 @@ function PlanCard({
               <s className="text-xs font-semibold text-red-500 decoration-2 sm:text-xl">
                 {perMonth}
               </s>
-              <span className="rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-bold text-green-700 sm:px-2.5 sm:text-xs dark:text-green-400">
+              <span className="rounded-full bg-green-500/15 px-2 py-0.5 text-xs font-bold text-green-700 sm:px-2.5 dark:text-green-400">
                 -{percent}%
               </span>
             </p>
@@ -496,7 +496,7 @@ function PlanCard({
             >
               {percent > 0 ? perMonthAfter : perMonth}
             </span>
-            <span className="text-muted-foreground pb-0.5 text-[10px] sm:pb-1 sm:text-sm">
+            <span className="text-muted-foreground pb-0.5 text-xs sm:pb-1 sm:text-sm">
               {t("onboarding.flow.plan.perMonth")}
             </span>
           </div>
@@ -600,7 +600,7 @@ function PlanCard({
         ))}
       </ul>
       {!sheet ? (
-        <span className="text-muted-foreground mt-2 flex items-center gap-1 text-[10px] sm:hidden">
+        <span className="text-muted-foreground mt-2 flex items-center gap-1 text-xs sm:hidden">
           <Info aria-hidden="true" className="size-3" />
           {t("onboarding.flow.plan.details")}
         </span>

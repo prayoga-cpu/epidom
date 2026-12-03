@@ -249,7 +249,7 @@ export function AccountSettingsCard({ userEmail }: { userEmail: string }) {
     <>
       <Card className="border-2">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-xl font-bold">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold sm:text-xl sm:font-bold">
             <ShieldCheck className="text-muted-foreground h-5 w-5" />
             {t("profile.accountSettings.title")}
           </CardTitle>
@@ -416,7 +416,7 @@ export function AccountSettingsCard({ userEmail }: { userEmail: string }) {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive h-auto gap-1.5 px-2 py-1 text-xs"
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive h-auto gap-1.5 px-2 py-1 text-xs max-sm:min-h-8"
                       onClick={handleRevokeOtherSessions}
                       disabled={revokeOtherSessionsMutation.isPending}
                     >
@@ -483,7 +483,7 @@ export function AccountSettingsCard({ userEmail }: { userEmail: string }) {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 h-7 w-7 shrink-0"
+                              className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 h-7 w-7 shrink-0 max-sm:size-8"
                               aria-label={t("profile.accountSettings.signOutThisDeviceAriaLabel")}
                               onClick={() => handleRevokeSession(s.id, label)}
                               disabled={isRevoking}

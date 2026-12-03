@@ -6,6 +6,13 @@ import { XIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/components/lang/optional-i18n";
+import {
+  OWN_DIRECTION,
+  OWN_GAP,
+  OWN_PADDING,
+  callerSets,
+  usePhoneDensity,
+} from "@/components/ui/phone-density";
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -49,6 +56,10 @@ function DialogContent({
 }) {
   // Optional: a dialog can render above/outside an I18nProvider (tests, error fallbacks).
   const i18n = useOptionalI18n();
+  // Phone standard inside the Store Dashboard (phone-density.tsx): 16 px of
+  // padding instead of 24 and a 32 px close button around the same 16 px icon
+  // (its centre does not move). Below sm only; a caller's own padding wins.
+  const dense = usePhoneDensity();
   return (
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay />
@@ -56,6 +67,8 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 sm:max-w-lg",
+          dense && !callerSets(className, OWN_PADDING) && "max-sm:p-4",
+          dense && !callerSets(className, OWN_GAP) && "max-sm:gap-3",
           className
         )}
         {...props}
@@ -64,7 +77,11 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+            className={cn(
+              "ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+              dense &&
+                "max-sm:top-2 max-sm:right-2 max-sm:inline-flex max-sm:size-8 max-sm:items-center max-sm:justify-center max-sm:rounded-md"
+            )}
           >
             <XIcon />
             <span className="sr-only">{i18n ? i18n.t("common.actions.close") : "Close"}</span>
@@ -86,20 +103,31 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+  // Phone standard: the actions share one row where they fit (wrapping when
+  // they do not), as they already do from sm. A caller's own direction wins.
+  const dense = usePhoneDensity();
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
+      className={cn(
+        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+        dense &&
+          !callerSets(className, OWN_DIRECTION) &&
+          "max-sm:flex-row max-sm:flex-wrap max-sm:justify-end",
+        className
+      )}
       {...props}
     />
   );
 }
 
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
+  // Phone standard: a dialog title is a section heading, 16 px.
+  const dense = usePhoneDensity();
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-lg leading-none font-semibold", className)}
+      className={cn("text-lg leading-none font-semibold", className, dense && "max-sm:text-base")}
       {...props}
     />
   );

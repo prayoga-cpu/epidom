@@ -852,7 +852,7 @@ export function EditStockCard() {
           if (!open) setDetailsOpen(false);
         }}
       >
-        <DialogContent className="max-h-[calc(90dvh/var(--app-zoom,1))] gap-6 overflow-y-auto sm:max-w-2xl">
+        <DialogContent className="max-h-[calc(90dvh/var(--app-zoom,1))] gap-6 overflow-y-auto max-sm:gap-3 sm:max-w-2xl">
           {selectedItem && (
             <>
               <DialogHeader className="min-w-0 pr-8 text-left sm:text-left">
@@ -922,16 +922,18 @@ export function EditStockCard() {
                   )}
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-lg border p-4">
-                    <p className="text-muted-foreground text-sm">
+                {/* Phone: the four figures two by two, 16 px each with 12 px
+                    labels; from sm, as before. */}
+                <div className="grid grid-cols-2 gap-2 sm:gap-4">
+                  <div className="rounded-lg border p-3 sm:p-4">
+                    <p className="text-muted-foreground text-xs sm:text-sm">
                       {t("management.editStock.stockValue")}
                     </p>
                     {/* Below zero this is not an asset — it is the cost of
                         stock that was sold but never existed. */}
                     {selectedItem.currentStock * selectedItem.costPerUnit < 0 ? (
                       <>
-                        <p className="text-destructive text-2xl font-bold">
+                        <p className="text-destructive text-base font-semibold sm:text-2xl sm:font-bold">
                           −
                           {formatPrice(
                             Math.abs(selectedItem.currentStock * selectedItem.costPerUnit)
@@ -942,43 +944,46 @@ export function EditStockCard() {
                         </p>
                       </>
                     ) : (
-                      <p className="text-2xl font-bold">
+                      <p className="text-base font-semibold sm:text-2xl sm:font-bold">
                         {formatPrice(selectedItem.currentStock * selectedItem.costPerUnit)}
                       </p>
                     )}
                   </div>
 
-                  <div className="rounded-lg border p-4">
-                    <p className="text-muted-foreground text-sm">
+                  <div className="rounded-lg border p-3 sm:p-4">
+                    <p className="text-muted-foreground text-xs sm:text-sm">
                       {t("management.editStock.minStock")}
                     </p>
-                    <p className="text-lg font-semibold">
+                    <p className="text-base font-semibold sm:text-lg">
                       {selectedItem.minStock} {selectedItem.unit}
                     </p>
                   </div>
 
-                  <div className="rounded-lg border p-4">
-                    <p className="text-muted-foreground text-sm">
+                  <div className="rounded-lg border p-3 sm:p-4">
+                    <p className="text-muted-foreground text-xs sm:text-sm">
                       {t("management.editStock.maxStock")}
                     </p>
-                    <p className="text-lg font-semibold">
+                    <p className="text-base font-semibold sm:text-lg">
                       {selectedItem.maxStock} {selectedItem.unit}
                     </p>
                   </div>
 
-                  <div className="rounded-lg border p-4">
-                    <p className="text-muted-foreground text-sm">
+                  <div className="rounded-lg border p-3 sm:p-4">
+                    <p className="text-muted-foreground text-xs sm:text-sm">
                       {t("management.editStock.expirationDate")}
                     </p>
                     {/* Editable for raw materials only — the mutation
                         behind it is the material endpoint, and products
                         carry `shelfLife` rather than an expiry date. */}
                     {selectedItem.type !== "material" ? (
-                      <p className="text-muted-foreground text-lg font-semibold">&mdash;</p>
+                      <p className="text-muted-foreground text-base font-semibold sm:text-lg">&mdash;</p>
                     ) : (
                       <Popover open={expirationPopoverOpen} onOpenChange={setExpirationPopoverOpen}>
                         <PopoverTrigger asChild>
-                          <Button variant="ghost" className="h-auto p-0 text-lg font-semibold">
+                          <Button
+                            variant="ghost"
+                            className="h-auto p-0 text-base font-semibold max-sm:min-h-8 max-sm:justify-start max-sm:text-left max-sm:text-sm max-sm:whitespace-normal sm:text-lg"
+                          >
                             <CalendarIcon className="mr-1 h-4 w-4" />
                             {selectedItem.expirationDate
                               ? formatDate(selectedItem.expirationDate)
@@ -1020,7 +1025,8 @@ export function EditStockCard() {
               <div className="min-w-0 space-y-4">
                 <h4 className="font-semibold">{t("management.editStock.quickActions")}</h4>
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                {/* Phone: two by two; a long label wraps inside its button. */}
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 max-sm:[&>button]:h-auto max-sm:[&>button]:min-h-9 max-sm:[&>button]:whitespace-normal">
                   <Button
                     variant="outline"
                     onClick={() => {

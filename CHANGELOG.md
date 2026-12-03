@@ -9,6 +9,18 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.55.0] - 2026-12-04 · ux
+
+- **The schedule fits a phone.** On a phone the week's roster is now a list of days, each with who works and which shift, instead of a grid you had to scroll sideways. Tap a shift to change it, the « + » beside a name to add one, or « + Name » for someone who is free that day. Its three buttons (Blocks, Template, Publish) share one row. The attendance log, the hours and overtime, and the salary tab are short rows too, each figure with its name (« Expected 8h · Worked 8h 30m »).
+- **Shifts fits a phone.** Each till session is a block: when and who, the difference, then the opening cash, cash sales, expected and counted cash on one line, and the report button. The cash log is one row per entry, with its amount and its reason. The three totals share one row.
+- **Staff is quicker to read.** Each member is one row with their role and two small buttons (edit, deactivate), and their badges underneath. The security note shows three lines and a « Read more ».
+- **The menu on a phone.** The menu rows are 40 px tall, the section names and the plan labels are larger, the store and zoom controls read like the search field above them, and every button in it, the close arrow included, is easy to tap.
+- **Dialogs on a phone.** The dialogs of Stock, Finance and every other page have smaller margins, 16 px titles, small field labels and 16 px fields (an iPhone no longer zooms in when you tap a field), and their Cancel and Save buttons side by side. Switches, checkboxes and tabs are easier to tap.
+- **Customers say what their numbers are.** The second line of each customer now reads « 12 orders · last visit 3 Dec » instead of « 12 · 3 Dec », in English, French, Indonesian and Thai.
+- **Production's explanation is readable on a phone.** The bake-and-sell drawing is drawn top to bottom in normal-size text instead of a small picture that scrolled sideways.
+- **Smaller fixes on a phone.** Phone Orders shows its four tabs in two rows instead of cutting « Analytics » off, with less space between its fields. The stock item window shows its four figures two by two. Settings, Analytics, Help, the changelog, the menu editor and the setup steps use the phone sizes too (no text under 12 px, 16 px section titles), Analytics no longer repeats its title, and supplier phone numbers and e-mails are easier to tap. Four Finance tabs (Sales patterns, Tax, By shift block, Labour) and Settings on a small phone no longer let the whole page slide sideways.
+- Tablets (iPad included) and desktop are unchanged.
+
 ## [3.54.1] - 2026-12-03 · fix
 
 - **The language button in the phone menu can be seen again.** In light mode, the menu that opens from the top right of the dashboard drew the language button (the globe and « EN ») in cream on a white card, so it was invisible. It now takes the menu's own colours, in light and in dark mode. On a phone the bug-report button beside the light/dark switch now matches it. It had looked like this since the website redesign in May.

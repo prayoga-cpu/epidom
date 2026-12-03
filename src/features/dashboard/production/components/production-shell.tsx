@@ -53,7 +53,9 @@ export function ProductionShell({ storeId, canManageSettings }: ProductionShellP
 
   if (!enabled) {
     return (
-      <div className="flex flex-1 items-center justify-center p-2 sm:p-6">
+      // Phone: no extra frame around the card, so its text sits 18 px from the
+      // screen edge (it was 26, over the standard's 20).
+      <div className="flex flex-1 items-center justify-center p-0 sm:p-6">
         <Card className="max-w-2xl min-w-0">
           <CardContent className="flex flex-col items-center gap-4 pt-6 text-center">
             <div className="bg-muted rounded-full p-4">

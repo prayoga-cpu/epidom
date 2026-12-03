@@ -89,7 +89,7 @@ export function NewOrdersCard({ storeId }: NewOrdersCardProps) {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-0.5">
             <div className="flex items-center gap-2">
-              <CardTitle className="text-lg">{t("dashboard.newOrders.title")}</CardTitle>
+              <CardTitle className="text-base sm:text-lg">{t("dashboard.newOrders.title")}</CardTitle>
               {hasPending && (
                 <Badge className="bg-amber-500 text-white hover:bg-amber-500">
                   {pendingOrders.length}
@@ -137,7 +137,7 @@ export function NewOrdersCard({ storeId }: NewOrdersCardProps) {
                 <div className="min-w-0">
                   <p className="truncate font-medium">{order.customerName || order.orderNumber}</p>
                   <div className="text-muted-foreground mt-0.5 flex items-center gap-2 text-xs">
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-[10px] max-sm:text-xs">
                       {SOURCE_LABELS[order.source] ?? order.source}
                     </Badge>
                     <span>{formatRelativeTime(order.createdAt)}</span>

@@ -7,6 +7,7 @@ import { UpgradeGateProvider } from "@/features/billing/upgrade/upgrade-modal";
 import { OfflineSyncProvider } from "@/features/dashboard/shared/offline-sync-provider";
 import { GlobalSearchDialog } from "@/features/dashboard/shared/global-search-dialog";
 import { useScrollChrome } from "@/features/dashboard/shared/hooks/use-scroll-chrome";
+import { PhoneDensityProvider } from "@/components/ui/phone-density";
 
 /**
  * PageShell Component
@@ -31,7 +32,11 @@ export function PageShell({ children }: { children: React.ReactNode }) {
   // 100dvh, not 100vh: this box is the whole app's height with its own scroller
   // inside, and iOS Safari sizes vh as if the toolbar were hidden, which pushed the
   // last rows of a long page under the toolbar.
+  // PhoneDensityProvider: the dashboard follows the phone standard, so its
+  // dialogs, selects, tabs and switches take their phone sizes below sm
+  // (src/components/ui/phone-density.tsx). POS Mode has no provider.
   return (
+    <PhoneDensityProvider>
     <OfflineSyncProvider>
       <div
         {...rootProps}
@@ -95,5 +100,6 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       </div>
       <GlobalSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </OfflineSyncProvider>
+    </PhoneDensityProvider>
   );
 }

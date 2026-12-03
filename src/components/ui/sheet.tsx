@@ -6,6 +6,7 @@ import { XIcon, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/components/lang/optional-i18n";
+import { usePhoneDensity } from "@/components/ui/phone-density";
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;
@@ -71,6 +72,9 @@ function SheetContent({
   // Optional: a sheet can render above/outside an I18nProvider (tests, error fallbacks).
   const i18n = useOptionalI18n();
   const tr = (key: string, fallback: string) => (i18n ? i18n.t(key) : fallback);
+  // Phone standard inside the Store Dashboard: the corner close button is a
+  // 32-36 px box around the same icon, its centre unmoved (phone-density.tsx).
+  const dense = usePhoneDensity();
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -113,7 +117,11 @@ function SheetContent({
               "ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none",
               // Pinned to the screen edge the sheet is anchored to, so dismissing
               // it is always a reach toward the side it will disappear into.
-              side === "left" ? "left-4" : "right-4"
+              side === "left" ? "left-4" : "right-4",
+              dense &&
+                "max-sm:top-2 max-sm:inline-flex max-sm:items-center max-sm:justify-center max-sm:rounded-md",
+              dense && (side === "left" ? "max-sm:left-2" : "max-sm:right-2"),
+              dense && (navigation ? "max-sm:size-9" : "max-sm:size-8")
             )}
           >
             {navigation ? (

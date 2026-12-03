@@ -136,7 +136,8 @@ interface RichTextProps {
 export function RichText({
   children,
   strongClassName = "text-foreground font-semibold",
-  codeClassName = "bg-muted text-foreground rounded px-1 py-0.5 font-mono text-[0.85em]",
+  // 0.85em of the 14 px changelog body is 11.9 px: 12 on a phone (the floor).
+  codeClassName = "bg-muted text-foreground rounded px-1 py-0.5 font-mono text-[0.85em] max-sm:text-xs",
   linkClassName = "text-primary underline underline-offset-2",
 }: RichTextProps) {
   return (

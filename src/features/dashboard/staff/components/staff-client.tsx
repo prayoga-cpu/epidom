@@ -49,6 +49,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { usePhone } from "@/hooks/use-phone";
 import type { StaffRole } from "@prisma/client";
 import {
   STAFF_ROLE_LABEL_KEYS,
@@ -190,7 +191,10 @@ function AccountBadge({
 }) {
   if (member.hasLinkedAccount) {
     return (
-      <Badge variant="outline" className="gap-1 border-emerald-400 text-emerald-600">
+      <Badge
+        variant="outline"
+        className="gap-1 border-emerald-400 text-emerald-600 max-sm:text-emerald-700 max-sm:dark:text-emerald-400"
+      >
         <ShieldCheck className="h-3 w-3" aria-hidden />
         {t("pages.staffAccountLinked")}
       </Badge>
@@ -198,7 +202,10 @@ function AccountBadge({
   }
   if (member.hasPendingAccountInvite) {
     return (
-      <Badge variant="outline" className="border-amber-400 text-amber-600">
+      <Badge
+        variant="outline"
+        className="border-amber-400 text-amber-600 max-sm:text-amber-700 max-sm:dark:text-amber-400"
+      >
         {t("pages.staffAccountInvitePending")}
       </Badge>
     );
@@ -260,6 +267,10 @@ export function StaffClient({
   const [editTarget, setEditTarget] = useState<StaffMember | null>(null);
   const [setPinOpen, setSetPinOpen] = useState(false);
   const { data: pinStatus } = useOwnerPinStatus();
+  // Phone: each member is one compact row with its two actions as icon buttons,
+  // and the security notice stops at three lines (see usePhone).
+  const phone = usePhone();
+  const [noticeOpen, setNoticeOpen] = useState(false);
 
   // Edit form state
   const [editName, setEditName] = useState("");
@@ -540,7 +551,20 @@ export function StaffClient({
       </div>
 
       <div className="bg-muted/20 text-muted-foreground rounded-lg border p-3 text-xs leading-normal">
-        {t("pages.staffSecurityNotice").replace("{time}", storeTimeZoneLabel)}
+        <p id="staff-security-notice" className={cn(phone && !noticeOpen && "line-clamp-3")}>
+          {t("pages.staffSecurityNotice").replace("{time}", storeTimeZoneLabel)}
+        </p>
+        {phone && (
+          <button
+            type="button"
+            aria-expanded={noticeOpen}
+            aria-controls="staff-security-notice"
+            className="text-foreground -my-1 inline-flex min-h-8 items-center text-xs font-medium underline underline-offset-2"
+            onClick={() => setNoticeOpen((open) => !open)}
+          >
+            {noticeOpen ? t("pages.staffSecurityNoticeLess") : t("pages.staffSecurityNoticeMore")}
+          </button>
+        )}
       </div>
 
       {/* Owner account row — the one persona StaffRole.OWNER and
@@ -571,7 +595,76 @@ export function StaffClient({
             <p className="text-muted-foreground text-sm">{t("pages.staffNoStaffYet")}</p>
           </div>
         ) : (
-          staff.map((member) => (
+          staff.map((member) =>
+            phone ? (
+              // Phone: one row (name, role, edit, deactivate) and a line of
+              // badges under it; the actions are 32 px icon buttons named by
+              // their label and the member.
+              <div key={member.id} className="space-y-1 border-b px-1 py-2">
+                <div className="flex items-center gap-2">
+                  <p className="min-w-0 flex-1 truncate text-sm font-semibold">{member.name}</p>
+                  <Badge variant="secondary" className="shrink-0">
+                    {displayRoleLabel(member)}
+                  </Badge>
+                  <div className="flex shrink-0 items-center">
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={() => openEdit(member)}
+                      aria-label={`${t("common.actions.edit")} — ${member.name}`}
+                    >
+                      <Pencil className="h-4 w-4" aria-hidden />
+                    </Button>
+                    {member.isActive && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        disabled={activeCount <= 1 || member.role === "OWNER"}
+                        onClick={async () => {
+                          const ok = await confirm({
+                            title: t("pages.staffDeactivateTitle"),
+                            description: t("pages.staffDeactivateDesc").replace("{name}", member.name),
+                            variant: "destructive",
+                            confirmText: t("pages.staffDeactivateConfirm"),
+                            cancelText: t("actions.cancel"),
+                          });
+                          if (ok) deactivateMutation.mutate(member.id);
+                        }}
+                        aria-label={`${t("pages.staffDeactivateConfirm")} — ${member.name}`}
+                      >
+                        <UserX className="h-4 w-4" aria-hidden />
+                      </Button>
+                    )}
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {member.username && (
+                    <span className="text-muted-foreground text-xs">@{member.username}</span>
+                  )}
+                  <Badge variant={member.isActive ? "default" : "outline"}>
+                    {member.isActive ? t("pages.staffActive") : t("pages.staffInactive")}
+                  </Badge>
+                  {/* 700 shades: the 600s read 3.2:1 on the white card. */}
+                  {member.inviteStatus === "pending" && (
+                    <Badge
+                      variant="outline"
+                      className="border-amber-400 text-amber-700 dark:text-amber-400"
+                    >
+                      {t("pages.staffInvitePending")}
+                    </Badge>
+                  )}
+                  {member.inviteStatus === "accepted" && (
+                    <Badge
+                      variant="outline"
+                      className="border-emerald-400 text-emerald-700 dark:text-emerald-400"
+                    >
+                      {t("pages.staffInvited")}
+                    </Badge>
+                  )}
+                  <AccountBadge member={member} t={t} />
+                </div>
+              </div>
+            ) : (
             <div
               key={member.id}
               className="sm:bg-muted/50 space-y-1.5 border-b p-2 sm:space-y-3 sm:rounded-lg sm:border sm:p-4"
@@ -638,7 +731,8 @@ export function StaffClient({
                 )}
               </div>
             </div>
-          ))
+            )
+          )
         )}
       </div>
 
