@@ -9,7 +9,7 @@
 
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Search, Lock, Monitor, ArrowRight, CircleHelp } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -271,7 +271,9 @@ function MobileSidebar({ navigation }: { navigation: NavSection[] }) {
             <span className="text-muted-foreground text-xs font-medium">
               {t("common.language.label")}
             </span>
-            <LangSwitcher className="w-full" />
+            {/* tone="surface": the drawer is a card (white in light mode). The
+                default tone is cream for the navy bars and vanished here. */}
+            <LangSwitcher className="w-full" tone="surface" />
           </div>
           {/* Zoom sits with the other per-device display preferences: on a phone
               the drawer is where language and theme live, so it is where someone
@@ -280,13 +282,11 @@ function MobileSidebar({ navigation }: { navigation: NavSection[] }) {
             <span className="text-muted-foreground text-xs font-medium">{t("nav.zoom")}</span>
             <ZoomControl label="none" />
           </div>
-          {/* Quick actions: theme + feedback. Styled for the light card surface
-              (override the topbar-only cream color to the themed foreground). */}
-          <div className="text-foreground flex items-center gap-1">
+          {/* Quick actions: theme + feedback, in the card's own colours (both
+              controls default to cream, which only reads on the navy rail). */}
+          <div className="flex items-center gap-1">
             <ThemeToggle tone="surface" />
-            <div style={{ "--epi-cream-50": "var(--foreground)" } as CSSProperties}>
-              <FeedbackButton />
-            </div>
+            <FeedbackButton tone="surface" />
           </div>
           <PwaInstallTrigger variant="full" />
           <OfflineSyncTrigger variant="full" />
@@ -300,9 +300,11 @@ function MobileSidebar({ navigation }: { navigation: NavSection[] }) {
               <span>{t("nav.help")}</span>
             </Link>
           )}
+          {/* 40 px tall on a phone, like Help above it (it was a 16 px tap
+              target); from sm, as before. */}
           <Link
             href={storeId ? `/store/${storeId}/changelog` : "/changelog"}
-            className="text-muted-foreground hover:text-foreground flex items-center justify-between gap-2 text-xs transition-colors"
+            className="text-muted-foreground hover:text-foreground flex items-center justify-between gap-2 text-xs transition-colors max-sm:min-h-10"
           >
             <span>{t("footer.linkChangelog")}</span>
             <span className="font-medium">{`v${APP_VERSION}`}</span>

@@ -14,7 +14,23 @@ vi.mock("@/features/dashboard/shared/hooks/use-current-store", () => ({
 vi.mock("@/features/dashboard/shared/store-switcher", () => ({
   StoreSwitcher: () => null,
 }));
-vi.mock("@/components/lang/lang-switcher", () => ({ default: () => null }));
+// Probes that show which tone each quick control was given (the drawer is a
+// light card in light mode; the default tones are cream for the navy bars).
+vi.mock("@/components/lang/lang-switcher", () => ({
+  default: ({ tone = "dark" }: { tone?: string }) => (
+    <span data-testid="lang-switcher" data-tone={tone} />
+  ),
+}));
+vi.mock("@/features/dashboard/shared/theme-toggle", () => ({
+  ThemeToggle: ({ tone = "topbar" }: { tone?: string }) => (
+    <span data-testid="theme-toggle" data-tone={tone} />
+  ),
+}));
+vi.mock("@/features/dashboard/feedback/components/feedback-button", () => ({
+  FeedbackButton: ({ tone = "topbar" }: { tone?: string }) => (
+    <span data-testid="feedback-button" data-tone={tone} />
+  ),
+}));
 // The drawer's install / offline footer needs providers this test does not mount.
 vi.mock("@/features/dashboard/shared/pwa-install-dialog", () => ({
   OfflineSyncTrigger: () => null,
@@ -275,6 +291,28 @@ describe("Sidebar grouping (phone drawer)", () => {
     expect(hrefs()).toContain("/store/store-1/management");
     // The category strip steps aside while searching.
     expect(screen.queryByRole("button", { name: "nav.sections.general" })).toBeNull();
+  });
+});
+
+// 3.54.1: the owner could not see the drawer's language switcher. It rendered
+// in its default cream-on-navy tone on the drawer's white card.
+describe("Sidebar quick controls (phone drawer)", () => {
+  it("renders language, theme and feedback in the card's own tone, never the navy-bar cream", () => {
+    renderSidebar("OPERATIONS");
+    for (const id of ["lang-switcher", "theme-toggle", "feedback-button"]) {
+      expect(screen.getByTestId(id), id).toHaveAttribute("data-tone", "surface");
+    }
+  });
+
+  // It was a 16 px tap target (text-xs, no height); Help above it is 40 px.
+  // The drawer also opens on an iPad, where it stays as it was: max-sm: only.
+  it("the Changelog row is 40 px tall on a phone", () => {
+    renderSidebar("OPERATIONS");
+    const changelog = screen.getByRole("link", { name: /footer\.linkChangelog/ });
+    expect(changelog).toHaveAttribute("href", "/store/store-1/changelog");
+    const classes = changelog.className.split(/\s+/);
+    expect(classes).toContain("max-sm:min-h-10");
+    expect(classes.filter((c) => /^min-h-/.test(c))).toEqual([]);
   });
 });
 

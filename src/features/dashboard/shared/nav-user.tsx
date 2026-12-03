@@ -93,14 +93,21 @@ function useNavUserModel() {
   };
 }
 
+/**
+ * Shown in the avatar dropdown (sm and up) and in the phone drawer's Account
+ * block (below sm only). `max-sm:text-xs` is the phone drawer's: 12 px, the
+ * phone standard's floor for a label; from sm the badge stays 9 px. The Staff
+ * colour applies at every width: amber-600 on its tint was 2.8:1 in light mode
+ * and 4.5 in dark, on the drawer's card and on the dropdown's popover alike.
+ */
 function RoleBadge({ actingAsStaff }: { actingAsStaff: boolean }) {
   const { t } = useI18n();
   return actingAsStaff ? (
-    <span className="shrink-0 rounded-full border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-amber-600 uppercase">
+    <span className="shrink-0 rounded-full border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-amber-800 uppercase max-sm:text-xs dark:text-amber-400">
       {t("nav.staff")}
     </span>
   ) : (
-    <span className="shrink-0 rounded-full border border-violet-400/40 bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-violet-600 uppercase">
+    <span className="shrink-0 rounded-full border border-violet-400/40 bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-violet-600 uppercase max-sm:text-xs dark:text-violet-300">
       Beta
     </span>
   );
@@ -223,6 +230,9 @@ export function NavUser({ variant = "topbar", compact = false }: NavUserProps = 
             </DropdownMenuItem>
           )}
 
+          {/* The coloured rows below are on the white popover in light mode,
+              where the 400 shades were 2.9:1 (red) and 1.9:1 (emerald): light
+              mode takes the drawer's darker shades, dark mode keeps the 400s. */}
           <DropdownMenuSeparator />
           {actingAsStaff && (
             <DropdownMenuItem onClick={handleReturnToPicker}>
@@ -232,7 +242,7 @@ export function NavUser({ variant = "topbar", compact = false }: NavUserProps = 
           )}
           <DropdownMenuItem
             onClick={handleOwnerAccountLogout}
-            className="text-red-400 focus:bg-red-500/10 focus:text-red-400"
+            className="text-red-600 focus:bg-red-500/10 focus:text-red-700 dark:text-red-400 dark:focus:text-red-400"
           >
             <LogOut className="mr-2 h-3.5 w-3.5" />
             {t("nav.logoutOwnerAccount")}
@@ -244,7 +254,7 @@ export function NavUser({ variant = "topbar", compact = false }: NavUserProps = 
               {hasAdminPages && (
                 <DropdownMenuItem
                   onClick={() => router.push("/admin")}
-                  className="text-red-400 focus:bg-red-500/10 focus:text-red-400"
+                  className="text-red-600 focus:bg-red-500/10 focus:text-red-700 dark:text-red-400 dark:focus:text-red-400"
                 >
                   <Shield className="mr-2 h-3.5 w-3.5" />
                   {t("nav.adminPanel")}
@@ -253,7 +263,7 @@ export function NavUser({ variant = "topbar", compact = false }: NavUserProps = 
               {canSeeRevenue && (
                 <DropdownMenuItem
                   onClick={() => router.push("/admin/revenue")}
-                  className="text-emerald-400 focus:bg-emerald-500/10 focus:text-emerald-400"
+                  className="text-emerald-700 focus:bg-emerald-500/10 focus:text-emerald-700 dark:text-emerald-400 dark:focus:text-emerald-400"
                 >
                   <TrendingUp className="mr-2 h-3.5 w-3.5" />
                   {t("nav.revenueReport")}
@@ -262,7 +272,7 @@ export function NavUser({ variant = "topbar", compact = false }: NavUserProps = 
               {isPartner && (
                 <DropdownMenuItem
                   onClick={() => router.push("/admin/my-referrals")}
-                  className="text-amber-400 focus:bg-amber-500/10 focus:text-amber-400"
+                  className="text-amber-700 focus:bg-amber-500/10 focus:text-amber-700 dark:text-amber-400 dark:focus:text-amber-400"
                 >
                   <Handshake className="mr-2 h-3.5 w-3.5" />
                   {t("partnerPortal.menuItem")}
@@ -304,10 +314,12 @@ function DrawerAction({
       className={cn(
         "flex min-h-10 w-full items-center gap-2.5 rounded-md px-2 text-left text-sm transition-colors active:scale-[0.98]",
         tone === "default" && "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
-        tone === "danger" && "text-red-500 hover:bg-red-500/10",
-        tone === "admin" && "text-red-500 hover:bg-red-500/10",
-        tone === "revenue" && "text-emerald-600 hover:bg-emerald-500/10 dark:text-emerald-400",
-        tone === "partner" && "text-amber-600 hover:bg-amber-500/10 dark:text-amber-400"
+        // The 600 shades are under 4.5:1 on the white drawer in light mode (red
+        // 3.8, emerald 3.7, amber 3.2); dark mode keeps its lighter shades.
+        tone === "danger" && "text-red-600 hover:bg-red-500/10 dark:text-red-500",
+        tone === "admin" && "text-red-600 hover:bg-red-500/10 dark:text-red-500",
+        tone === "revenue" && "text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400",
+        tone === "partner" && "text-amber-700 hover:bg-amber-500/10 dark:text-amber-400"
       )}
     >
       <Icon className="size-4 shrink-0" aria-hidden />

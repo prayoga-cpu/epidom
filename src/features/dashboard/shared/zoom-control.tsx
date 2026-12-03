@@ -45,9 +45,18 @@ export function ZoomControl({ label = "stacked" }: ZoomControlProps) {
 
   // A narrow screen can't zoom in without the layout dropping below the width it
   // was built for (see `maxZoomForWidth`). Say so under the stepper, or the
-  // disabled "+" reads as a control that doesn't work on a phone.
+  // disabled "+" reads as a control that doesn't work on a phone. 12 px on a
+  // phone in the Back Office drawer (`none`), the phone standard's floor for a
+  // hint; POS Mode's card (`inline`) and the dropdown keep 11 px.
   const hint = limitedByScreen ? (
-    <p className="text-muted-foreground px-1 pt-1 text-[11px] leading-snug">{t("nav.zoomLimit")}</p>
+    <p
+      className={cn(
+        "text-muted-foreground px-1 pt-1 text-[11px] leading-snug",
+        label === "none" && "max-sm:text-xs"
+      )}
+    >
+      {t("nav.zoomLimit")}
+    </p>
   ) : null;
 
   const stepper = (

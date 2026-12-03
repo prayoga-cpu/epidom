@@ -1298,6 +1298,15 @@ html[data-app-zoomed] [data-radix-popper-content-wrapper] > * {
   background: rgba(6, 15, 27, 0.8);
   border-color: rgba(245, 244, 220, 0.14);
 }
+/* The signed-in pages that share this header (the store list, the profile)
+   follow the light / dark theme. Over a light page the navy glass turns grey and
+   its cream controls (language, theme toggle, logo) fell to about 2:1, so in
+   light mode the bar is solid navy there. Dark mode keeps the glass (navy over
+   navy). The website is always dark and never sets data-app. */
+:root:not(.dark) .epi-floating-nav[data-app] {
+  background: var(--epi-navy-850);
+  color: var(--epi-cream-50);
+}
 /* Below Tailwind's lg (1024px), where the header swaps its links for the menu
    button. Ending at 1024px itself hid BOTH at exactly 1024 (iPad landscape). */
 @media (max-width: 1023.98px) {

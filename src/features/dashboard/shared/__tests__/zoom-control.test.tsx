@@ -128,4 +128,24 @@ describe("ZoomControl", () => {
       expect(zoomIn()).toBeInTheDocument();
     });
   });
+
+  // The phone standard's floor for a hint is 12 px. Only the Back Office drawer
+  // (`none`) is changed, and only below sm: POS Mode's card (`inline`) and the
+  // account dropdown (`stacked`) keep 11 px.
+  describe("the narrow-screen hint's size", () => {
+    beforeEach(() => setViewportWidth(390));
+
+    it("in the drawer: 12 px on a phone, 11 px from sm", () => {
+      render(<ZoomControl label="none" />);
+      const classes = screen.getByText("nav.zoomLimit").className.split(/\s+/);
+      expect(classes).toEqual(expect.arrayContaining(["text-[11px]", "max-sm:text-xs"]));
+    });
+
+    it.each(["inline", "stacked"] as const)("%s (POS Mode, the dropdown): unchanged, 11 px", (label) => {
+      render(<ZoomControl label={label} />);
+      const classes = screen.getByText("nav.zoomLimit").className.split(/\s+/);
+      expect(classes).toContain("text-[11px]");
+      expect(classes).not.toContain("max-sm:text-xs");
+    });
+  });
 });

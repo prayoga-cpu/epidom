@@ -18,8 +18,21 @@ const LANGS: { value: Locale; short: string }[] = [
   { value: "th", short: "TH" },
 ];
 
-export function StorefrontControls({ className = "" }: { className?: string }) {
+export function StorefrontControls({
+  className = "",
+  overlay = false,
+}: {
+  className?: string;
+  /**
+   * Drawn over the store's hero image or gradient (the profile page) rather
+   * than a page header. The pills are 60% see-through, so over a dark photo
+   * the moon fell to 2:1 in light mode (a bright one: the sun 2.5:1 in dark);
+   * on a phone they are solid there. From sm, unchanged.
+   */
+  overlay?: boolean;
+}) {
   const { locale, setLocale, t } = useI18n();
+  const pill = overlay ? "bg-muted/60 max-sm:bg-card max-sm:shadow-sm" : "bg-muted/60";
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
@@ -38,7 +51,7 @@ export function StorefrontControls({ className = "" }: { className?: string }) {
       <div
         role="group"
         aria-label={t("common.language.label")}
-        className="border-border bg-muted/60 flex items-center rounded-full border p-0.5"
+        className={`border-border ${pill} flex items-center rounded-full border p-0.5`}
       >
         <Globe className="text-muted-foreground mx-1 size-3.5" aria-hidden="true" />
         {LANGS.map((l) => {
@@ -69,7 +82,7 @@ export function StorefrontControls({ className = "" }: { className?: string }) {
         onClick={() => setTheme(isDark ? "light" : "dark")}
         aria-label={t("common.theme.toggle")}
         title={mounted ? (isDark ? t("common.theme.light") : t("common.theme.dark")) : undefined}
-        className="border-border bg-muted/60 text-muted-foreground hover:text-foreground flex size-8 items-center justify-center rounded-full border transition-colors"
+        className={`border-border ${pill} text-muted-foreground hover:text-foreground flex size-8 items-center justify-center rounded-full border transition-colors`}
       >
         {mounted && isDark ? (
           <Sun className="size-4" aria-hidden="true" />

@@ -272,7 +272,7 @@ export const SiteHeader = memo(function SiteHeader({
             {menu.sections.map((section, i) => (
               <li key={i}>
                 {section.headingKey ? (
-                  <p className="m-0 px-3 pt-2 pb-1 text-[11px] tracking-[0.14em] text-[var(--epi-cream-50)]/40 uppercase">
+                  <p className="m-0 px-3 pt-2 pb-1 text-[11px] tracking-[0.14em] text-[var(--epi-cream-50)]/60 uppercase">
                     {t(section.headingKey)}
                   </p>
                 ) : null}
@@ -359,6 +359,10 @@ export const SiteHeader = memo(function SiteHeader({
     <nav
       className="epi-floating-nav backdrop-blur-xs"
       data-scrolled={scrolled ? "" : undefined}
+      // The signed-in pages (store list, profile) follow the light / dark theme,
+      // unlike the always-dark website: globals.css keeps the bar solid navy
+      // there in light mode, where the glass turns grey under its cream controls.
+      data-app={variant === "authenticated" ? "" : undefined}
       role="navigation"
       aria-label={t("common.nav.mainHeader")}
     >
@@ -390,7 +394,10 @@ export const SiteHeader = memo(function SiteHeader({
       {/* Right side */}
       <div className="flex items-center gap-3">
         <div className="hidden items-center gap-3 lg:flex">
-          <LangSwitcher urlDriven />
+          {/* Only the website has a page per language (/en/pricing): on the
+              store list and the profile a URL-driven switch went to a 404
+              (/en/stores), so there it switches the app's language in place. */}
+          <LangSwitcher urlDriven={variant === "landing"} />
           {showThemeToggle && <ThemeToggle />}
           {mounted && showLogin && (
             <Link
@@ -471,7 +478,7 @@ export const SiteHeader = memo(function SiteHeader({
                   <div>
                     <div
                       className="mb-2 px-3 py-2 text-xs font-semibold tracking-wider uppercase"
-                      style={{ color: "var(--epi-cream-50)", opacity: 0.4 }}
+                      style={{ color: "var(--epi-cream-50)", opacity: 0.6 }}
                     >
                       {t("common.nav.menu")}
                     </div>
@@ -526,7 +533,7 @@ export const SiteHeader = memo(function SiteHeader({
                     )}
                   </div>
                   <div className="flex-shrink-0">
-                    <LangSwitcher dropUp urlDriven />
+                    <LangSwitcher dropUp urlDriven={variant === "landing"} />
                   </div>
                   {showThemeToggle && (
                     <div className="flex-shrink-0">

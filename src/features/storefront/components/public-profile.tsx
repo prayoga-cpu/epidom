@@ -208,7 +208,7 @@ export function PublicProfile({ storefront }: PublicProfileProps) {
           />
         )}
         <div className="absolute top-3 right-3 z-10">
-          <StorefrontControls />
+          <StorefrontControls overlay />
         </div>
       </div>
 
