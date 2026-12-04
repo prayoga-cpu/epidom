@@ -42,3 +42,12 @@ export const OWN_DIRECTION = /(?:^|\s)!?flex-(?:col|row)/;
 export function callerSets(className: string | undefined, family: RegExp): boolean {
   return !!className && family.test(className);
 }
+
+/**
+ * A tab that may wrap its label onto two lines below sm, for a tab list whose
+ * labels are long in some language (« Heures et heures supplémentaires »).
+ * `TabsTrigger` is `whitespace-nowrap` with a fixed-height box; a list that
+ * must fit a 360 px phone in fr / th lets its triggers grow instead.
+ */
+export const PHONE_WRAPPING_TAB =
+  "max-sm:h-auto max-sm:min-h-8 max-sm:py-1.5 max-sm:leading-tight max-sm:whitespace-normal";

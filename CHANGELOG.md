@@ -19,7 +19,13 @@ Bump the version in `package.json` and `src/lib/version.ts` with every release.
 - **Customers say what their numbers are.** The second line of each customer now reads « 12 orders · last visit 3 Dec » instead of « 12 · 3 Dec », in English, French, Indonesian and Thai.
 - **Production's explanation is readable on a phone.** The bake-and-sell drawing is drawn top to bottom in normal-size text instead of a small picture that scrolled sideways.
 - **Smaller fixes on a phone.** Phone Orders shows its four tabs in two rows instead of cutting « Analytics » off, with less space between its fields. The stock item window shows its four figures two by two. Settings, Analytics, Help, the changelog, the menu editor and the setup steps use the phone sizes too (no text under 12 px, 16 px section titles), Analytics no longer repeats its title, and supplier phone numbers and e-mails are easier to tap. Four Finance tabs (Sales patterns, Tax, By shift block, Labour) and Settings on a small phone no longer let the whole page slide sideways.
-- Tablets (iPad included) and desktop are unchanged.
+- **Customers keep their contact on a phone.** A customer's phone and e-mail now show in full on their own line; the order count and last visit sit on the next line instead of squeezing them.
+- **No language pushes the page sideways any more.** The Schedule's attendance tabs (« Journal des pointages », « Heures et heures supplémentaires », « Salaires ») share the row and wrap their labels; the Stock log's date field and the supplier-orders tab no longer widen the page in French; the menu rows of Phone Orders wrap their badges instead of pushing « Modifier » off the screen.
+- **Finance filters show their whole value.** « All Payment Methods », « Tous les moyens de paiement », the till session, category and department take the full row on a phone, so nothing is cut at 16 px.
+- **A long dialog title stays clear of the close button**, so a tap on its last letters no longer closes the window. Cancel and Save keep their order when they stack, and a form that has been submitted keeps the room for its error lines, so the next field does not slide away under your thumb.
+- **Smaller controls fixed in Staff, Data and the checkboxes.** The staff window's small labels (« MASTER », « General », « Operations »…) are 12 px, its links and collapsible headers are 32 px tall, « Add supplier » in the materials window too, and every checkbox is 34 px to tap.
+- **Phone Orders' selected tab is readable in light mode at every width** (a dark gold on white, 5.4 to 1, instead of a pale gold at 1.7 to 1; dark mode is unchanged), and the Store Profile card has its space under the title on a phone.
+- Tablets (iPad included) and desktop are unchanged, apart from the readable selected tab of Phone Orders just above.
 
 ## [3.54.1] - 2026-12-03 · fix
 

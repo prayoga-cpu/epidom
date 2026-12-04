@@ -41,6 +41,7 @@ import { toast } from "sonner";
 import { MapPin, ImageOff, Printer, CheckCheck } from "lucide-react";
 import { DateRangeField } from "@/components/ui/date-range-field";
 import { usePhone } from "@/hooks/use-phone";
+import { PHONE_WRAPPING_TAB } from "@/components/ui/phone-density";
 import type { StaffRole } from "@prisma/client";
 import type { HoursReportRow } from "@/lib/attendance/hours-report";
 import { isOvertimeDecidable, type OvertimeDecisionValue } from "@/lib/attendance/overtime-approval";
@@ -496,10 +497,21 @@ export function ScheduleLog({ storeId, staff, canSeePayroll = false }: ScheduleL
       </div>
 
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as LogTab)}>
-        <TabsList className="overflow-x-auto">
-          <TabsTrigger value="log">{t("pages.attendanceLogTab")}</TabsTrigger>
-          <TabsTrigger value="hours">{t("pages.attendanceHoursTab")}</TabsTrigger>
-          {canSeePayroll && <TabsTrigger value="salary">{t("pages.payrollTab")}</TabsTrigger>}
+        {/* Phone: the tabs share the row and wrap their labels (« Heures et
+            heures supplémentaires » is 280 px on one line), so no locale pushes
+            the page sideways. From sm, one scrolling row as before. */}
+        <TabsList className="overflow-x-auto max-sm:grid max-sm:h-auto max-sm:w-full max-sm:auto-cols-fr max-sm:grid-flow-col">
+          <TabsTrigger value="log" className={PHONE_WRAPPING_TAB}>
+            {t("pages.attendanceLogTab")}
+          </TabsTrigger>
+          <TabsTrigger value="hours" className={PHONE_WRAPPING_TAB}>
+            {t("pages.attendanceHoursTab")}
+          </TabsTrigger>
+          {canSeePayroll && (
+            <TabsTrigger value="salary" className={PHONE_WRAPPING_TAB}>
+              {t("pages.payrollTab")}
+            </TabsTrigger>
+          )}
         </TabsList>
 
         <TabsContent value="log">

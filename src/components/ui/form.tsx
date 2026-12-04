@@ -45,8 +45,13 @@ const FormField = <
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext);
   const itemContext = React.useContext(FormItemContext);
-  const { getFieldState } = useFormContext();
+  const { getFieldState, control } = useFormContext();
   const formState = useFormState({ name: fieldContext.name });
+  // A form whose errors can appear or clear while the person is still typing or
+  // tapping around (validated live, or already submitted once) must not have its
+  // fields slide under their thumb: its messages keep their line (FormMessage).
+  const mode = control?._options?.mode;
+  const settled = !!formState.isSubmitted || (!!mode && mode !== "onSubmit");
   const fieldState = getFieldState(fieldContext.name, formState);
 
   if (!fieldContext) {
@@ -61,6 +66,7 @@ const useFormField = () => {
     formItemId: `${id}-form-item`,
     formDescriptionId: `${id}-form-item-description`,
     formMessageId: `${id}-form-item-message`,
+    reservesMessageLine: settled,
     ...fieldState,
   };
 };
@@ -135,12 +141,14 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
 }
 
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
-  const { error, formMessageId } = useFormField();
+  const { error, formMessageId, reservesMessageLine } = useFormField();
   // Shared zod schemas and server field errors both carry English sentences.
   const body = error ? localizeServerMessage(String(error?.message ?? "")) : props.children;
   // Phone standard inside the Store Dashboard: an empty message takes no room
   // (20 px plus a gap under every field made a form twice as tall as its
-  // fields); an error pushes the field below down when it appears.
+  // fields) while nothing can have been flagged yet. Once the form has been
+  // submitted, or validates as you go, the line is kept: an error that appears
+  // or clears must not move the next field under a thumb already heading for it.
   const dense = usePhoneDensity();
 
   // Always render container to prevent layout shift
@@ -152,7 +160,7 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
       className={cn(
         "text-destructive min-h-[1.25rem] text-sm",
         !body && "invisible", // Hide but keep space when no error
-        !body && dense && "max-sm:hidden",
+        !body && dense && !reservesMessageLine && "max-sm:hidden",
         className
       )}
       {...props}

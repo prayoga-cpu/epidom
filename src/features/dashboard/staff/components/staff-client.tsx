@@ -234,7 +234,7 @@ function CollapsibleCard({
       <button
         type="button"
         onClick={() => onOpenChange(!open)}
-        className="flex w-full cursor-pointer items-center justify-between gap-2 text-left"
+        className="flex w-full cursor-pointer items-center justify-between gap-2 text-left max-sm:min-h-8"
         aria-expanded={open}
       >
         {title}
@@ -944,7 +944,7 @@ export function StaffClient({
                   ))}
                 </SelectContent>
               </Select>
-              <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm select-none">
+              <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                 <input
                   type="checkbox"
                   className="rounded"
@@ -1047,7 +1047,7 @@ export function StaffClient({
             </CollapsibleCard>
 
             {watchEmail && (
-              <label className="flex cursor-pointer items-center gap-2 text-sm select-none">
+              <label className="flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                 <input type="checkbox" className="rounded" {...register("sendInvite" as never)} />
                 {t("pages.staffSendPinToEmail")}
               </label>
@@ -1135,12 +1135,12 @@ export function StaffClient({
                   </SelectContent>
                 </Select>
                 {editTarget.role === "OWNER" && (
-                  <p className="text-muted-foreground mt-1 text-[10px]">
+                  <p className="text-muted-foreground mt-1 text-[10px] max-sm:text-xs">
                     {t("pages.staffOwnerRoleLocked")}
                   </p>
                 )}
                 {editTarget.role !== "OWNER" && (
-                  <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm select-none">
+                  <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                     <input
                       type="checkbox"
                       className="rounded"
@@ -1465,7 +1465,7 @@ export function StaffClient({
                   </SelectContent>
                 </Select>
                 {editTarget.isActive && (activeCount <= 1 || editTarget.role === "OWNER") && (
-                  <p className="mt-1 text-[10px] text-amber-500/80">
+                  <p className="mt-1 text-[10px] max-sm:text-xs text-amber-500/80">
                     {editTarget.role === "OWNER"
                       ? t("pages.staffOwnerMustStayActive")
                       : t("pages.staffMinOneActive")}
@@ -1485,7 +1485,7 @@ export function StaffClient({
                   <p className="text-muted-foreground text-xs">
                     {t("pages.staffOwnerPinManagedElsewhere")}
                   </p>
-                  <Button asChild variant="link" size="sm" className="h-auto p-0 text-xs">
+                  <Button asChild variant="link" size="sm" className="h-auto p-0 text-xs max-sm:min-h-8">
                     <Link href={`/store/${storeId}/profile`}>{t("pages.staffOwnerManageInProfile")}</Link>
                   </Button>
                   {/* Ownership itself can't be edited from a staff row either:
@@ -1526,7 +1526,7 @@ export function StaffClient({
                       </p>
                     )}
                   </div>
-                  <label className="flex cursor-pointer items-center gap-2 text-sm select-none">
+                  <label className="flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                     <input
                       type="checkbox"
                       className="rounded"
@@ -1539,7 +1539,7 @@ export function StaffClient({
                     {t("pages.staffRemovePin")}
                   </label>
                   {editPin.length === 4 && editEmail && (
-                    <label className="flex cursor-pointer items-center gap-2 text-sm select-none">
+                    <label className="flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                       <input
                         type="checkbox"
                         className="rounded"

@@ -73,4 +73,19 @@ describe("CustomersTable on a phone: labelled values", () => {
     ]);
     expect(screen.getByText("since Jan 5, 2026")).toBeInTheDocument();
   });
+
+  it("keeps the whole contact on its own line, apart from the counts", () => {
+    renderRows([
+      makeCustomer({
+        phone: "+33 6 12 34 61 43",
+        email: "adam.henry@example.com",
+        orderCount: 26,
+      }),
+    ]);
+    const contact = screen.getByText("+33 6 12 34 61 43 · adam.henry@example.com");
+    const counts = screen.getByText(/26 orders · last visit/);
+    expect(contact).not.toBe(counts);
+    expect(contact.className).not.toContain("truncate");
+    expect(contact.contains(counts)).toBe(false);
+  });
 });

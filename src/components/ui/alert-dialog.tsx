@@ -89,7 +89,7 @@ function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">)
         "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
         dense &&
           !callerSets(className, OWN_DIRECTION) &&
-          "max-sm:flex-row max-sm:flex-wrap max-sm:justify-end",
+          "max-sm:flex-row max-sm:flex-wrap-reverse max-sm:justify-end",
         className
       )}
       {...props}

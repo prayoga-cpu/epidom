@@ -92,11 +92,22 @@ function DialogContent({
   );
 }
 
+/** An unprefixed padding that reaches the right edge (`p-`, `px-`, `pr-`, `pe-`), not `pb-2`. */
+const OWN_RIGHT_PADDING = /(?:^|\s)!?p[xrse]?-/;
+
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+  // Phone standard: the 32 px close box sits 8 px from the edge, over the
+  // header's own 16 px padding; keep the title clear of it so a tap on its last
+  // letters does not close the dialog.
+  const dense = usePhoneDensity();
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-2 text-center sm:text-left", className)}
+      className={cn(
+        "flex flex-col gap-2 text-center sm:text-left",
+        dense && !callerSets(className, OWN_RIGHT_PADDING) && "max-sm:pr-8",
+        className
+      )}
       {...props}
     />
   );
@@ -105,6 +116,8 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   // Phone standard: the actions share one row where they fit (wrapping when
   // they do not), as they already do from sm. A caller's own direction wins.
+  // wrap-reverse keeps the primary action (last in the DOM) on top when
+  // full-width buttons stack, as flex-col-reverse did.
   const dense = usePhoneDensity();
   return (
     <div
@@ -113,7 +126,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
         "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
         dense &&
           !callerSets(className, OWN_DIRECTION) &&
-          "max-sm:flex-row max-sm:flex-wrap max-sm:justify-end",
+          "max-sm:flex-row max-sm:flex-wrap-reverse max-sm:justify-end",
         className
       )}
       {...props}

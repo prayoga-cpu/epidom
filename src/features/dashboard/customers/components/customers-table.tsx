@@ -106,8 +106,8 @@ export function CustomersTable({
 
   return (
     <div className="space-y-3">
-      {/* Phone: a compact row per customer — name and spend on the first line,
-          contact and visits on the second — instead of a 720 px table that
+      {/* Phone: a compact row per customer — name and spend, the contact in
+          full, then the counts — instead of a 720 px table that
           shows two columns and scrolls sideways. From sm the table is unchanged. */}
       {phone ? (
         <ul className="divide-border -mx-2 divide-y border-y">
@@ -126,28 +126,27 @@ export function CustomersTable({
                       {formatPrice(customer.lifetimeSpend)}
                     </span>
                   </span>
-                  {/* Every value says what it is ("12 orders · last visit 3 Dec"):
-                      the table's column headers are not there to name them. */}
-                  <span className="text-muted-foreground flex items-baseline justify-between gap-2 text-xs">
-                    <span className="min-w-0 truncate">
-                      {contact ||
-                        t("customers.table.phoneSince").replace("{date}", fmt.date(customer.createdAt))}
-                    </span>
-                    <span className="shrink-0 tabular-nums">
-                      {customer.orderCount === 1
-                        ? t("customers.table.phoneOrdersOne")
-                        : t("customers.table.phoneOrders").replace(
-                            "{count}",
-                            fmt.number(customer.orderCount)
-                          )}{" "}
-                      ·{" "}
-                      {customer.lastOrderAt
-                        ? t("customers.table.phoneLastVisit").replace(
-                            "{date}",
-                            fmt.date(customer.lastOrderAt)
-                          )
-                        : t("customers.table.phoneNoVisit")}
-                    </span>
+                  {/* Three lines: the contact shows in full (it wraps rather than being
+                      cut by the counts), and every value says what it is
+                      ("12 orders · last visit 3 Dec"): no column headers here. */}
+                  <span className="text-muted-foreground text-xs break-words">
+                    {contact ||
+                      t("customers.table.phoneSince").replace("{date}", fmt.date(customer.createdAt))}
+                  </span>
+                  <span className="text-muted-foreground text-xs tabular-nums">
+                    {customer.orderCount === 1
+                      ? t("customers.table.phoneOrdersOne")
+                      : t("customers.table.phoneOrders").replace(
+                          "{count}",
+                          fmt.number(customer.orderCount)
+                        )}{" "}
+                    ·{" "}
+                    {customer.lastOrderAt
+                      ? t("customers.table.phoneLastVisit").replace(
+                          "{date}",
+                          fmt.date(customer.lastOrderAt)
+                        )
+                      : t("customers.table.phoneNoVisit")}
                   </span>
                 </button>
               </li>

@@ -23,6 +23,10 @@ import { Checkbox } from "../checkbox";
 import { Label } from "../label";
 import { Textarea } from "../textarea";
 import { Input } from "../input";
+import { Form, FormField, FormItem, FormMessage } from "../form";
+import { DialogHeader } from "../dialog";
+import { useForm } from "react-hook-form";
+import { fireEvent } from "@testing-library/react";
 
 vi.mock("@/components/lang/optional-i18n", () => ({ useOptionalI18n: () => null }));
 
@@ -119,7 +123,7 @@ describe("PhoneDensityProvider: the Store Dashboard's phone sizes", () => {
       expect.arrayContaining(["text-lg", "max-sm:text-base"])
     );
     expect(classesOf(document.querySelector('[data-slot="dialog-footer"]'))).toEqual(
-      expect.arrayContaining(["flex-col-reverse", "max-sm:flex-row", "max-sm:flex-wrap", "sm:flex-row"])
+      expect.arrayContaining(["flex-col-reverse", "max-sm:flex-row", "max-sm:flex-wrap-reverse", "sm:flex-row"])
     );
     expect(classesOf(document.querySelector('[data-slot="dialog-close"]'))).toEqual(
       expect.arrayContaining(["max-sm:size-8", "max-sm:top-2", "max-sm:right-2"])
@@ -233,7 +237,7 @@ describe("PhoneDensityProvider: the Store Dashboard's phone sizes", () => {
       expect.arrayContaining(["max-sm:after:absolute", "max-sm:after:-inset-y-2"])
     );
     expect(classesOf(screen.getByRole("checkbox"))).toEqual(
-      expect.arrayContaining(["max-sm:after:absolute", "max-sm:after:-inset-2"])
+      expect.arrayContaining(["max-sm:after:absolute", "max-sm:after:-inset-2.5"])
     );
   });
 
@@ -259,6 +263,98 @@ describe("PhoneDensityProvider: the Store Dashboard's phone sizes", () => {
     );
     const { plainClasses, denseClasses } = both(ui);
     expect(denseClasses).toEqual(plainClasses);
+  });
+});
+
+describe("PhoneDensityProvider: repairs of the first review round", () => {
+  it("a dialog header keeps clear of the close button, unless the caller pads it", () => {
+    render(
+      <PhoneDensityProvider>
+        <Dialog open>
+          <DialogContent>
+            <DialogHeader data-testid="plain">
+              <DialogTitle>Adjust stock - a very long item name</DialogTitle>
+            </DialogHeader>
+            <DialogHeader data-testid="own" className="px-0">
+              <DialogDescription>Body</DialogDescription>
+            </DialogHeader>
+            <DialogHeader data-testid="below" className="pb-2">
+              <DialogDescription>Below</DialogDescription>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
+      </PhoneDensityProvider>
+    );
+    expect(classesOf(screen.getByTestId("plain"))).toContain("max-sm:pr-8");
+    expect(classesOf(screen.getByTestId("own"))).not.toContain("max-sm:pr-8");
+    // pb-2 does not reach the right edge: the close button still needs its room.
+    expect(classesOf(screen.getByTestId("below"))).toContain("max-sm:pr-8");
+  });
+
+  it("a header outside the dashboard is unchanged", () => {
+    render(
+      <Dialog open>
+        <DialogContent>
+          <DialogHeader data-testid="plain">
+            <DialogTitle>T</DialogTitle>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    );
+    expect(classesOf(screen.getByTestId("plain")).some((c) => c.startsWith("max-sm:"))).toBe(false);
+  });
+
+  it("footers wrap in reverse: full-width buttons keep the primary action on top", () => {
+    render(
+      <PhoneDensityProvider>
+        <AlertDialog open>
+          <AlertDialogContent>
+            <AlertDialogTitle>T</AlertDialogTitle>
+            <AlertDialogDescription>D</AlertDialogDescription>
+            <AlertDialogFooter>
+              <button className="w-full">Cancel</button>
+              <button className="w-full">Save</button>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </PhoneDensityProvider>
+    );
+    const footer = classesOf(document.querySelector('[data-slot="alert-dialog-footer"]'));
+    expect(footer).toContain("max-sm:flex-wrap-reverse");
+    expect(footer).not.toContain("max-sm:flex-wrap");
+  });
+
+  function Harness({ mode }: { mode?: "onSubmit" | "onChange" }) {
+    const form = useForm({ defaultValues: { a: "" }, mode });
+    return (
+      <PhoneDensityProvider>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(() => {})} data-testid="f">
+            <FormField
+              control={form.control}
+              name="a"
+              render={() => (
+                <FormItem>
+                  <FormMessage data-testid="msg" />
+                </FormItem>
+              )}
+            />
+          </form>
+        </Form>
+      </PhoneDensityProvider>
+    );
+  }
+
+  it("an empty form message takes no room until the form validates as you go or was submitted", async () => {
+    const first = render(<Harness />);
+    expect(classesOf(screen.getByTestId("msg"))).toContain("max-sm:hidden");
+    fireEvent.submit(screen.getByTestId("f"));
+    await vi.waitFor(() =>
+      expect(classesOf(screen.getByTestId("msg"))).not.toContain("max-sm:hidden")
+    );
+    first.unmount();
+    render(<Harness mode="onChange" />);
+    expect(classesOf(screen.getByTestId("msg"))).not.toContain("max-sm:hidden");
   });
 });
 

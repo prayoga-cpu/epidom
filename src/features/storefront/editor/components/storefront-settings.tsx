@@ -395,7 +395,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
           </Card>
 
           {/* Profile & Branding */}
-          <Card>
+          <Card className="max-sm:gap-2">
             <CardHeader>
               <CardTitle>{t("storefront.settings.profileSection")}</CardTitle>
               <CardDescription>{t("storefront.settings.profileDesc")}</CardDescription>
@@ -500,7 +500,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
           </Card>
 
           {/* Visual & Theme */}
-          <Card>
+          <Card className="max-sm:gap-2">
             <CardHeader>
               <CardTitle>{t("storefront.settings.visualSection")}</CardTitle>
               <CardDescription>{t("storefront.settings.visualDesc")}</CardDescription>
@@ -582,7 +582,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
           </Card>
 
           {/* Contact & Orders */}
-          <Card>
+          <Card className="max-sm:gap-2">
             <CardHeader>
               <CardTitle>{t("storefront.settings.contactSection")}</CardTitle>
               <CardDescription>{t("storefront.settings.contactDesc")}</CardDescription>
@@ -680,7 +680,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
           </Card>
 
           {/* Storefront Features */}
-          <Card>
+          <Card className="max-sm:gap-2">
             <CardHeader>
               <CardTitle>{t("storefront.settings.featuresSection")}</CardTitle>
               <CardDescription>{t("storefront.settings.featuresDesc")}</CardDescription>
@@ -745,7 +745,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
           </Card>
 
           {/* Opening Hours */}
-          <Card>
+          <Card className="max-sm:gap-2">
             <CardHeader>
               <CardTitle>{t("storefront.settings.hoursSection")}</CardTitle>
               <CardDescription>{t("storefront.settings.hoursDesc")}</CardDescription>
@@ -813,7 +813,7 @@ export function StorefrontSettings({ storeId, initialData, onSuccess }: Storefro
           </Card>
 
           {/* Custom Links */}
-          <Card>
+          <Card className="max-sm:gap-2">
             <CardHeader>
               <CardTitle>{t("storefront.settings.customLinksSection")}</CardTitle>
               <CardDescription>{t("storefront.settings.customLinksDesc")}</CardDescription>

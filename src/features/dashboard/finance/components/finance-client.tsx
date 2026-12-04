@@ -1522,7 +1522,11 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
       <ClaudeConnectorPromo surface="finance" storeId={storeId} />
 
       {/* Filters */}
-      <div className="grid grid-cols-2 gap-x-2 gap-y-2 sm:flex sm:flex-wrap sm:gap-4">
+      {/* Phone: the long-valued selects (a till session, a category, a department, a
+          payment method: « Tous les moyens de paiement » is 218 px at 16 px) take the full
+          row and the short ones fill the gaps (grid-flow-dense), so no value is
+          cut in any language. From sm, the flex row is unchanged. */}
+      <div className="grid grid-cols-2 gap-x-2 gap-y-2 max-sm:grid-flow-dense sm:flex sm:flex-wrap sm:gap-4">
         <div className="space-y-1">
           <Label htmlFor="finance-date-range" className="text-xs sm:text-sm">{t("common.datePicker.dateRange")}</Label>
           {/* While a shift drives the range, from/to hold full ISO datetimes
@@ -1542,7 +1546,7 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
             </div>
           )}
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1 max-sm:col-span-2">
           <Label className="text-xs sm:text-sm">{t("pages.financeShiftSession")}</Label>
           <Select value={shiftId} onValueChange={setShiftId}>
             <SelectTrigger className="w-full sm:w-64">
@@ -1581,7 +1585,7 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1 max-sm:col-span-2">
           <Label className="text-xs sm:text-sm">{t("pages.financeCategory")}</Label>
           <Select value={categoryId} onValueChange={setCategoryId}>
             <SelectTrigger className="w-full sm:w-44">
@@ -1598,7 +1602,7 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1 max-sm:col-span-2">
           <Label className="text-xs sm:text-sm">{t("common.department")}</Label>
           <Select value={department} onValueChange={setDepartment}>
             <SelectTrigger className="w-full sm:w-44">
@@ -1633,7 +1637,7 @@ export function FinanceClient({ storeId, staff, categories, scopeSwitch }: Finan
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1">
+        <div className="space-y-1 max-sm:col-span-2">
           <Label className="text-xs sm:text-sm">{t("pages.financePaymentMethod")}</Label>
           <Select value={paymentMethod} onValueChange={setPaymentMethod}>
             <SelectTrigger className="w-full sm:w-44">

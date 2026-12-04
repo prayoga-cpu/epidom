@@ -10,6 +10,7 @@ import { MovementsTab } from "../movements/movements-tab";
 import { useI18n } from "@/components/lang/i18n-provider";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { cn } from "@/lib/utils";
+import { PHONE_WRAPPING_TAB } from "@/components/ui/phone-density";
 import { type SupplierOrder } from "@/features/dashboard/shared/hooks/use-supplier-orders";
 
 // "log" (the stock movement ledger) sits in its own tab list beside the
@@ -37,8 +38,9 @@ function sanitizeTabState(raw: unknown, defaults: TabState): TabState {
 
 const TAB_LIST_CLASS = "bg-muted/50 h-auto gap-2 rounded-lg p-2 shadow-sm backdrop-blur-sm";
 
-const TAB_TRIGGER_CLASS =
-  "data-[state=active]:bg-card h-10 w-full min-w-0 justify-center truncate px-2 text-xs transition-all data-[state=active]:shadow-md md:px-3 md:text-sm";
+// Below sm a label may take two lines (« Commandes fournisseurs » was cut to
+// « mmandes fournisse » at 390 px in French); a 40 px tab stays 40 px.
+const TAB_TRIGGER_CLASS = `data-[state=active]:bg-card h-10 w-full min-w-0 justify-center truncate px-2 text-xs transition-all data-[state=active]:shadow-md md:px-3 md:text-sm ${PHONE_WRAPPING_TAB} max-sm:min-h-10`;
 
 interface ManagementClientProps {
   initialSupplierOrders?: SupplierOrder[];

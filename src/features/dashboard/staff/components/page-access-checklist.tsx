@@ -164,7 +164,7 @@ export function PageAccessChecklist({
       {sections.map((section, i) => (
         <div key={section.titleKey ?? i} className="space-y-1.5">
           {section.titleKey && (
-            <p className="text-muted-foreground text-[10px] font-semibold tracking-wide uppercase">
+            <p className="text-muted-foreground text-[10px] max-sm:text-xs font-semibold tracking-wide uppercase">
               {t(section.titleKey)}
             </p>
           )}
@@ -174,7 +174,7 @@ export function PageAccessChecklist({
               <label
                 key={row.key}
                 className={cn(
-                  "flex items-center gap-2 text-sm select-none",
+                  "flex items-center gap-2 text-sm select-none max-sm:min-h-8",
                   locked ? "cursor-not-allowed opacity-70" : "cursor-pointer"
                 )}
               >
@@ -217,20 +217,20 @@ export function PageAccessChecklist({
       <div className="space-y-3 rounded-lg border p-3">
         <div className="flex items-center justify-between gap-2">
           <p className="text-muted-foreground text-xs font-semibold">{t("pages.staffAccessTitle")}</p>
-          <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-amber-600 uppercase">
+          <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] max-sm:text-xs font-semibold tracking-wide text-amber-600 uppercase">
             {t("pages.staffAccessMasterBadge")}
           </span>
         </div>
         <p className="text-muted-foreground text-xs">{t("pages.staffAccessMasterHint")}</p>
         <div className="space-y-4">
           <div className="space-y-2">
-            <p className="text-primary text-[10px] font-bold tracking-wide uppercase">
+            <p className="text-primary text-[10px] max-sm:text-xs font-bold tracking-wide uppercase">
               {t("pages.staffAccessGroupPos")}
             </p>
             {renderEditableGroup([POS_SECTION], true)}
           </div>
           <div className="space-y-2 border-t pt-3">
-            <p className="text-primary text-[10px] font-bold tracking-wide uppercase">
+            <p className="text-primary text-[10px] max-sm:text-xs font-bold tracking-wide uppercase">
               {t("pages.staffAccessGroupBackOffice")}
             </p>
             {renderEditableGroup(BACK_OFFICE_SECTIONS, true)}
@@ -257,7 +257,7 @@ export function PageAccessChecklist({
         )}
       </div>
 
-      <label className="flex cursor-pointer items-center gap-2 text-sm select-none">
+      <label className="flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
         <input
           type="checkbox"
           className="rounded"
@@ -277,13 +277,13 @@ export function PageAccessChecklist({
       {showCustom ? (
         <div className="space-y-4">
           <div className="space-y-2">
-            <p className="text-primary text-[10px] font-bold tracking-wide uppercase">
+            <p className="text-primary text-[10px] max-sm:text-xs font-bold tracking-wide uppercase">
               {t("pages.staffAccessGroupPos")}
             </p>
             {renderEditableGroup([POS_SECTION])}
           </div>
           <div className="space-y-2 border-t pt-3">
-            <p className="text-primary text-[10px] font-bold tracking-wide uppercase">
+            <p className="text-primary text-[10px] max-sm:text-xs font-bold tracking-wide uppercase">
               {t("pages.staffAccessGroupBackOffice")}
             </p>
             {renderEditableGroup(BACK_OFFICE_SECTIONS)}
@@ -299,7 +299,7 @@ export function PageAccessChecklist({
           </p>
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <p className="text-primary text-[10px] font-bold tracking-wide uppercase">
+              <p className="text-primary text-[10px] max-sm:text-xs font-bold tracking-wide uppercase">
                 {t("pages.staffAccessGroupPos")}
               </p>
               {renderSummaryGroup(POS_SECTION.rows) ?? (
@@ -307,7 +307,7 @@ export function PageAccessChecklist({
               )}
             </div>
             <div className="space-y-1.5 border-t pt-3">
-              <p className="text-primary text-[10px] font-bold tracking-wide uppercase">
+              <p className="text-primary text-[10px] max-sm:text-xs font-bold tracking-wide uppercase">
                 {t("pages.staffAccessGroupBackOffice")}
               </p>
               {BACK_OFFICE_SECTIONS.some((section) =>

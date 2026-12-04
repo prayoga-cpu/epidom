@@ -106,7 +106,9 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
       style={style}
       className="border-border hover:border-border/80 group bg-background flex items-center justify-between rounded-lg border p-3 transition"
     >
-      <div className="flex items-center gap-4">
+      {/* Phone: the text block may shrink and its badges wrap, so a long French or
+          Thai badge label never pushes « Modifier » past the screen edge. */}
+      <div className="flex items-center gap-4 max-sm:min-w-0 max-sm:flex-1 max-sm:gap-2">
         <button
           type="button"
           {...attributes}
@@ -126,9 +128,9 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
             </span>
           )}
         </div>
-        <div>
-          <div className="flex items-center gap-1.5">
-            <h5 className="text-foreground text-sm font-semibold">{item.name}</h5>
+        <div className="max-sm:min-w-0">
+          <div className="flex items-center gap-1.5 max-sm:flex-wrap">
+            <h5 className="text-foreground text-sm font-semibold max-sm:min-w-0 max-sm:break-words">{item.name}</h5>
             {item.productId && (
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -175,7 +177,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
               {item.description}
             </p>
           )}
-          <div className="text-muted-foreground mt-0.5 flex items-center gap-2 text-xs">
+          <div className="text-muted-foreground mt-0.5 flex items-center gap-2 text-xs max-sm:flex-wrap">
             <span className="text-foreground font-medium">{formatPrice(Number(item.price))}</span>
             {item.isAvailable ? (
               <span className="text-emerald-600">{t("storefront.menu.available")}</span>

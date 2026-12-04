@@ -127,7 +127,7 @@ export function ScheduleWeekGrid({
           const isToday = day === today;
           return (
             <li key={day} className="space-y-1.5 py-2" data-testid="schedule-day">
-              <h3 className="flex items-center gap-2">
+              <h2 className="flex items-center gap-2">
                 {onDayClick ? (
                   <button
                     type="button"
@@ -149,7 +149,7 @@ export function ScheduleWeekGrid({
                     {dayLabel}
                   </span>
                 )}
-              </h3>
+              </h2>
               {onDay.length > 0 && (
                 <ul className="space-y-1">
                   {onDay.map(({ member, shown, hidden }) => (
