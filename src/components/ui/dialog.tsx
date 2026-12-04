@@ -95,17 +95,23 @@ function DialogContent({
 /** An unprefixed padding that reaches the right edge (`p-`, `px-`, `pr-`, `pe-`), not `pb-2`. */
 const OWN_RIGHT_PADDING = /(?:^|\s)!?p[xrse]?-/;
 
+/** A caller that left-aligns the header on a phone (`text-left`, `text-start`). */
+const LEFT_ALIGNED = /(?:^|\s)!?(?:max-sm:)?text-(?:left|start)(?:\s|$)/;
+
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   // Phone standard: the 32 px close box sits 8 px from the edge, over the
   // header's own 16 px padding; keep the title clear of it so a tap on its last
-  // letters does not close the dialog.
+  // letters does not close the dialog. A left-aligned header only needs room on
+  // the right; a centred one (the default below sm) gets the same room on both
+  // sides, or its text sits 16 px off the dialog's centre.
   const dense = usePhoneDensity();
+  const clearance = callerSets(className, LEFT_ALIGNED) ? "max-sm:pr-8" : "max-sm:px-8";
   return (
     <div
       data-slot="dialog-header"
       className={cn(
         "flex flex-col gap-2 text-center sm:text-left",
-        dense && !callerSets(className, OWN_RIGHT_PADDING) && "max-sm:pr-8",
+        dense && !callerSets(className, OWN_RIGHT_PADDING) && clearance,
         className
       )}
       {...props}

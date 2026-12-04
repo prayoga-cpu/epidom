@@ -60,12 +60,30 @@ interface CashLogRow {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {
-  // Phone: three to a row (the grid below), 8 px in, the figure at 16 px.
+function Stat({
+  label,
+  value,
+  tone,
+  className,
+}: {
+  label: string;
+  value: string;
+  tone?: string;
+  className?: string;
+}) {
+  // Phone: three to a row (the grid below), 8 px in, the figure at 16 px. A money
+  // figure is never truncated: the one that can be long (the net, 8 digits in
+  // rupiah) takes a row of its own on a phone, and anything still too wide wraps
+  // rather than being cut to a smaller-looking number.
   return (
-    <div className="bg-muted/40 min-w-0 flex-1 rounded-xl border px-2 py-2 sm:min-w-[9rem] sm:px-4 sm:py-3">
+    <div
+      className={cn(
+        "bg-muted/40 min-w-0 flex-1 rounded-xl border px-2 py-2 sm:min-w-[9rem] sm:px-4 sm:py-3",
+        className
+      )}
+    >
       <p className="text-muted-foreground text-xs max-sm:truncate">{label}</p>
-      <p className={cn("text-base font-semibold tabular-nums max-sm:truncate sm:text-lg", tone)}>
+      <p className={cn("text-base font-semibold tabular-nums max-sm:break-words sm:text-lg", tone)}>
         {value}
       </p>
     </div>
@@ -230,6 +248,7 @@ export function ShiftsClient({
                 label={t("pages.shiftsStatNet")}
                 value={money(net)}
                 tone={net < 0 ? "text-destructive" : undefined}
+                className="max-sm:col-span-3"
               />
             </div>
           )}

@@ -281,14 +281,24 @@ describe("PhoneDensityProvider: repairs of the first review round", () => {
             <DialogHeader data-testid="below" className="pb-2">
               <DialogDescription>Below</DialogDescription>
             </DialogHeader>
+            <DialogHeader data-testid="left" className="text-left sm:text-left">
+              <DialogDescription>Left</DialogDescription>
+            </DialogHeader>
           </DialogContent>
         </Dialog>
       </PhoneDensityProvider>
     );
-    expect(classesOf(screen.getByTestId("plain"))).toContain("max-sm:pr-8");
+    // Centred (the default below sm): the same room both sides, so the text stays
+    // on the dialog's centre line.
+    expect(classesOf(screen.getByTestId("plain"))).toContain("max-sm:px-8");
+    expect(classesOf(screen.getByTestId("plain"))).not.toContain("max-sm:pr-8");
+    expect(classesOf(screen.getByTestId("own"))).not.toContain("max-sm:px-8");
     expect(classesOf(screen.getByTestId("own"))).not.toContain("max-sm:pr-8");
     // pb-2 does not reach the right edge: the close button still needs its room.
-    expect(classesOf(screen.getByTestId("below"))).toContain("max-sm:pr-8");
+    expect(classesOf(screen.getByTestId("below"))).toContain("max-sm:px-8");
+    // Left-aligned: room on the right only.
+    expect(classesOf(screen.getByTestId("left"))).toContain("max-sm:pr-8");
+    expect(classesOf(screen.getByTestId("left"))).not.toContain("max-sm:px-8");
   });
 
   it("a header outside the dashboard is unchanged", () => {

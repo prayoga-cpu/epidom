@@ -6,6 +6,7 @@ vi.mock("@/components/lang/i18n-provider", () => {
   const TEXT: Record<string, string> = {
     "customers.table.phoneOrders": "{count} orders",
     "customers.table.phoneOrdersOne": "1 order",
+    "customers.table.phoneOrdersNone": "0 orders",
     "customers.table.phoneLastVisit": "last visit {date}",
     "customers.table.phoneNoVisit": "no visit yet",
     "customers.table.phoneSince": "since {date}",
@@ -18,7 +19,11 @@ vi.mock("@/components/providers/currency-provider", async () => {
   return { useCurrency: makeUseCurrency(() => "EUR") };
 });
 
-import { CustomersTable } from "../components/customers-table";
+import { en } from "@/locales/en";
+import { fr } from "@/locales/fr";
+import { id } from "@/locales/id";
+import { th } from "@/locales/th";
+import { CustomersTable, CustomersTableSkeleton } from "../components/customers-table";
 import { makeCustomer } from "./helpers";
 
 /**
@@ -63,6 +68,11 @@ describe("CustomersTable on a phone: labelled values", () => {
     expect(screen.getByText(/0 orders · no visit yet/)).toBeInTheDocument();
   });
 
+  it("zero orders read from their own key, so a language can say « 0 commande »", () => {
+    renderRows([makeCustomer({ orderCount: 0, lastOrderAt: null })]);
+    expect(screen.getByText(/^0 orders · no visit yet/)).toBeInTheDocument();
+  });
+
   it("without a phone or e-mail, the date on the left says it is the first visit", () => {
     renderRows([
       makeCustomer({
@@ -87,5 +97,29 @@ describe("CustomersTable on a phone: labelled values", () => {
     expect(contact).not.toBe(counts);
     expect(contact.className).not.toContain("truncate");
     expect(contact.contains(counts)).toBe(false);
+  });
+});
+
+describe("CustomersTableSkeleton", () => {
+  it("on a phone is placeholder rows, not a 720 px table", () => {
+    const { container } = render(<CustomersTableSkeleton loyaltyEnabled />);
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(container.querySelectorAll("li")).toHaveLength(6);
+  });
+});
+
+describe("customers.table order counts, per language", () => {
+  const tables = { en, fr, id, th } as unknown as Record<
+    string,
+    { customers: { table: Record<string, string> } }
+  >;
+
+  it("French uses the singular for 0 and 1; English, Indonesian and Thai keep their own forms", () => {
+    expect(tables.fr.customers.table.phoneOrdersNone).toBe("0 commande");
+    expect(tables.fr.customers.table.phoneOrdersOne).toBe("1 commande");
+    expect(tables.fr.customers.table.phoneOrders).toBe("{count} commandes");
+    expect(tables.en.customers.table.phoneOrdersNone).toBe("0 orders");
+    expect(tables.id.customers.table.phoneOrdersNone).toBe("0 pesanan");
+    expect(tables.th.customers.table.phoneOrdersNone).toBe("0 ออเดอร์");
   });
 });

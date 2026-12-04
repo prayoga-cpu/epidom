@@ -10238,6 +10238,7 @@ staffOwnerMasterHint: "Compte master — accès complet à toutes les fonctionna
       loadingMore: "Chargement…",
       phoneOrders: "{count} commandes",
       phoneOrdersOne: "1 commande",
+      phoneOrdersNone: "0 commande",
       phoneLastVisit: "dernière visite le {date}",
       phoneNoVisit: "aucune visite",
       phoneSince: "client depuis le {date}",

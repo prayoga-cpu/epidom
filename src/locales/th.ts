@@ -10059,6 +10059,7 @@ export const th = {
       loadingMore: "กำลังโหลด…",
       phoneOrders: "{count} ออเดอร์",
       phoneOrdersOne: "1 ออเดอร์",
+      phoneOrdersNone: "0 ออเดอร์",
       phoneLastVisit: "มาล่าสุด {date}",
       phoneNoVisit: "ยังไม่เคยมา",
       phoneSince: "เป็นลูกค้าตั้งแต่ {date}",

@@ -62,6 +62,16 @@ beforeEach(() => {
 });
 afterEach(() => restoreViewport());
 
+/** jsdom has no layout: give the notice paragraph a content and a visible height. */
+function mockNoticeHeights(scrollHeight: number, clientHeight: number) {
+  const scroll = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(scrollHeight);
+  const client = vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(clientHeight);
+  return () => {
+    scroll.mockRestore();
+    client.mockRestore();
+  };
+}
+
 function renderPage() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   return render(
@@ -94,6 +104,7 @@ describe("StaffClient on a phone", () => {
   });
 
   it("clamps the security notice to three lines with a Read more that expands it", async () => {
+    const restore = mockNoticeHeights(60, 36);
     renderPage();
     const notice = screen.getByText("pages.staffSecurityNotice");
     expect(notice.className.split(/\s+/)).toContain("line-clamp-3");
@@ -105,5 +116,15 @@ describe("StaffClient on a phone", () => {
       "aria-expanded",
       "true"
     );
+    restore();
+  });
+
+  it("shows no Read more when the notice is not cut", async () => {
+    const restore = mockNoticeHeights(36, 36);
+    renderPage();
+    await screen.findByRole("button", { name: "common.actions.edit — Lea" });
+    expect(screen.getByText("pages.staffSecurityNotice")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "pages.staffSecurityNoticeMore" })).toBeNull();
+    restore();
   });
 });

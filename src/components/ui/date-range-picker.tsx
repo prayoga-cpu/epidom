@@ -77,12 +77,13 @@ export function DateRangePicker({
             className={cn(
               // min-w-0 below sm: in a two-column grid cell a label longer than the
               // cell (« Choisir une plage de dates ») widened the cell and the page.
-              "w-full justify-start text-left font-normal max-sm:min-w-0",
+              // The label wraps onto a second line rather than cutting the END date.
+              "w-full justify-start text-left font-normal max-sm:h-auto max-sm:min-h-9 max-sm:min-w-0 max-sm:py-1.5",
               !value && "text-muted-foreground"
             )}
           >
             <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
-            <span className="max-sm:min-w-0 max-sm:truncate">
+            <span className="max-sm:min-w-0 max-sm:leading-tight max-sm:break-words max-sm:whitespace-normal">
             {value?.from ? (
               value.to ? (
                 <>

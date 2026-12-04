@@ -135,7 +135,7 @@ docs/                  # READ THIS for context before non-trivial work
 - Colors come from CSS variables, not raw hex.
 - **All UI must be fully responsive for both mobile and desktop.** Use Tailwind responsive prefixes (`sm:`, `md:`, `lg:`, `xl:`) starting from the smallest breakpoint and scaling up. Every component, page, table, dialog, and form must render correctly from 375 px (mobile) through 1920 px (desktop).
 - Write mobile-first: the base (no prefix) class covers mobile, then override at larger breakpoints. Never write desktop-first or unguarded fixed widths that break on mobile.
-- Data tables are wide by nature — wrap them in `-mx-4 overflow-x-auto sm:mx-0` and give the inner container `min-w-[Xpx]` so they scroll horizontally rather than overflow.
+- Data tables are wide by nature — wrap them in `-mx-2 overflow-x-auto sm:mx-0` (the dashboard's page gutter is 8 px: `-mx-4` bleeds 8 px past it and slides the whole page sideways) and give the inner container `min-w-[Xpx]` so they scroll horizontally rather than overflow.
 - Tab bars with multiple items must handle narrow viewports: use `overflow-x-auto` on the `TabsList`, or collapse into a 2-column grid at mobile (see management-client.tsx for the pattern).
 - Most Indonesian merchants open the dashboard on Android phones; the storefront is also primarily accessed on mobile. Desktop usability for managers on larger screens is equally important — test both before marking a task done.
 

@@ -140,25 +140,25 @@ export function StorefrontEditorClient({ storeId }: StorefrontEditorClientProps)
         <TabsList className="border-border bg-muted/30 w-full overflow-x-auto border p-1 max-sm:grid max-sm:h-auto max-sm:grid-cols-2 sm:inline-flex sm:w-auto">
           <TabsTrigger
             value="settings"
-            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)] dark:data-[state=active]:text-[var(--epi-gold-400)]"
+            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)]"
           >
             {t("storefront.editor.tabs.settings")}
           </TabsTrigger>
           <TabsTrigger
             value="menu"
-            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)] dark:data-[state=active]:text-[var(--epi-gold-400)]"
+            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)]"
           >
             {hasPos ? t("storefront.editor.tabs.menu") : t("storefront.editor.tabs.storeMenu")}
           </TabsTrigger>
           <TabsTrigger
             value="reviews"
-            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)] dark:data-[state=active]:text-[var(--epi-gold-400)]"
+            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)]"
           >
             {t("storefront.editor.tabs.reviews")}
           </TabsTrigger>
           <TabsTrigger
             value="analytics"
-            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)] dark:data-[state=active]:text-[var(--epi-gold-400)]"
+            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)]"
           >
             {t("storefront.editor.tabs.analytics")}
           </TabsTrigger>

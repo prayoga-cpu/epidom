@@ -91,7 +91,7 @@ export function ActivityLogCard() {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {(
             [
               ["mine", t("profile.activity.tabMine"), mine.length],

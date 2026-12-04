@@ -1,7 +1,7 @@
 "use client";
 
 import { localizeServerMessage } from "@/lib/i18n/server-messages";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -121,6 +121,9 @@ interface StaffClientProps {
  * OWNER isn't itself one of STAFF_ROLE_TEMPLATES (an owner's own access
  * can't be edited via a job-title template), so it needs its own value. */
 const OWNER_TEMPLATE_VALUE = "OWNER";
+
+// useLayoutEffect warns when the component is rendered on the server.
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 // Mirrors the backend `usernameSchema` character set (lowercase letters,
 // numbers, underscore, dot) so invalid characters never reach submit —
@@ -271,6 +274,22 @@ export function StaffClient({
   // and the security notice stops at three lines (see usePhone).
   const phone = usePhone();
   const [noticeOpen, setNoticeOpen] = useState(false);
+  // « Read more » only when the notice really is cut: measured while it is
+  // clamped (scrollHeight > clientHeight), again when its width changes or the
+  // fonts arrive. Layout effect, so the button is decided before the first paint.
+  const noticeText = t("pages.staffSecurityNotice").replace("{time}", storeTimeZoneLabel);
+  const noticeRef = useRef<HTMLParagraphElement>(null);
+  const [noticeClamped, setNoticeClamped] = useState(false);
+  useIsoLayoutEffect(() => {
+    const el = noticeRef.current;
+    if (!phone || noticeOpen || !el) return;
+    const measure = () => setNoticeClamped(el.scrollHeight > el.clientHeight + 1);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(el);
+    void document.fonts?.ready.then(measure);
+    return () => observer?.disconnect();
+  }, [phone, noticeOpen, noticeText]);
 
   // Edit form state
   const [editName, setEditName] = useState("");
@@ -551,10 +570,14 @@ export function StaffClient({
       </div>
 
       <div className="bg-muted/20 text-muted-foreground rounded-lg border p-3 text-xs leading-normal">
-        <p id="staff-security-notice" className={cn(phone && !noticeOpen && "line-clamp-3")}>
-          {t("pages.staffSecurityNotice").replace("{time}", storeTimeZoneLabel)}
+        <p
+          ref={noticeRef}
+          id="staff-security-notice"
+          className={cn(phone && !noticeOpen && "line-clamp-3")}
+        >
+          {noticeText}
         </p>
-        {phone && (
+        {phone && (noticeClamped || noticeOpen) && (
           <button
             type="button"
             aria-expanded={noticeOpen}
