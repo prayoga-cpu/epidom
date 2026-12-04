@@ -684,7 +684,7 @@ export default function AddMaterialDialog({ trigger }: AddMaterialDialogProps) {
                     type="button"
                     variant="link"
                     size="sm"
-                    className="text-primary h-auto p-0"
+                    className="text-primary h-auto p-0 max-sm:min-h-8"
                     onClick={() =>
                       append({
                         supplierId: "",

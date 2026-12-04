@@ -15,6 +15,7 @@ import {
 
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
+import { OWN_FONT_SIZE, callerSets, usePhoneDensity } from "@/components/ui/phone-density";
 import { localizeServerMessage } from "@/lib/i18n/server-messages";
 
 const Form = FormProvider;
@@ -44,8 +45,13 @@ const FormField = <
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext);
   const itemContext = React.useContext(FormItemContext);
-  const { getFieldState } = useFormContext();
+  const { getFieldState, control } = useFormContext();
   const formState = useFormState({ name: fieldContext.name });
+  // A form whose errors can appear or clear while the person is still typing or
+  // tapping around (validated live, or already submitted once) must not have its
+  // fields slide under their thumb: its messages keep their line (FormMessage).
+  const mode = control?._options?.mode;
+  const settled = !!formState.isSubmitted || (!!mode && mode !== "onSubmit");
   const fieldState = getFieldState(fieldContext.name, formState);
 
   if (!fieldContext) {
@@ -60,6 +66,7 @@ const useFormField = () => {
     formItemId: `${id}-form-item`,
     formDescriptionId: `${id}-form-item-description`,
     formMessageId: `${id}-form-item-message`,
+    reservesMessageLine: settled,
     ...fieldState,
   };
 };
@@ -110,6 +117,8 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
 
 function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   const { formDescriptionId } = useFormField();
+  // Phone standard inside the Store Dashboard: a hint is meta text, 12 px.
+  const dense = usePhoneDensity();
 
   // Always render to prevent layout shift when description appears/disappears
   // Use min-height to maintain consistent spacing
@@ -121,16 +130,26 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="form-description"
       id={formDescriptionId}
-      className={cn("text-muted-foreground min-h-[1rem] text-sm", className)}
+      className={cn(
+        "text-muted-foreground min-h-[1rem] text-sm",
+        dense && !callerSets(className, OWN_FONT_SIZE) && "max-sm:text-xs",
+        className
+      )}
       {...props}
     />
   );
 }
 
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
-  const { error, formMessageId } = useFormField();
+  const { error, formMessageId, reservesMessageLine } = useFormField();
   // Shared zod schemas and server field errors both carry English sentences.
   const body = error ? localizeServerMessage(String(error?.message ?? "")) : props.children;
+  // Phone standard inside the Store Dashboard: an empty message takes no room
+  // (20 px plus a gap under every field made a form twice as tall as its
+  // fields) while nothing can have been flagged yet. Once the form has been
+  // submitted, or validates as you go, the line is kept: an error that appears
+  // or clears must not move the next field under a thumb already heading for it.
+  const dense = usePhoneDensity();
 
   // Always render container to prevent layout shift
   // Use min-height to reserve space for error messages
@@ -141,6 +160,7 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
       className={cn(
         "text-destructive min-h-[1.25rem] text-sm",
         !body && "invisible", // Hide but keep space when no error
+        !body && dense && !reservesMessageLine && "max-sm:hidden",
         className
       )}
       {...props}

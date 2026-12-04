@@ -176,7 +176,7 @@ function MobileSidebar({ navigation }: { navigation: NavSection[] }) {
                     <Monitor className="size-4 shrink-0" aria-hidden />
                     {t("nav.pos")}
                   </span>
-                  <span className="flex shrink-0 items-center gap-1 text-[10px] font-medium whitespace-nowrap text-amber-500/50 transition-colors group-hover:text-amber-500">
+                  <span className="flex shrink-0 items-center gap-1 text-[10px] font-medium whitespace-nowrap text-amber-500/50 transition-colors group-hover:text-amber-500 max-sm:text-xs">
                     <Lock className="size-3 shrink-0" />
                     {PLAN_LABELS.POS}
                   </span>
@@ -203,7 +203,9 @@ function MobileSidebar({ navigation }: { navigation: NavSection[] }) {
                         aria-pressed={active}
                         onClick={() => setPicked({ id: section.id, path: pathname })}
                         className={cn(
-                          "flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[11px] leading-tight font-medium transition active:scale-[0.97]",
+                          // 12 px on a phone (the label floor of the phone
+                          // standard); the iPad drawer keeps 11 px.
+                          "flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-center text-[11px] leading-tight font-medium transition active:scale-[0.97] max-sm:text-xs",
                           active
                             ? "bg-muted/60 text-foreground shadow-inner"
                             : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
@@ -283,8 +285,9 @@ function MobileSidebar({ navigation }: { navigation: NavSection[] }) {
             <ZoomControl label="none" />
           </div>
           {/* Quick actions: theme + feedback, in the card's own colours (both
-              controls default to cream, which only reads on the navy rail). */}
-          <div className="flex items-center gap-1">
+              controls default to cream, which only reads on the navy rail).
+              8 px apart on a phone, the footer's own gap. */}
+          <div className="flex items-center gap-1 max-sm:gap-2">
             <ThemeToggle tone="surface" />
             <FeedbackButton tone="surface" />
           </div>

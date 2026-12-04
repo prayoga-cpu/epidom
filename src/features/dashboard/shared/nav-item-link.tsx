@@ -89,20 +89,20 @@ export function NavItemLink({ item, ctx }: { item: NavItem; ctx: NavContext }) {
         <Link
           href={lockedHref}
           title={upgradeLabel}
-          className="group text-muted-foreground/40 flex cursor-pointer items-start justify-between gap-3 rounded-md px-3 py-2 text-sm transition hover:bg-amber-500/8 hover:text-amber-500/70 active:scale-[0.98]"
+          className="group text-muted-foreground/40 flex cursor-pointer items-start justify-between gap-3 rounded-md px-3 py-2 text-sm transition hover:bg-amber-500/8 hover:text-amber-500/70 active:scale-[0.98] max-sm:min-h-10"
         >
           <span className="flex min-w-0 items-start gap-3">
             <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
             <span className="flex min-w-0 flex-col">
               <span className="truncate">{label}</span>
               {lockedHint && (
-                <span className="text-muted-foreground/50 truncate text-[11px] font-normal">
+                <span className="text-muted-foreground/50 truncate text-[11px] font-normal max-sm:text-xs">
                   {lockedHint}
                 </span>
               )}
             </span>
           </span>
-          <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-medium whitespace-nowrap text-amber-500/50 transition-colors group-hover:text-amber-500">
+          <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-medium whitespace-nowrap text-amber-500/50 transition-colors group-hover:text-amber-500 max-sm:text-xs">
             <Lock className="size-3 shrink-0" />
             {item.requiredPlan && PLAN_LABELS[item.requiredPlan]}
           </span>
@@ -122,7 +122,9 @@ export function NavItemLink({ item, ctx }: { item: NavItem; ctx: NavContext }) {
       <Link
         href={fullHref}
         className={cn(
-          "group flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm transition active:scale-[0.98]",
+          // max-sm: the phone drawer's rows are 40 px tall (36 before); the
+          // iPad drawer and the desktop rail keep 36.
+          "group flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm transition active:scale-[0.98] max-sm:min-h-10",
           active
             ? "bg-muted/60 text-foreground shadow-inner"
             : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
@@ -135,7 +137,7 @@ export function NavItemLink({ item, ctx }: { item: NavItem; ctx: NavContext }) {
         </span>
         {badge !== null && badge > 0 && (
           <span
-            className="animate-in fade-in flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-orange-500 px-1.5 text-[10px] font-semibold text-white shadow-sm"
+            className="animate-in fade-in flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-orange-500 px-1.5 text-[10px] font-semibold text-white shadow-sm max-sm:text-xs"
             aria-label={t("nav.badgeAlertsAria").replace("{count}", String(badge))}
           >
             {badge > 99 ? "99+" : badge}

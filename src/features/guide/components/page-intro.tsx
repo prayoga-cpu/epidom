@@ -7,6 +7,7 @@ import { ArrowRight, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/lang/i18n-provider";
 import { cn } from "@/lib/utils";
+import { usePhoneDensity } from "@/components/ui/phone-density";
 import type { PageIntroId } from "@/lib/guide/contracts";
 import { useGuideState } from "../hooks/use-guide-state";
 import {
@@ -72,6 +73,7 @@ function PageIntroCard({
   const guide = useGuideState();
   const titleId = useId();
   const [helpOpen, setHelpOpen] = useState(false);
+  const dense = usePhoneDensity();
 
   if (!guide.isReady || !guide.isAvailable || guide.isTipDismissed(id)) return null;
 
@@ -147,7 +149,13 @@ function PageIntroCard({
           <Lightbulb className="size-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-epi-gold-600 dark:text-epi-gold-400 text-[11px] font-semibold tracking-[0.14em] uppercase">
+          <p
+            className={cn(
+              "text-epi-gold-600 dark:text-epi-gold-400 text-[11px] font-semibold tracking-[0.14em] uppercase",
+              // 12 px on a phone in the Store Dashboard; POS Mode keeps 11.
+              dense && "max-sm:text-xs"
+            )}
+          >
             {t("helpCenter.pageIntro.eyebrow")}
           </p>
           <h2 id={titleId} className="text-foreground mt-0.5 text-base font-semibold">

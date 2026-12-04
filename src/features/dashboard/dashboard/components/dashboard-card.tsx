@@ -23,7 +23,7 @@ export function DashboardCard({
       <CardHeader className="shrink-0 border-b px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1 space-y-0.5">
-            <CardTitle className="text-lg">{cardTitle}</CardTitle>
+            <CardTitle className="text-base sm:text-lg">{cardTitle}</CardTitle>
             {cardDescription && (
               <CardDescription className="text-xs">{cardDescription}</CardDescription>
             )}

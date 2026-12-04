@@ -182,7 +182,7 @@ describe("CustomersTable — layout", () => {
     );
     const frame = screen.getByRole("table").closest("[data-slot=table-container]")!.parentElement!
       .parentElement!;
-    expect(frame.className).toContain("-mx-4");
+    expect(frame.className).toContain("-mx-2");
     expect(frame.className).toContain("overflow-x-auto");
     expect(frame.className).toContain("sm:mx-0");
     expect(frame.firstElementChild!.className).toContain("min-w-[720px]");

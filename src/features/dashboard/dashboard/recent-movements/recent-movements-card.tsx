@@ -111,7 +111,7 @@ export function RecentMovementsCard() {
                     {qty > 0 ? "+" : ""}
                     {qty} {m.unit}
                   </span>
-                  <Badge className={`px-1 py-0 text-[10px] ${TYPE_COLORS[m.type] ?? ""}`}>
+                  <Badge className={`px-1 py-0 text-[10px] max-sm:text-xs ${TYPE_COLORS[m.type] ?? ""}`}>
                     {m.type}
                   </Badge>
                 </div>

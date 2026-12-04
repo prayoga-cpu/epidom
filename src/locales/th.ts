@@ -3064,6 +3064,9 @@ export const th = {
     scheduleFilterBlockCount: "{count} ช่วงกะ",
     scheduleFilterClear: "ล้างตัวกรอง",
     scheduleApplyTemplate: "ใช้เทมเพลต",
+    scheduleManageBlocksShort: "ช่วงกะ",
+    scheduleApplyTemplateShort: "เทมเพลต",
+    schedulePublishWeekShort: "เผยแพร่",
     scheduleApplyTemplateDesc:
       "ใช้ช่วงกะกับพนักงานและวันหลายรายการพร้อมกัน จะเป็นฉบับร่างจนกว่าคุณจะเผยแพร่สัปดาห์",
     scheduleApplyTemplateStaffLabel: "พนักงาน",
@@ -3134,6 +3137,8 @@ export const th = {
     staffInactive: "ไม่ได้ใช้งาน",
     staffSecurityNotice:
       "เพื่อความปลอดภัย ทุกเซสชัน PIN บนอุปกรณ์ (พนักงานหรือเจ้าของ) จะออกจากระบบอัตโนมัติเวลา 00:00 ตามเวลาของร้าน ({time}) ใครก็ตามที่ใช้อุปกรณ์ในวันถัดไปต้องเลือกบัญชีและกรอก PIN ใหม่อีกครั้ง หากเจ้าของลืม PIN ระบบจะส่งรหัสครั้งเดียวไปยังอีเมลที่ลงทะเบียนของบัญชีเท่านั้น ไม่ส่งให้พนักงาน",
+    staffSecurityNoticeMore: "อ่านต่อ",
+    staffSecurityNoticeLess: "ย่อลง",
     staffRoleOwner: "เจ้าของ",
     staffOwnerMasterHint: "บัญชีหลัก — เข้าถึงได้ทุกฟีเจอร์ ทุกหน้า ทุกแพ็กเกจ ตลอดเวลา",
     staffRoleManager: "ผู้จัดการ",
@@ -10052,6 +10057,12 @@ export const th = {
       showing: "แสดง {shown} จาก {total}",
       loadMore: "โหลดเพิ่ม",
       loadingMore: "กำลังโหลด…",
+      phoneOrders: "{count} ออเดอร์",
+      phoneOrdersOne: "1 ออเดอร์",
+      phoneOrdersNone: "0 ออเดอร์",
+      phoneLastVisit: "มาล่าสุด {date}",
+      phoneNoVisit: "ยังไม่เคยมา",
+      phoneSince: "เป็นลูกค้าตั้งแต่ {date}",
     },
     states: {
       emptyTitle: "ยังไม่มีลูกค้า",

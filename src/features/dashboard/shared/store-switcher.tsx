@@ -65,7 +65,7 @@ export function StoreSwitcher() {
     posSession.isActive && posSession.storeId === storeId && posSession.staffRole !== "OWNER";
   if (isRestrictedStaff) {
     return (
-      <div className="text-foreground flex h-9 w-[140px] items-center gap-1.5 truncate rounded-2xl px-3 text-xs sm:w-[160px] sm:gap-2 sm:text-sm lg:w-[180px] lg:text-sm">
+      <div className="text-foreground flex h-10 w-[140px] items-center gap-1.5 truncate rounded-2xl px-3 text-base sm:h-9 sm:w-[160px] sm:gap-2 sm:text-sm lg:w-[180px] lg:text-sm">
         <Store className="text-muted-foreground h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
         <span className="truncate">{currentStore?.name}</span>
       </div>
@@ -84,7 +84,7 @@ export function StoreSwitcher() {
         variant="outline"
         size="sm"
         onClick={handleCreateStore}
-        className="h-9 w-[140px] text-xs sm:w-[160px] sm:text-sm lg:h-9 lg:w-auto lg:text-sm"
+        className="h-10 w-[140px] text-base sm:h-9 sm:w-[160px] sm:text-sm lg:h-9 lg:w-auto lg:text-sm"
       >
         <Store className="mr-1 hidden h-3.5 w-3.5 sm:mr-1 sm:inline sm:h-4 sm:w-4 lg:mr-1 lg:h-4 lg:w-4" />
         <span className="hidden sm:inline lg:inline">
@@ -97,11 +97,13 @@ export function StoreSwitcher() {
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
+      {/* Below sm this only renders in the menu drawer (the top bar hides it):
+          40 px tall and 16 px there, like the drawer's search field. */}
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
           aria-label={t("dashboard.storeSelector.label")}
-          className="text-foreground h-9 w-[140px] justify-between rounded-2xl text-xs sm:w-[160px] sm:text-sm lg:w-[180px] lg:text-sm"
+          className="text-foreground h-10 w-[140px] justify-between rounded-2xl text-base sm:h-9 sm:w-[160px] sm:text-sm lg:w-[180px] lg:text-sm"
         >
           <div className="flex min-w-0 items-center gap-1.5 truncate sm:gap-2">
             <Store className="text-muted-foreground h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />

@@ -106,7 +106,7 @@ export function HelpWhatsNew({
                     {dateFormat.format(new Date(release.releasedAt))}
                   </span>
                   <span
-                    className={`rounded px-2 py-0.5 text-[10px] font-bold tracking-[0.12em] uppercase ${TAG_CLASS[release.tag] ?? TAG_CLASS.feat}`}
+                    className={`rounded px-2 py-0.5 text-[10px] font-bold tracking-[0.12em] uppercase max-sm:text-xs ${TAG_CLASS[release.tag] ?? TAG_CLASS.feat}`}
                   >
                     {t(`helpCenter.whatsNew.tags.${release.tag}`)}
                   </span>

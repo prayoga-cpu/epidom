@@ -99,11 +99,12 @@ export function SupplierCard() {
                 </div>
               </div>
 
-              <div className="ml-13 flex flex-col gap-1">
+              {/* Phone: phone and e-mail share a line, each a 32 px target. */}
+              <div className="ml-13 flex flex-col gap-1 max-sm:ml-0 max-sm:flex-row max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-0">
                 {supplier.phone && (
                   <a
                     href={`tel:${supplier.phone}`}
-                    className="text-primary flex items-center gap-2 text-xs hover:underline"
+                    className="text-primary flex items-center gap-2 text-xs hover:underline max-sm:min-h-8 max-sm:min-w-0"
                   >
                     <Phone className="h-3 w-3" />
                     <span className="truncate">{supplier.phone}</span>
@@ -112,7 +113,7 @@ export function SupplierCard() {
                 {supplier.email && (
                   <a
                     href={`mailto:${supplier.email}`}
-                    className="text-primary flex items-center gap-2 text-xs hover:underline"
+                    className="text-primary flex items-center gap-2 text-xs hover:underline max-sm:min-h-8 max-sm:min-w-0"
                   >
                     <Mail className="h-3 w-3" />
                     <span className="truncate">{supplier.email}</span>

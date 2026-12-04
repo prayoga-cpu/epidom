@@ -64,7 +64,7 @@ export function PersonalInfoCard({ user, onUpdate }: PersonalInfoCardProps) {
     <>
       <Card className="h-full border-2">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <CardTitle className="text-xl font-bold">{t("profile.personal.title")}</CardTitle>
+          <CardTitle className="text-base font-semibold sm:text-xl sm:font-bold">{t("profile.personal.title")}</CardTitle>
           <Button
             variant="outline"
             size="sm"

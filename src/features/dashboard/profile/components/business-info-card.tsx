@@ -43,7 +43,7 @@ export function BusinessInfoCard({ business, userId, onUpdate }: BusinessInfoCar
       <>
         <Card className="border-2">
           <CardHeader>
-            <CardTitle className="text-xl font-bold">{t("profile.business.title")}</CardTitle>
+            <CardTitle className="text-base font-semibold sm:text-xl sm:font-bold">{t("profile.business.title")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col items-center justify-center py-8 text-center">
@@ -91,7 +91,7 @@ export function BusinessInfoCard({ business, userId, onUpdate }: BusinessInfoCar
     <>
       <Card className="border-2">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <CardTitle className="text-xl font-bold">{t("profile.business.title")}</CardTitle>
+          <CardTitle className="text-base font-semibold sm:text-xl sm:font-bold">{t("profile.business.title")}</CardTitle>
           <Button
             variant="outline"
             size="sm"

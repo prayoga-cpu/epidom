@@ -15,7 +15,7 @@ export function CustomerDisplayCard({ storeId }: { storeId: string }) {
         <div className="flex min-w-0 items-start gap-3">
           <MonitorSmartphone className="text-primary mt-0.5 h-5 w-5 shrink-0" aria-hidden />
           <div className="min-w-0">
-            <CardTitle className="text-xl font-bold">
+            <CardTitle className="text-base font-semibold sm:text-xl sm:font-bold">
               {t("pos.customerDisplay.editor.title")}
             </CardTitle>
             <CardDescription className="mt-1">

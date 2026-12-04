@@ -41,6 +41,8 @@ export function PlanBillingToggle({
     cn(
       "min-h-10 rounded-full px-2.5 text-[10px] font-semibold tracking-wide whitespace-nowrap uppercase transition-colors outline-none sm:px-5 sm:text-xs sm:tracking-wider",
       "focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:opacity-60",
+      // Setup on a phone: 12 px, the standard's floor (the website keeps 10).
+      !dark && "max-sm:text-xs",
       pressed
         ? "bg-[var(--epi-cream-50)] text-[var(--epi-navy-900)]"
         : dark
@@ -94,6 +96,8 @@ export function PlanBillingToggle({
           onChange={(event) => onCurrencyChange(event.target.value as PriceCurrency)}
           className={cn(
             "focus-visible:ring-ring/50 h-10 cursor-pointer appearance-none rounded-full bg-transparent py-0 pr-6 pl-2.5 text-[10px] font-semibold tracking-wide uppercase outline-none focus-visible:ring-[3px] disabled:opacity-60 sm:pr-8 sm:pl-4 sm:text-xs sm:tracking-wider",
+            // Setup on a phone: 16 px, or iOS zooms the page into the select.
+            !dark && "max-sm:text-base",
             muted
           )}
         >

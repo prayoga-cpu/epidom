@@ -113,7 +113,7 @@ export function StorefrontEditorClient({ storeId }: StorefrontEditorClientProps)
     <div className="flex flex-col gap-2 sm:gap-6">
       <div>
         <h1 className="text-xl sm:text-2xl font-semibold sm:font-bold tracking-tight">{t("storefront.editor.title")}</h1>
-        <p className="text-muted-foreground mt-1">{t("storefront.editor.subtitle")}</p>
+        <p className="text-muted-foreground mt-1 max-sm:text-sm">{t("storefront.editor.subtitle")}</p>
       </div>
 
       {/* Sent here by an empty till on a plan without the Data page (?from=pos). */}
@@ -135,28 +135,30 @@ export function StorefrontEditorClient({ storeId }: StorefrontEditorClientProps)
       <PageIntro id="storefront" storeId={storeId} />
 
       <Tabs value={activeTab} onValueChange={setTab} className="space-y-2 sm:space-y-6">
-        <TabsList className="border-border bg-muted/30 w-full overflow-x-auto border p-1 sm:inline-flex sm:w-auto">
+        {/* Phone: the four tabs as a 2 x 2 grid, all in sight (the scrolling
+            row cut « Analytics » in half at 390 px). From sm, one row as before. */}
+        <TabsList className="border-border bg-muted/30 w-full overflow-x-auto border p-1 max-sm:grid max-sm:h-auto max-sm:grid-cols-2 sm:inline-flex sm:w-auto">
           <TabsTrigger
             value="settings"
-            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-400)]"
+            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)]"
           >
             {t("storefront.editor.tabs.settings")}
           </TabsTrigger>
           <TabsTrigger
             value="menu"
-            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-400)]"
+            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)]"
           >
             {hasPos ? t("storefront.editor.tabs.menu") : t("storefront.editor.tabs.storeMenu")}
           </TabsTrigger>
           <TabsTrigger
             value="reviews"
-            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-400)]"
+            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)]"
           >
             {t("storefront.editor.tabs.reviews")}
           </TabsTrigger>
           <TabsTrigger
             value="analytics"
-            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-400)]"
+            className="data-[state=active]:bg-card shrink-0 data-[state=active]:text-[var(--epi-gold-700)]"
           >
             {t("storefront.editor.tabs.analytics")}
           </TabsTrigger>

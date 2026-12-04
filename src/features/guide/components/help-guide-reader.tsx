@@ -29,7 +29,7 @@ function GuideRow({ guide, onOpen }: { guide: Article; onOpen: (slug: string) =>
           <BookOpen className="size-4" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="text-muted-foreground block text-[11px] font-semibold tracking-wide uppercase">
+          <span className="text-muted-foreground block text-[11px] font-semibold tracking-wide uppercase max-sm:text-xs">
             {guide.category} · {readTime(t, guide.readMinutes)}
           </span>
           <span className="text-foreground mt-0.5 block text-sm font-semibold">{guide.title}</span>

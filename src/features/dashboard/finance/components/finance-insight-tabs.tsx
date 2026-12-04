@@ -85,10 +85,14 @@ function TabState({
   );
 }
 
-/** A table that scrolls sideways on a phone instead of crushing its figures. */
+/**
+ * A table that scrolls sideways on a phone instead of crushing its figures.
+ * It bleeds to the page's edge there: -mx-2, the page's 8 px padding on a phone
+ * (-mx-4 went 8 px past it and the whole page scrolled sideways).
+ */
 function ScrollTable({ minWidth, children }: { minWidth: number; children: ReactNode }) {
   return (
-    <div className="-mx-4 overflow-x-auto sm:mx-0">
+    <div className="-mx-2 overflow-x-auto sm:mx-0">
       <div style={{ minWidth }}>
         <Table>{children}</Table>
       </div>
@@ -235,7 +239,7 @@ export function SalesPatternsTab({ scope, formatMoney }: InsightTabProps) {
         <p className="text-muted-foreground text-xs">
           {t("pages.financeSalesHeatmapHint").replace("{timezone}", data.timezone)}
         </p>
-        <div className="-mx-4 overflow-x-auto sm:mx-0">
+        <div className="-mx-2 overflow-x-auto sm:mx-0">
           <table className="border-separate border-spacing-0.5 text-xs">
             <thead>
               <tr>

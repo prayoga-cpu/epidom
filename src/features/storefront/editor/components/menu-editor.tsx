@@ -106,7 +106,9 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
       style={style}
       className="border-border hover:border-border/80 group bg-background flex items-center justify-between rounded-lg border p-3 transition"
     >
-      <div className="flex items-center gap-4">
+      {/* Phone: the text block may shrink and its badges wrap, so a long French or
+          Thai badge label never pushes « Modifier » past the screen edge. */}
+      <div className="flex items-center gap-4 max-sm:min-w-0 max-sm:flex-1 max-sm:gap-2">
         <button
           type="button"
           {...attributes}
@@ -121,20 +123,20 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
             // eslint-disable-next-line @next/next/no-img-element
             <img src={item.imageUrl} alt={item.name} className="h-full w-full object-cover" />
           ) : (
-            <span className="text-muted-foreground text-[10px] font-medium">
+            <span className="text-muted-foreground text-[10px] font-medium max-sm:text-xs">
               {t("storefront.menu.imageAlt")}
             </span>
           )}
         </div>
-        <div>
-          <div className="flex items-center gap-1.5">
-            <h5 className="text-foreground text-sm font-semibold">{item.name}</h5>
+        <div className="max-sm:min-w-0">
+          <div className="flex items-center gap-1.5 max-sm:flex-wrap">
+            <h5 className="text-foreground text-sm font-semibold max-sm:min-w-0 max-sm:break-words">{item.name}</h5>
             {item.productId && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Badge
                     variant="outline"
-                    className="border-blue-200 bg-blue-50 text-[10px] text-blue-700 dark:border-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
+                    className="border-blue-200 bg-blue-50 text-[10px] text-blue-700 max-sm:text-xs dark:border-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
                   >
                     <Link2 className="mr-1 size-2.5" />
                     {t("storefront.menu.fromProductBadge")}
@@ -153,7 +155,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
             {!item.productId && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Badge variant="outline" className="text-muted-foreground text-[10px]">
+                  <Badge variant="outline" className="text-muted-foreground text-[10px] max-sm:text-xs">
                     <Unlink2 className="mr-1 size-2.5" />
                     {t("storefront.menu.noStockBadge")}
                   </Badge>
@@ -164,7 +166,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
               </Tooltip>
             )}
             {isBuildYourOwnItem(item, item.product) && (
-              <Badge variant="outline" className="border-primary/30 text-primary text-[10px]">
+              <Badge variant="outline" className="border-primary/30 text-primary text-[10px] max-sm:text-xs">
                 <Layers className="mr-1 size-2.5" />
                 {t("storefront.menu.byoBadge")}
               </Badge>
@@ -175,7 +177,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
               {item.description}
             </p>
           )}
-          <div className="text-muted-foreground mt-0.5 flex items-center gap-2 text-xs">
+          <div className="text-muted-foreground mt-0.5 flex items-center gap-2 text-xs max-sm:flex-wrap">
             <span className="text-foreground font-medium">{formatPrice(Number(item.price))}</span>
             {item.isAvailable ? (
               <span className="text-emerald-600">{t("storefront.menu.available")}</span>
@@ -185,7 +187,7 @@ function SortableItemRow({ item, t, formatPrice, onEdit, onDelete }: SortableIte
             {item.department && (
               <Badge
                 variant="outline"
-                className={`text-[10px] ${
+                className={`text-[10px] max-sm:text-xs ${
                   item.department === "KITCHEN" ? "text-amber-600" : "text-blue-600"
                 }`}
               >

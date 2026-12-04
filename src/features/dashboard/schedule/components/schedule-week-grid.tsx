@@ -4,6 +4,8 @@ import { useMemo } from "react";
 import { CalendarOff, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useI18n } from "@/components/lang/i18n-provider";
+import { usePhone } from "@/hooks/use-phone";
+import { cn } from "@/lib/utils";
 import type { StaffRole } from "@prisma/client";
 import type { StaffScheduleEntry } from "./staff-schedule-cell-dialog";
 
@@ -66,6 +68,18 @@ export function ScheduleWeekGrid({
     [intlLocale]
   );
   const interactive = onEntryClick != null || onAddClick != null;
+  const phone = usePhone();
+  // The phone's day heading: "Mon 30 Nov", read in UTC like the weekday above.
+  const dayFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(intlLocale, {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC",
+      }),
+    [intlLocale]
+  );
   // The sticky name column needs an opaque fill matching the surface it sits
   // on, or the day cells show through it when the table scrolls sideways.
   // Back Office renders on PageShell's card panel; POS Mode has no panel, so
@@ -93,6 +107,139 @@ export function ScheduleWeekGrid({
     }
     return map;
   }, [entries]);
+
+  // Phone, Back Office editor: the same roster one day at a time instead of a
+  // 840 px grid that scrolls sideways (POS Mode's read-only roster keeps the
+  // grid). A structural swap, not a CSS hide: both copies would double every
+  // chip and name. Same handlers, so the dialogs it opens are the grid's.
+  if (phone && interactive) {
+    return (
+      <ol className="divide-border divide-y border-y" data-testid="schedule-day-list">
+        {days.map((day) => {
+          const rows = sortedStaff.map((member) => {
+            const all = entriesByCell.get(cellKey(member.id, day)) ?? [];
+            const shown = all.filter(matches);
+            return { member, shown, hidden: shown.length === 0 && all.length > 0 };
+          });
+          const onDay = rows.filter((row) => row.shown.length > 0 || row.hidden);
+          const free = rows.filter((row) => row.shown.length === 0 && !row.hidden);
+          const dayLabel = dayFormatter.format(new Date(`${day}T00:00:00Z`));
+          const isToday = day === today;
+          return (
+            <li key={day} className="space-y-1.5 py-2" data-testid="schedule-day">
+              <h2 className="flex items-center gap-2">
+                {onDayClick ? (
+                  <button
+                    type="button"
+                    className={cn(
+                      "hover:text-foreground flex min-h-8 items-center text-sm font-semibold capitalize hover:underline",
+                      isToday ? "text-primary" : "text-foreground"
+                    )}
+                    onClick={() => onDayClick(day)}
+                  >
+                    {dayLabel}
+                  </button>
+                ) : (
+                  <span
+                    className={cn(
+                      "flex min-h-8 items-center text-sm font-semibold capitalize",
+                      isToday && "text-primary"
+                    )}
+                  >
+                    {dayLabel}
+                  </span>
+                )}
+              </h2>
+              {onDay.length > 0 && (
+                <ul className="space-y-1">
+                  {onDay.map(({ member, shown, hidden }) => (
+                    <li key={member.id} className="flex items-start gap-2">
+                      <span className="w-28 shrink-0 truncate pt-1.5 text-sm">{member.name}</span>
+                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+                        {shown.map((entry) => (
+                          <button
+                            key={entry.id}
+                            type="button"
+                            className="flex min-h-8 max-w-full items-center gap-1 rounded-md border px-2 text-left text-xs"
+                            style={{
+                              borderColor: entry.isDayOff
+                                ? undefined
+                                : (entry.scheduleShift?.color ?? undefined),
+                              backgroundColor:
+                                !entry.isDayOff && entry.scheduleShift?.color
+                                  ? `${entry.scheduleShift.color}1a`
+                                  : undefined,
+                            }}
+                            onClick={() => onEntryClick?.(member.id, day, entry.id)}
+                          >
+                            {entry.isDayOff ? (
+                              <span className="text-muted-foreground flex items-center gap-1 font-medium">
+                                <CalendarOff className="h-3 w-3" aria-hidden />
+                                {t("pages.scheduleDayOffOn")}
+                              </span>
+                            ) : (
+                              <span className="truncate font-medium">
+                                {entry.scheduleShift
+                                  ? entry.scheduleShift.name
+                                  : `${entry.customStartTime}–${entry.customEndTime}`}
+                              </span>
+                            )}
+                            {showStatus && !entry.isDayOff && (
+                              <span className="text-muted-foreground shrink-0">
+                                ·{" "}
+                                {entry.status === "PUBLISHED"
+                                  ? t("pages.schedulePublishedBadge")
+                                  : t("pages.scheduleDraftBadge")}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                        {hidden ? (
+                          <span
+                            className="bg-muted-foreground/30 m-2 h-1.5 w-1.5 rounded-full"
+                            data-testid="schedule-hidden-entry"
+                          />
+                        ) : (
+                          onAddClick && (
+                            <button
+                              type="button"
+                              title={t("pages.scheduleAddShift")}
+                              aria-label={`${t("pages.scheduleAddShift")} · ${member.name} · ${dayLabel}`}
+                              className="text-muted-foreground/70 hover:text-foreground hover:border-foreground/40 flex size-8 items-center justify-center rounded-md border border-dashed"
+                              onClick={() => onAddClick(member.id, day)}
+                            >
+                              <Plus className="h-3.5 w-3.5" aria-hidden />
+                            </button>
+                          )
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {/* Everyone with nothing on this day, as one row of "+ name". */}
+              {onAddClick && free.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {free.map(({ member }) => (
+                    <button
+                      key={member.id}
+                      type="button"
+                      aria-label={`${t("pages.scheduleAddShift")} · ${member.name} · ${dayLabel}`}
+                      className="text-muted-foreground hover:text-foreground hover:border-foreground/40 flex min-h-8 max-w-full items-center gap-1 rounded-md border border-dashed px-2 text-xs"
+                      onClick={() => onAddClick(member.id, day)}
+                    >
+                      <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                      <span className="truncate">{member.name}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    );
+  }
 
   return (
     <div className="-mx-4 overflow-x-auto sm:mx-0">

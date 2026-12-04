@@ -1,7 +1,7 @@
 "use client";
 
 import { localizeServerMessage } from "@/lib/i18n/server-messages";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -49,6 +49,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { usePhone } from "@/hooks/use-phone";
 import type { StaffRole } from "@prisma/client";
 import {
   STAFF_ROLE_LABEL_KEYS,
@@ -121,6 +122,9 @@ interface StaffClientProps {
  * can't be edited via a job-title template), so it needs its own value. */
 const OWNER_TEMPLATE_VALUE = "OWNER";
 
+// useLayoutEffect warns when the component is rendered on the server.
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 // Mirrors the backend `usernameSchema` character set (lowercase letters,
 // numbers, underscore, dot) so invalid characters never reach submit —
 // strips/lowercases live instead of only surfacing a validation error.
@@ -190,7 +194,10 @@ function AccountBadge({
 }) {
   if (member.hasLinkedAccount) {
     return (
-      <Badge variant="outline" className="gap-1 border-emerald-400 text-emerald-600">
+      <Badge
+        variant="outline"
+        className="gap-1 border-emerald-400 text-emerald-600 max-sm:text-emerald-700 max-sm:dark:text-emerald-400"
+      >
         <ShieldCheck className="h-3 w-3" aria-hidden />
         {t("pages.staffAccountLinked")}
       </Badge>
@@ -198,7 +205,10 @@ function AccountBadge({
   }
   if (member.hasPendingAccountInvite) {
     return (
-      <Badge variant="outline" className="border-amber-400 text-amber-600">
+      <Badge
+        variant="outline"
+        className="border-amber-400 text-amber-600 max-sm:text-amber-700 max-sm:dark:text-amber-400"
+      >
         {t("pages.staffAccountInvitePending")}
       </Badge>
     );
@@ -227,7 +237,7 @@ function CollapsibleCard({
       <button
         type="button"
         onClick={() => onOpenChange(!open)}
-        className="flex w-full cursor-pointer items-center justify-between gap-2 text-left"
+        className="flex w-full cursor-pointer items-center justify-between gap-2 text-left max-sm:min-h-8"
         aria-expanded={open}
       >
         {title}
@@ -260,6 +270,26 @@ export function StaffClient({
   const [editTarget, setEditTarget] = useState<StaffMember | null>(null);
   const [setPinOpen, setSetPinOpen] = useState(false);
   const { data: pinStatus } = useOwnerPinStatus();
+  // Phone: each member is one compact row with its two actions as icon buttons,
+  // and the security notice stops at three lines (see usePhone).
+  const phone = usePhone();
+  const [noticeOpen, setNoticeOpen] = useState(false);
+  // « Read more » only when the notice really is cut: measured while it is
+  // clamped (scrollHeight > clientHeight), again when its width changes or the
+  // fonts arrive. Layout effect, so the button is decided before the first paint.
+  const noticeText = t("pages.staffSecurityNotice").replace("{time}", storeTimeZoneLabel);
+  const noticeRef = useRef<HTMLParagraphElement>(null);
+  const [noticeClamped, setNoticeClamped] = useState(false);
+  useIsoLayoutEffect(() => {
+    const el = noticeRef.current;
+    if (!phone || noticeOpen || !el) return;
+    const measure = () => setNoticeClamped(el.scrollHeight > el.clientHeight + 1);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(el);
+    void document.fonts?.ready.then(measure);
+    return () => observer?.disconnect();
+  }, [phone, noticeOpen, noticeText]);
 
   // Edit form state
   const [editName, setEditName] = useState("");
@@ -540,7 +570,24 @@ export function StaffClient({
       </div>
 
       <div className="bg-muted/20 text-muted-foreground rounded-lg border p-3 text-xs leading-normal">
-        {t("pages.staffSecurityNotice").replace("{time}", storeTimeZoneLabel)}
+        <p
+          ref={noticeRef}
+          id="staff-security-notice"
+          className={cn(phone && !noticeOpen && "line-clamp-3")}
+        >
+          {noticeText}
+        </p>
+        {phone && (noticeClamped || noticeOpen) && (
+          <button
+            type="button"
+            aria-expanded={noticeOpen}
+            aria-controls="staff-security-notice"
+            className="text-foreground -my-1 inline-flex min-h-8 items-center text-xs font-medium underline underline-offset-2"
+            onClick={() => setNoticeOpen((open) => !open)}
+          >
+            {noticeOpen ? t("pages.staffSecurityNoticeLess") : t("pages.staffSecurityNoticeMore")}
+          </button>
+        )}
       </div>
 
       {/* Owner account row — the one persona StaffRole.OWNER and
@@ -571,7 +618,76 @@ export function StaffClient({
             <p className="text-muted-foreground text-sm">{t("pages.staffNoStaffYet")}</p>
           </div>
         ) : (
-          staff.map((member) => (
+          staff.map((member) =>
+            phone ? (
+              // Phone: one row (name, role, edit, deactivate) and a line of
+              // badges under it; the actions are 32 px icon buttons named by
+              // their label and the member.
+              <div key={member.id} className="space-y-1 border-b px-1 py-2">
+                <div className="flex items-center gap-2">
+                  <p className="min-w-0 flex-1 truncate text-sm font-semibold">{member.name}</p>
+                  <Badge variant="secondary" className="shrink-0">
+                    {displayRoleLabel(member)}
+                  </Badge>
+                  <div className="flex shrink-0 items-center">
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={() => openEdit(member)}
+                      aria-label={`${t("common.actions.edit")} — ${member.name}`}
+                    >
+                      <Pencil className="h-4 w-4" aria-hidden />
+                    </Button>
+                    {member.isActive && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        disabled={activeCount <= 1 || member.role === "OWNER"}
+                        onClick={async () => {
+                          const ok = await confirm({
+                            title: t("pages.staffDeactivateTitle"),
+                            description: t("pages.staffDeactivateDesc").replace("{name}", member.name),
+                            variant: "destructive",
+                            confirmText: t("pages.staffDeactivateConfirm"),
+                            cancelText: t("actions.cancel"),
+                          });
+                          if (ok) deactivateMutation.mutate(member.id);
+                        }}
+                        aria-label={`${t("pages.staffDeactivateConfirm")} — ${member.name}`}
+                      >
+                        <UserX className="h-4 w-4" aria-hidden />
+                      </Button>
+                    )}
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {member.username && (
+                    <span className="text-muted-foreground text-xs">@{member.username}</span>
+                  )}
+                  <Badge variant={member.isActive ? "default" : "outline"}>
+                    {member.isActive ? t("pages.staffActive") : t("pages.staffInactive")}
+                  </Badge>
+                  {/* 700 shades: the 600s read 3.2:1 on the white card. */}
+                  {member.inviteStatus === "pending" && (
+                    <Badge
+                      variant="outline"
+                      className="border-amber-400 text-amber-700 dark:text-amber-400"
+                    >
+                      {t("pages.staffInvitePending")}
+                    </Badge>
+                  )}
+                  {member.inviteStatus === "accepted" && (
+                    <Badge
+                      variant="outline"
+                      className="border-emerald-400 text-emerald-700 dark:text-emerald-400"
+                    >
+                      {t("pages.staffInvited")}
+                    </Badge>
+                  )}
+                  <AccountBadge member={member} t={t} />
+                </div>
+              </div>
+            ) : (
             <div
               key={member.id}
               className="sm:bg-muted/50 space-y-1.5 border-b p-2 sm:space-y-3 sm:rounded-lg sm:border sm:p-4"
@@ -638,7 +754,8 @@ export function StaffClient({
                 )}
               </div>
             </div>
-          ))
+            )
+          )
         )}
       </div>
 
@@ -850,7 +967,7 @@ export function StaffClient({
                   ))}
                 </SelectContent>
               </Select>
-              <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm select-none">
+              <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                 <input
                   type="checkbox"
                   className="rounded"
@@ -953,7 +1070,7 @@ export function StaffClient({
             </CollapsibleCard>
 
             {watchEmail && (
-              <label className="flex cursor-pointer items-center gap-2 text-sm select-none">
+              <label className="flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                 <input type="checkbox" className="rounded" {...register("sendInvite" as never)} />
                 {t("pages.staffSendPinToEmail")}
               </label>
@@ -1041,12 +1158,12 @@ export function StaffClient({
                   </SelectContent>
                 </Select>
                 {editTarget.role === "OWNER" && (
-                  <p className="text-muted-foreground mt-1 text-[10px]">
+                  <p className="text-muted-foreground mt-1 text-[10px] max-sm:text-xs">
                     {t("pages.staffOwnerRoleLocked")}
                   </p>
                 )}
                 {editTarget.role !== "OWNER" && (
-                  <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm select-none">
+                  <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                     <input
                       type="checkbox"
                       className="rounded"
@@ -1371,7 +1488,7 @@ export function StaffClient({
                   </SelectContent>
                 </Select>
                 {editTarget.isActive && (activeCount <= 1 || editTarget.role === "OWNER") && (
-                  <p className="mt-1 text-[10px] text-amber-500/80">
+                  <p className="mt-1 text-[10px] max-sm:text-xs text-amber-500/80">
                     {editTarget.role === "OWNER"
                       ? t("pages.staffOwnerMustStayActive")
                       : t("pages.staffMinOneActive")}
@@ -1391,7 +1508,7 @@ export function StaffClient({
                   <p className="text-muted-foreground text-xs">
                     {t("pages.staffOwnerPinManagedElsewhere")}
                   </p>
-                  <Button asChild variant="link" size="sm" className="h-auto p-0 text-xs">
+                  <Button asChild variant="link" size="sm" className="h-auto p-0 text-xs max-sm:min-h-8">
                     <Link href={`/store/${storeId}/profile`}>{t("pages.staffOwnerManageInProfile")}</Link>
                   </Button>
                   {/* Ownership itself can't be edited from a staff row either:
@@ -1432,7 +1549,7 @@ export function StaffClient({
                       </p>
                     )}
                   </div>
-                  <label className="flex cursor-pointer items-center gap-2 text-sm select-none">
+                  <label className="flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                     <input
                       type="checkbox"
                       className="rounded"
@@ -1445,7 +1562,7 @@ export function StaffClient({
                     {t("pages.staffRemovePin")}
                   </label>
                   {editPin.length === 4 && editEmail && (
-                    <label className="flex cursor-pointer items-center gap-2 text-sm select-none">
+                    <label className="flex cursor-pointer items-center gap-2 text-sm select-none max-sm:min-h-8">
                       <input
                         type="checkbox"
                         className="rounded"

@@ -327,3 +327,43 @@ describe("Sidebar Help link", () => {
     }
   );
 });
+
+// 3.55.0: the phone drawer follows the phone standard. Rows are 40 px tall,
+// the category labels and the locked hints 12 px, and everything a finger taps
+// is at least 32 px. Phone classes only (max-sm:): the drawer also opens on an
+// iPad, and the desktop rail renders the same rows, both unchanged.
+describe("Sidebar phone sizes (phone drawer)", () => {
+  const classesOf = (el: Element) => el.className.split(/\s+/);
+
+  it("every page row is 40 px tall on a phone, 36 px from sm", () => {
+    renderSidebar("ENTERPRISE");
+    // NavItemLink rows (each in its <li>); Home, POS, Help and Changelog are
+    // already 40 px.
+    const rows = screen.getAllByRole("link").filter((l) => l.parentElement?.tagName === "LI");
+    expect(rows.length).toBeGreaterThan(3);
+    for (const row of rows) {
+      const classes = classesOf(row);
+      expect(classes, row.getAttribute("href") ?? "").toContain("max-sm:min-h-10");
+      expect(classes.filter((c) => /^min-h-/.test(c))).toEqual([]);
+    }
+  });
+
+  it("a locked row's hint and plan are 12 px on a phone", () => {
+    renderSidebar("FREE");
+    openCategory("operations");
+    const hint = screen.getByText("nav.lockedHint.management");
+    expect(classesOf(hint)).toEqual(expect.arrayContaining(["text-[11px]", "max-sm:text-xs"]));
+  });
+
+  it("the category labels are 12 px on a phone (11 px from sm)", () => {
+    renderSidebar("ENTERPRISE");
+    const general = screen.getByRole("button", { name: "nav.sections.general" });
+    expect(classesOf(general)).toEqual(expect.arrayContaining(["text-[11px]", "max-sm:text-xs"]));
+  });
+
+  it("theme and feedback sit 8 px apart on a phone", () => {
+    renderSidebar("OPERATIONS");
+    const row = screen.getByTestId("theme-toggle").parentElement!;
+    expect(classesOf(row)).toEqual(expect.arrayContaining(["gap-1", "max-sm:gap-2"]));
+  });
+});

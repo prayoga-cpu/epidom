@@ -280,7 +280,14 @@ export function NotificationBell({ variant = "topbar" }: NotificationBellProps =
         >
           <Bell className={isPos ? "size-5" : "size-4"} />
           {unread > 0 && (
-            <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white">
+            <span
+              className={cn(
+                "absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white",
+                // Phone top bar: 11 px, the bar-label size of the phone standard
+                // (9 px is under it); POS keeps its own.
+                !isPos && "max-sm:top-1 max-sm:right-1 max-sm:size-[18px] max-sm:text-[11px]"
+              )}
+            >
               {unread > 9 ? "9+" : unread}
             </span>
           )}

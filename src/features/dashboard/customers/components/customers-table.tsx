@@ -32,11 +32,13 @@ interface CustomersTableProps {
 /**
  * Wide by nature: it scrolls sideways on a phone instead of squeezing seven
  * columns (AGENTS.md §6). The outer box bleeds to the screen edges on mobile
- * (-mx-4); the inner min-w is what makes it scroll rather than overflow.
+ * (-mx-2: the dashboard's page gutter is 8 px, and -mx-4 would push the page
+ * itself 8 px sideways); the inner min-w is what makes it scroll rather than
+ * overflow.
  */
 function ScrollFrame({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("-mx-4 overflow-x-auto sm:mx-0", className)}>
+    <div className={cn("-mx-2 overflow-x-auto sm:mx-0", className)}>
       <div className="min-w-[720px] border-y sm:rounded-lg sm:border">{children}</div>
     </div>
   );
@@ -65,6 +67,21 @@ function ColumnHeaders({ loyaltyEnabled }: { loyaltyEnabled: boolean }) {
 
 export function CustomersTableSkeleton({ loyaltyEnabled }: { loyaltyEnabled: boolean }) {
   const cellCount = loyaltyEnabled ? 7 : 5;
+  const phone = usePhone();
+  // Phone: placeholder rows shaped like the loaded rows (the list is not a table
+  // there), so nothing wider than the screen is drawn while the data arrives.
+  if (phone) {
+    return (
+      <ul className="divide-border -mx-2 divide-y border-y" aria-busy="true">
+        {Array.from({ length: 6 }, (_, row) => (
+          <li key={row} className="flex min-h-12 flex-col justify-center gap-1 px-2 py-1.5">
+            <Skeleton className="h-4 w-36" />
+            <Skeleton className="h-3 w-24" />
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ScrollFrame>
       <Table aria-busy="true">
@@ -106,8 +123,8 @@ export function CustomersTable({
 
   return (
     <div className="space-y-3">
-      {/* Phone: a compact row per customer — name and spend on the first line,
-          contact and visits on the second — instead of a 720 px table that
+      {/* Phone: a compact row per customer — name and spend, the contact in
+          full, then the counts — instead of a 720 px table that
           shows two columns and scrolls sideways. From sm the table is unchanged. */}
       {phone ? (
         <ul className="divide-border -mx-2 divide-y border-y">
@@ -126,13 +143,29 @@ export function CustomersTable({
                       {formatPrice(customer.lifetimeSpend)}
                     </span>
                   </span>
-                  <span className="text-muted-foreground flex items-baseline justify-between gap-2 text-xs">
-                    <span className="min-w-0 truncate">
-                      {contact || fmt.date(customer.createdAt)}
-                    </span>
-                    <span className="shrink-0 tabular-nums">
-                      {fmt.number(customer.orderCount)} · {fmt.date(customer.lastOrderAt)}
-                    </span>
+                  {/* Three lines: the contact shows in full (it wraps rather than being
+                      cut by the counts), and every value says what it is
+                      ("12 orders · last visit 3 Dec"): no column headers here. */}
+                  <span className="text-muted-foreground text-xs break-words">
+                    {contact ||
+                      t("customers.table.phoneSince").replace("{date}", fmt.date(customer.createdAt))}
+                  </span>
+                  <span className="text-muted-foreground text-xs tabular-nums">
+                    {customer.orderCount === 1
+                      ? t("customers.table.phoneOrdersOne")
+                      : customer.orderCount === 0
+                        ? t("customers.table.phoneOrdersNone")
+                        : t("customers.table.phoneOrders").replace(
+                            "{count}",
+                            fmt.number(customer.orderCount)
+                          )}{" "}
+                    ·{" "}
+                    {customer.lastOrderAt
+                      ? t("customers.table.phoneLastVisit").replace(
+                          "{date}",
+                          fmt.date(customer.lastOrderAt)
+                        )
+                      : t("customers.table.phoneNoVisit")}
                   </span>
                 </button>
               </li>

@@ -36,7 +36,7 @@ export function ReceiptSettingsCard({ storeId, storeName }: ReceiptSettingsCardP
       <Card className="border-2">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
           <div>
-            <CardTitle className="text-xl font-bold">{t("profile.receiptSettings.title")}</CardTitle>
+            <CardTitle className="text-base font-semibold sm:text-xl sm:font-bold">{t("profile.receiptSettings.title")}</CardTitle>
             {storeName && <p className="text-muted-foreground text-sm">{storeName}</p>}
           </div>
           <Button

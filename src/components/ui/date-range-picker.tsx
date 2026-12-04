@@ -68,18 +68,22 @@ export function DateRangePicker({
   };
 
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn("grid gap-2 max-sm:min-w-0", className)}>
       <Popover>
         <PopoverTrigger asChild>
           <Button
             id="date"
             variant="outline"
             className={cn(
-              "w-full justify-start text-left font-normal",
+              // min-w-0 below sm: in a two-column grid cell a label longer than the
+              // cell (« Choisir une plage de dates ») widened the cell and the page.
+              // The label wraps onto a second line rather than cutting the END date.
+              "w-full justify-start text-left font-normal max-sm:h-auto max-sm:min-h-9 max-sm:min-w-0 max-sm:py-1.5",
               !value && "text-muted-foreground"
             )}
           >
-            <CalendarIcon className="mr-2 h-4 w-4" />
+            <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
+            <span className="max-sm:min-w-0 max-sm:leading-tight max-sm:break-words max-sm:whitespace-normal">
             {value?.from ? (
               value.to ? (
                 <>
@@ -90,8 +94,9 @@ export function DateRangePicker({
                 format(value.from, "LLL dd, y", { locale: dateLocale })
               )
             ) : (
-              <span>{t("common.datePicker.pickDateRange")}</span>
+              t("common.datePicker.pickDateRange")
             )}
+            </span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align={align}>

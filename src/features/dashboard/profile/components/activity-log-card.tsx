@@ -85,13 +85,13 @@ export function ActivityLogCard() {
   return (
     <Card className="border-2">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-xl font-bold">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold sm:text-xl sm:font-bold">
           <Activity className="h-5 w-5" />
           {t("profile.sections.activity")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {(
             [
               ["mine", t("profile.activity.tabMine"), mine.length],
@@ -155,14 +155,14 @@ export function ActivityLogCard() {
                 {isAccountRow && (
                   <div className="flex shrink-0 items-center gap-1.5">
                     {a.state === "REVERTED" && (
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-[10px] max-sm:text-xs">
                         {t("profile.activity.reverted")}
                       </Badge>
                     )}
                     {a.flagged ? (
                       <Badge
                         variant="outline"
-                        className="border-orange-500/40 text-[10px] text-orange-400"
+                        className="border-orange-500/40 text-[10px] text-orange-400 max-sm:text-xs"
                       >
                         {t("profile.activity.flagged")}
                       </Badge>

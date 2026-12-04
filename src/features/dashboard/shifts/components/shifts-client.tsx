@@ -28,6 +28,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { apiClient } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
+import { usePhone } from "@/hooks/use-phone";
 import { startOfMonthLocalISO, todayLocalISO } from "@/lib/utils/date-range";
 import { shiftReportPath } from "@/lib/finance/shift-report-path";
 import { PageIntro } from "@/features/guide/components/page-intro";
@@ -59,11 +60,32 @@ interface CashLogRow {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {
+function Stat({
+  label,
+  value,
+  tone,
+  className,
+}: {
+  label: string;
+  value: string;
+  tone?: string;
+  className?: string;
+}) {
+  // Phone: three to a row (the grid below), 8 px in, the figure at 16 px. A money
+  // figure is never truncated: the one that can be long (the net, 8 digits in
+  // rupiah) takes a row of its own on a phone, and anything still too wide wraps
+  // rather than being cut to a smaller-looking number.
   return (
-    <div className="bg-muted/40 min-w-[9rem] flex-1 rounded-xl border px-4 py-3">
-      <p className="text-muted-foreground text-xs">{label}</p>
-      <p className={cn("text-lg font-semibold tabular-nums", tone)}>{value}</p>
+    <div
+      className={cn(
+        "bg-muted/40 min-w-0 flex-1 rounded-xl border px-2 py-2 sm:min-w-[9rem] sm:px-4 sm:py-3",
+        className
+      )}
+    >
+      <p className="text-muted-foreground text-xs max-sm:truncate">{label}</p>
+      <p className={cn("text-base font-semibold tabular-nums max-sm:break-words sm:text-lg", tone)}>
+        {value}
+      </p>
     </div>
   );
 }
@@ -89,6 +111,9 @@ export function ShiftsClient({
   canCloseShifts?: boolean;
 }) {
   const { t, formatDateTime, formatTimeOnly } = useI18n();
+  // Phone: each shift and each cash entry as a block of rows, not a 720 / 640
+  // px table that scrolls sideways (a structural swap: see usePhone).
+  const phone = usePhone();
   // Every amount here is Shift/CashMovement-derived and already literal in the
   // store's own currency — the bare one-arg formatPrice() would treat it as IDR
   // and re-scale it for a non-IDR store.
@@ -173,8 +198,8 @@ export function ShiftsClient({
 
       <PageIntro id="shifts" storeId={storeId} />
 
-      <div className="flex flex-wrap items-start gap-4">
-        <div className="space-y-1">
+      <div className="grid grid-cols-2 items-start gap-2 sm:flex sm:flex-wrap sm:gap-4">
+        <div className="col-span-2 space-y-1">
           <Label htmlFor="shifts-date-range" className="text-xs sm:text-sm">{t("common.datePicker.dateRange")}</Label>
           <DateRangeField
             id="shifts-date-range"
@@ -189,7 +214,7 @@ export function ShiftsClient({
         <div className="space-y-1">
           <Label className="text-xs sm:text-sm">{t("pages.attendanceFilterStaff")}</Label>
           <Select value={staffId} onValueChange={setStaffId}>
-            <SelectTrigger className="w-48">
+            <SelectTrigger className="w-full sm:w-48">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -212,7 +237,7 @@ export function ShiftsClient({
 
         <TabsContent value="report" className="space-y-4">
           {rows.length > 0 && (
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3">
               <Stat label={t("pages.shiftsStatShifts")} value={String(rows.length)} />
               <Stat
                 label={t("pages.shiftsStatFlagged")}
@@ -223,12 +248,94 @@ export function ShiftsClient({
                 label={t("pages.shiftsStatNet")}
                 value={money(net)}
                 tone={net < 0 ? "text-destructive" : undefined}
+                className="max-sm:col-span-3"
               />
             </div>
           )}
 
           <Card>
-            <CardContent className="pt-4">
+            <CardContent className="pt-4 max-sm:pt-0">
+              {phone ? (
+                <ul className="divide-border divide-y" data-testid="shift-report-rows">
+                  {report.isLoading ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("common.loading")}</li>
+                  ) : report.isError ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("pages.financeLoadError")}</li>
+                  ) : rows.length === 0 ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("pages.noData")}</li>
+                  ) : (
+                    rows.map((row) => {
+                      const tone = differenceTone(row.cashDifference);
+                      // Every amount keeps its column's name: nothing is a bare number.
+                      const facts = [
+                        `${t("pages.financeOpeningCash")} ${money(row.openingCash)}`,
+                        `${t("pages.financeCashSales")} ${money(row.cashSales)}`,
+                        `${t("pages.financeExpectedCash")} ${money(row.expectedCash)}`,
+                        `${t("pages.financeClosingCash")} ${row.closingCash != null ? money(row.closingCash) : "—"}`,
+                      ];
+                      return (
+                        <li
+                          key={row.shiftId}
+                          className={cn("space-y-1 py-2", row.isFlagged && "bg-destructive/5 -mx-2 px-2")}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="text-sm font-medium">{period(row)}</p>
+                              <p className="text-muted-foreground text-xs">{row.staffName}</p>
+                            </div>
+                            {tone === "pending" || row.cashDifference == null ? (
+                              <span className="text-muted-foreground shrink-0 text-sm">—</span>
+                            ) : (
+                              <span
+                                className={cn(
+                                  "inline-block shrink-0 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums",
+                                  DIFFERENCE_TONE_CLASSES[tone]
+                                )}
+                              >
+                                {toneLabel[tone]}
+                                {tone !== "balanced" && ` ${money(Math.abs(row.cashDifference))}`}
+                              </span>
+                            )}
+                          </div>
+                          {(row.isOpen || row.closedFromBackOffice) && (
+                            <div className="flex flex-wrap gap-1">
+                              {row.isOpen && <Badge variant="default">{t("pages.financeShiftStatusOpen")}</Badge>}
+                              {row.closedFromBackOffice && (
+                                <Badge variant="secondary">{t("pages.shiftsClosedByOwner")}</Badge>
+                              )}
+                            </div>
+                          )}
+                          <p className="text-muted-foreground text-xs tabular-nums">{facts.join(" · ")}</p>
+                          <div className="flex items-center gap-2 pt-0.5">
+                            {row.isOpen && canCloseShifts && (
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                className="h-9"
+                                onClick={() => setClosingRow(row)}
+                              >
+                                <Lock className="mr-1.5 size-3.5" aria-hidden />
+                                {t("pages.shiftsCloseAction")}
+                              </Button>
+                            )}
+                            <Button asChild variant="outline" size="sm" className="h-9">
+                              <a
+                                href={shiftReportPath(storeId, row.shiftId)}
+                                aria-label={t("pos.shift.openReport")}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <ExternalLink className="mr-1.5 size-3.5" aria-hidden />
+                                {t("pages.shiftsColReport")}
+                              </a>
+                            </Button>
+                          </div>
+                        </li>
+                      );
+                    })
+                  )}
+                </ul>
+              ) : (
               <div className="-mx-4 overflow-x-auto sm:mx-0">
                 <Table className="min-w-[720px]">
                   <TableHeader>
@@ -346,13 +453,48 @@ export function ShiftsClient({
                   </TableBody>
                 </Table>
               </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
 
         <TabsContent value="cash">
           <Card>
-            <CardContent className="pt-4">
+            <CardContent className="pt-4 max-sm:pt-0">
+              {phone ? (
+                <ul className="divide-border divide-y" data-testid="cash-log-rows">
+                  {cashLog.isLoading ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("common.loading")}</li>
+                  ) : cashLog.isError ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("pages.financeLoadError")}</li>
+                  ) : (cashLog.data?.records.length ?? 0) === 0 ? (
+                    <li className="text-muted-foreground py-3 text-center text-sm">{t("pages.noData")}</li>
+                  ) : (
+                    cashLog.data!.records.map((record) => (
+                      <li key={record.id} className="space-y-0.5 py-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="min-w-0 truncate text-sm font-medium">{record.staffName}</span>
+                          <Badge
+                            variant={record.type === "CASH_IN" ? "default" : "secondary"}
+                            className="shrink-0"
+                          >
+                            {cashLogLabel(record)}
+                          </Badge>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-2 text-xs">
+                          <span className="text-muted-foreground">{formatDateTime(record.timestamp)}</span>
+                          <span className="shrink-0 text-sm font-semibold tabular-nums">
+                            {record.amount != null ? money(record.amount) : "—"}
+                          </span>
+                        </div>
+                        {record.notes && (
+                          <p className="text-muted-foreground line-clamp-2 text-xs break-words">{record.notes}</p>
+                        )}
+                      </li>
+                    ))
+                  )}
+                </ul>
+              ) : (
               <div className="-mx-4 overflow-x-auto sm:mx-0">
                 <Table className="min-w-[640px]">
                   <TableHeader>
@@ -406,6 +548,7 @@ export function ShiftsClient({
                   </TableBody>
                 </Table>
               </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>

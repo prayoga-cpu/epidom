@@ -141,6 +141,20 @@ describe("ZoomControl", () => {
       expect(classes).toEqual(expect.arrayContaining(["text-[11px]", "max-sm:text-xs"]));
     });
 
+    // 3.55.0: the readout is 16 px in the drawer on a phone, like its fields.
+    it("in the drawer the readout is 16 px on a phone; POS Mode's card and the dropdown keep 14", () => {
+      const { unmount } = render(<ZoomControl label="none" />);
+      expect(screen.getByRole("button", { name: /100%/ }).className.split(/\s+/)).toEqual(
+        expect.arrayContaining(["text-sm", "max-sm:text-base"])
+      );
+      unmount();
+      for (const label of ["inline", "stacked"] as const) {
+        const view = render(<ZoomControl label={label} />);
+        expect(screen.getByRole("button", { name: /100%/ }).className).not.toMatch(/max-sm:text-base/);
+        view.unmount();
+      }
+    });
+
     it.each(["inline", "stacked"] as const)("%s (POS Mode, the dropdown): unchanged, 11 px", (label) => {
       render(<ZoomControl label={label} />);
       const classes = screen.getByText("nav.zoomLimit").className.split(/\s+/);

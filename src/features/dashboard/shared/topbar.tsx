@@ -145,8 +145,9 @@ export function Topbar({ onSearch, hidden = false }: TopbarProps) {
         {/* Phone / tablet layout: phones and iPad portrait. From lg (1024px,
             iPad landscape and up) the desktop sidebar replaces this bar. */}
         <div className="flex h-14 items-center justify-between gap-1 sm:gap-2 lg:hidden">
-          {/* Left: Logo */}
-          <div className="flex min-w-0 items-center justify-center">
+          {/* Left: Logo. On a phone the link is a 32 px tall block (the 22 px
+              lockup was the whole tap target); the logo does not move. */}
+          <div className="flex min-w-0 items-center justify-center max-sm:[&>a]:block max-sm:[&>a]:py-[5px]">
             <EpidomLogo size={22} href={homeHref} />
           </div>
 

@@ -16,6 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { apiClient } from "@/lib/api/client";
+import { usePhone } from "@/hooks/use-phone";
 import type { PayrollReport, StaffPayrollWithName } from "@/lib/attendance/fetch-payroll";
 import type { PayType } from "@/lib/attendance/payroll";
 import { PayrollBreakdown } from "./payroll-breakdown";
@@ -46,6 +47,8 @@ export function PayrollPanel({ storeId, from, to, staffId }: PayrollPanelProps) 
   const { t } = useI18n();
   const { duration, signedDuration, money } = useHoursFormat();
   const [expanded, setExpanded] = useState<string | null>(null);
+  // Phone: a block per person instead of a 860 px table (see usePhone).
+  const phone = usePhone();
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["payroll", storeId, from, to, staffId],
@@ -68,7 +71,9 @@ export function PayrollPanel({ storeId, from, to, staffId }: PayrollPanelProps) 
         <CardContent className="flex flex-wrap items-end justify-between gap-4 pt-4">
           <div>
             <p className="text-muted-foreground text-sm">{t("pages.payrollTotalLabel")}</p>
-            <p className="text-2xl font-bold tabular-nums">{data ? money(data.total, currency) : "—"}</p>
+            <p className="text-xl font-semibold tabular-nums sm:text-2xl sm:font-bold">
+              {data ? money(data.total, currency) : "—"}
+            </p>
             <p className="text-muted-foreground text-xs">
               {t("pages.payrollStaffCount").replace("{count}", String(staff.length))}
             </p>
@@ -80,7 +85,102 @@ export function PayrollPanel({ storeId, from, to, staffId }: PayrollPanelProps) 
       <p className="text-muted-foreground text-sm">{t("pages.payrollDesc")}</p>
 
       <Card>
-        <CardContent className="pt-4">
+        <CardContent className="pt-4 max-sm:pt-0">
+          {phone ? (
+            <ul className="divide-border divide-y" data-testid="payroll-rows">
+              {isLoading ? (
+                <li className="text-muted-foreground py-3 text-center text-sm">{t("common.loading")}</li>
+              ) : isError ? (
+                <li className="text-destructive py-3 text-center text-sm">{t("common.error")}</li>
+              ) : staff.length === 0 ? (
+                <li className="text-muted-foreground py-3 text-center text-sm">{t("pages.payrollEmpty")}</li>
+              ) : (
+                staff.map((p) => {
+                  const open = expanded === p.staffMemberId;
+                  // Each figure keeps its column's name, so nothing is a bare number.
+                  const facts = [
+                    `${t("pages.payrollColumnDays")} ${p.daysPresent}`,
+                    `${t("pages.payrollColumnHours")} ${duration(p.workedMinutes)}`,
+                    `${t("pages.payrollColumnBase")} ${
+                      p.base.amount !== null ? money(p.base.amount, currency) : t("pages.payrollNotSet")
+                    }`,
+                    p.allowances.length > 0 &&
+                      `${t("pages.payrollColumnAllowances")} ${money(p.allowanceTotal, currency)}`,
+                    p.overtime.amount !== null &&
+                      p.overtime.hours > 0 &&
+                      `${t("pages.payrollColumnOvertime")} ${money(p.overtime.amount, currency)}`,
+                  ].filter(Boolean);
+                  return (
+                    <li key={p.staffMemberId} className="py-2">
+                      <div className="flex items-start gap-2">
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="min-w-0 truncate text-sm font-medium">
+                              {p.name}
+                              <span className="text-muted-foreground font-normal">
+                                {" "}
+                                · {t(PAY_TYPE_KEY[p.payType])}
+                              </span>
+                            </span>
+                            <span className="shrink-0 text-base font-semibold tabular-nums">
+                              {money(p.total, currency)}
+                            </span>
+                          </div>
+                          <p className="text-muted-foreground text-xs tabular-nums">{facts.join(" · ")}</p>
+                          {(p.absentDays > 0 || p.differenceMinutes !== 0 || p.pendingOvertimeMinutes > 0) && (
+                            <p className="flex flex-wrap gap-x-2 text-xs tabular-nums">
+                              {p.absentDays > 0 && (
+                                <span className="text-destructive">
+                                  {t("pages.payrollAbsentDays").replace("{count}", String(p.absentDays))}
+                                </span>
+                              )}
+                              {p.differenceMinutes !== 0 && (
+                                <span className={differenceTone(p.differenceMinutes)}>
+                                  {signedDuration(p.differenceMinutes)}
+                                </span>
+                              )}
+                              {p.pendingOvertimeMinutes > 0 && (
+                                <span className="text-amber-700 dark:text-amber-400">
+                                  {t("pages.payrollOvertimeWaitingShort").replace(
+                                    "{hours}",
+                                    duration(p.pendingOvertimeMinutes)
+                                  )}
+                                </span>
+                              )}
+                            </p>
+                          )}
+                        </div>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-10 w-10 shrink-0"
+                          aria-expanded={open}
+                          aria-label={`${open ? t("pages.payrollHideDetails") : t("pages.payrollShowDetails")} — ${p.name}`}
+                          onClick={() => setExpanded(open ? null : p.staffMemberId)}
+                        >
+                          {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                        </Button>
+                      </div>
+                      {open && (
+                        <div className="bg-muted/30 mt-2 rounded-md p-2">
+                          <PayrollBreakdown payroll={p} currency={currency} />
+                        </div>
+                      )}
+                    </li>
+                  );
+                })
+              )}
+              {staff.length > 1 && (
+                <li className="flex items-baseline justify-between gap-2 py-2">
+                  <span className="text-sm font-medium">{t("pages.payrollColumnTotal")}</span>
+                  <span className="text-base font-semibold tabular-nums">
+                    {money(data?.total ?? 0, currency)}
+                  </span>
+                </li>
+              )}
+            </ul>
+          ) : (
           <div className="-mx-4 overflow-x-auto sm:mx-0">
             <Table className="min-w-[860px]">
               <TableHeader>
@@ -215,6 +315,7 @@ export function PayrollPanel({ storeId, from, to, staffId }: PayrollPanelProps) 
               )}
             </Table>
           </div>
+          )}
         </CardContent>
       </Card>
     </div>

@@ -1,6 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useI18n } from "@/components/lang/i18n-provider";
+import { usePhone } from "@/hooks/use-phone";
 
 /**
  * The batch-production model, drawn as the bakery it was designed around:
@@ -17,11 +19,64 @@ import { useI18n } from "@/components/lang/i18n-provider";
  */
 export function BatchFlowDiagram() {
   const { t } = useI18n();
+  const phone = usePhone();
 
   const tr = (key: string, fallback: string) => {
     const value = t(key);
     return value === key ? fallback : value;
   };
+
+  const caption = tr(
+    "production.diagram.caption",
+    "Ingredients leave once — when you bake. A sale just takes a loaf off the shelf. Sell more than you baked and we take the ingredients for those at the till instead, so nothing is counted twice."
+  );
+  const alt = tr(
+    "production.diagram.alt",
+    "Flour and butter become a batch of loaves, the loaves sit in stock, and each sale takes one loaf."
+  );
+
+  // Phone: the same three stages and two arrows, top to bottom, in HTML text
+  // at 12-14 px. The wide drawing below scaled its 9-11 px labels down to 7-9
+  // px at 520 px and still scrolled sideways inside a 354 px card. 700 shades:
+  // words this small need 4.5:1 on the light card, which the 600s miss.
+  if (phone) {
+    return (
+      <figure className="m-0 w-full min-w-0">
+        <div role="img" aria-label={alt} className="flex flex-col items-stretch gap-1 text-left">
+          <PhoneStage tone="text-amber-700 dark:text-amber-400" icon={<RawMaterialsIcon />}>
+            <span className="text-sm font-medium">
+              {tr("production.diagram.rawMaterials", "Flour, butter, yeast")}
+            </span>
+          </PhoneStage>
+          <PhoneArrow
+            tone="text-amber-700 dark:text-amber-400"
+            label={tr("production.diagram.bake", "You bake")}
+            detail={tr("production.diagram.ingredientsOut", "ingredients out")}
+            strong
+          />
+          <PhoneStage tone="text-emerald-700 dark:text-emerald-400" icon={<LoavesIcon />}>
+            <span className="text-sm font-semibold">
+              {tr("production.diagram.counted", "20 loaves counted")}
+            </span>
+            <span className="text-xs">{tr("production.diagram.inStock", "In stock")}</span>
+          </PhoneStage>
+          <PhoneArrow
+            tone="text-emerald-700 dark:text-emerald-400"
+            label={tr("production.diagram.sell", "You sell")}
+            detail={tr("production.diagram.oneOffShelf", "−1 loaf")}
+          />
+          <PhoneStage tone="text-foreground/70" icon={<ReceiptIcon />} neutral>
+            <span className="text-sm font-medium">
+              {tr("production.diagram.sale", "Sold at the till")}
+            </span>
+          </PhoneStage>
+        </div>
+        <figcaption className="text-muted-foreground mt-3 text-center text-xs leading-relaxed">
+          {caption}
+        </figcaption>
+      </figure>
+    );
+  }
 
   return (
     <figure className="m-0 w-full min-w-0">
@@ -32,10 +87,7 @@ export function BatchFlowDiagram() {
         <svg
           viewBox="0 0 640 160"
           role="img"
-          aria-label={tr(
-            "production.diagram.alt",
-            "Flour and butter become a batch of loaves, the loaves sit in stock, and each sale takes one loaf."
-          )}
+          aria-label={alt}
           className="text-muted-foreground h-auto w-full min-w-[520px]"
         >
           <defs>
@@ -203,11 +255,116 @@ export function BatchFlowDiagram() {
       </div>
 
       <figcaption className="text-muted-foreground mt-3 text-center text-xs leading-relaxed">
-        {tr(
-          "production.diagram.caption",
-          "Ingredients leave once — when you bake. A sale just takes a loaf off the shelf. Sell more than you baked and we take the ingredients for those at the till instead, so nothing is counted twice."
-        )}
+        {caption}
       </figcaption>
     </figure>
+  );
+}
+
+/** One stage of the phone diagram: its picture on the left, its words beside it. */
+function PhoneStage({
+  tone,
+  icon,
+  neutral = false,
+  children,
+}: {
+  tone: string;
+  icon: ReactNode;
+  neutral?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`${tone} flex items-center gap-3 rounded-xl border border-current/35 px-3 py-2 ${
+        neutral ? "bg-current/5" : "bg-current/8"
+      }`}
+    >
+      <svg viewBox="0 0 48 40" className="h-10 w-12 shrink-0" aria-hidden>
+        {icon}
+      </svg>
+      <div className="flex min-w-0 flex-col">{children}</div>
+    </div>
+  );
+}
+
+/** A downward arrow between two phone stages, with what happens along it. */
+function PhoneArrow({
+  tone,
+  label,
+  detail,
+  strong = false,
+}: {
+  tone: string;
+  label: string;
+  detail: string;
+  strong?: boolean;
+}) {
+  return (
+    <div className={`${tone} flex items-center gap-3 py-0.5 pl-[26px]`}>
+      <svg viewBox="0 0 12 28" className="h-7 w-3 shrink-0" aria-hidden>
+        <line x1="6" y1="1" x2="6" y2="21" stroke="currentColor" strokeWidth="2" />
+        <path d="M 1 19 L 6 27 L 11 19 z" fill="currentColor" />
+      </svg>
+      <span className="text-xs">
+        {label} · <span className={strong ? "font-semibold" : undefined}>{detail}</span>
+      </span>
+    </div>
+  );
+}
+
+/** The wheat sheaf over a sack, in a 48 x 40 box. */
+function RawMaterialsIcon() {
+  return (
+    <>
+      <g stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
+        <path d="M24 26 V4" />
+        <path d="M24 8 q-9 -5 -11 -8 q9 1 11 4" />
+        <path d="M24 8 q9 -5 11 -8 q-9 1 -11 4" />
+        <path d="M24 17 q-9 -5 -11 -10 q9 1 11 6" />
+        <path d="M24 17 q9 -5 11 -10 q-9 1 -11 6" />
+      </g>
+      <path
+        d="M12 26 h24 l3 9 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4 z"
+        fill="currentColor"
+        fillOpacity="0.25"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+    </>
+  );
+}
+
+/** Three loaves on a shelf, in a 48 x 40 box. */
+function LoavesIcon() {
+  return (
+    <>
+      <g fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="1.5">
+        <path d="M3 26 q0 -12 7 -12 q7 0 7 12 z" />
+        <path d="M17 26 q0 -12 7 -12 q7 0 7 12 z" />
+        <path d="M31 26 q0 -12 7 -12 q7 0 7 12 z" />
+      </g>
+      <line x1="1" y1="26" x2="47" y2="26" stroke="currentColor" strokeWidth="2" />
+    </>
+  );
+}
+
+/** A till receipt, in a 48 x 40 box. */
+function ReceiptIcon() {
+  return (
+    <>
+      <path
+        d="M14 3 h20 v32 l-4 -3 l-4 3 l-4 -3 l-4 3 l-4 -3 l-4 3 z"
+        fill="currentColor"
+        fillOpacity="0.15"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.8">
+        <path d="M18 11 h12" />
+        <path d="M18 18 h12" />
+        <path d="M18 25 h8" />
+      </g>
+    </>
   );
 }

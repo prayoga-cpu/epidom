@@ -211,7 +211,7 @@ export function OperationsCard({ storeId }: OperationsCardProps) {
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-[10px] max-sm:text-xs">
                         {t("dashboard.operations.tillOrders").replace(
                           "{count}",
                           String(till.orderCount)
