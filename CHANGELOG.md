@@ -9,6 +9,15 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.57.0] - 2026-12-08 · fix
+
+- **The home page opens faster on phones.** The website's main typeface is now about a third of its former size (48 KB instead of 134 KB), and a page fetches 4 font files before it shows instead of 8. The photo at the top no longer waits behind them. Letters with accents that need a less common file (œ, for instance) still load it when a page uses them. Large headings are now drawn with Inter's regular letter shapes instead of its separate display cut, so they are a little wider.
+- **The website checks whether you are signed in without loading the app's sign-in code.** That is 31 KB less on every page of the website. Signing in and out works as before.
+- **Google Analytics and the Meta Pixel wait for the visitor.** When a visitor has accepted cookies, they now start at the visitor's first tap, key press or scroll, or 5 seconds after the page has loaded, whichever comes first. A visitor who leaves within those 5 seconds without touching the page is no longer counted by Google Analytics or Meta; Epidom's own visit log still counts them.
+- **Less to read before the photo.** The Epidom logo drawn in the page is a fifth lighter (the same shape, with its coordinates rounded), and the description of the site for search engines moved to the end of the page, so the browser reaches the photo sooner. Search engines read it the same.
+- **The home page headline no longer jumps.** The large headline at the top of the home page is meant to fit on one line, but a style elsewhere let it wrap to two lines with some fonts, and it moved once the font arrived. It now stays on one line from the first moment.
+- Phone layout (below 640 px): nothing was rearranged. The typeface change and the headline fix apply at every width, phones, tablets and computers alike.
+
 ## [3.56.0] - 2026-12-08 · fix
 
 - **Faster home page on phones.** On phones, the photo at the top of the home page is now a lighter black-and-white version made for small screens (47 KB instead of 186 KB), and it no longer zooms and drifts endlessly, which made phones stutter while the page loaded. On tablets and computers the photo and its slow zoom are unchanged.

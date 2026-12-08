@@ -81,6 +81,16 @@ describe("marketing dictionary slices", () => {
     expect(clientFiles.has("src/components/lang/app-i18n-provider.tsx")).toBe(true);
     expect(eagerClientFiles.has("src/components/lang/app-i18n-provider.tsx")).toBe(false);
   });
+
+  it("keeps the better-auth client off the marketing pages (session hooks come from session-client)", () => {
+    // ~31 KB compressed on every page of the website when the header imported
+    // useSession from auth-client (Lighthouse 2026-12).
+    const { clientFiles, eagerClientFiles } = marketingGraph(ROOT);
+    expect(eagerClientFiles.has("src/lib/auth-client.ts")).toBe(false);
+    expect(eagerClientFiles.has("src/lib/session-client.ts")).toBe(true);
+    // Still reachable lazily: the header's log-out button imports it on click.
+    expect(clientFiles.has("src/lib/auth-client.ts")).toBe(true);
+  });
 });
 
 describe("locale registry: partial (slice) entries", () => {

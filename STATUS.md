@@ -1,5 +1,29 @@
 # STATUS.md
 
+## 3.57.0 — Lighthouse round 2: fonts, header session, analytics on engagement (2026-12-08)
+
+Follow-up to 3.56.0, from its "levers" list. Each change was measured on a local production build (`npx next build` + `next start`) against main (8079ce32) built the same way, Lighthouse 13.7 mobile, runs alternating between the two builds so machine heat hits both alike (4 runs each per page).
+
+| Page | Perf median, main → 3.57.0 | LCP median |
+|---|---|---|
+| `/` (fr) | 92 → 94 | 4.8 s → 2.1 s |
+| `/en` | 92 → 97 | 2.8 s → 2.1 s |
+| `/id` | 94 → 97 | 2.8 s → 2.1 s |
+| `/th` | 94 → 97 | 2.8 s → 2.1 s |
+
+CLS 0 and Accessibility / Best Practices / SEO / Agentic Browsing 100 on both builds, every run. On a cool machine the French home scored 98/98/98/99/98.
+
+- [x] **Fonts** (`m/[locale]/layout.tsx`): Inter without its optical-size axis (the preloaded file 134 KB → ~48 KB) and both typefaces preload `latin` only: `latin-ext` stays declared and loads by unicode-range when a page shows œ etc.; Instrument Serif declares italic only (never set upright). Font bytes before the first paint 374 KB / 9 files → 187 KB / 5. Large headings lose Inter's display cut (slightly wider).
+- [x] **Header session without better-auth**: `useSession`/`useUser` moved to `src/lib/session-client.ts` (fetches `/api/session`, no better-auth import); `auth-client.ts` re-exports them, so app imports are unchanged. Marketing code imports `session-client` directly; the header loads `signOut` on demand. The better-auth chunk (~31 KB compressed) is gone from marketing pages; `marketing-dictionaries.test.ts` fails if `auth-client.ts` comes back into the eager marketing graph.
+- [x] **GA4 + Meta Pixel on engagement** (`tracking-vendors.ts`): scripts are inserted at the first pointerdown / keydown / touchstart / wheel / page scroll, or `ENGAGEMENT_FALLBACK_MS` (5 s) after `load`, whichever is first; consent is re-checked before insert, stubs queue calls meanwhile (nothing sent before is lost). **Trade-off accepted by the owner (2026-12-08)**: a visitor who leaves within 5 s without touching the page is not counted by GA/Meta; Epidom's own visit log still counts them. Verified in Chromium: no interaction → both scripts at load + 5 s; a tap or a scroll → at once; GA `collect` sent.
+- [x] **Less markup before the hero**: JSON-LD (Website, Organization, Product) moved after the page content; the inline logo paths rounded (28.3 → 22.7 KB of the HTML; pixel diff at 22–34 px: 0 pixels changed by more than 25 % alpha; wordmark at 1000 px: 8 of 738k). The hero starts 39.2 KB → 30.9 KB into the HTML.
+- [x] **Hero headline CLS fix** (`hero-section.tsx`): `.epidom-dark-page .epi-display { text-wrap: balance }` (globals.css, two classes) re-enabled wrapping and outranked `whitespace-nowrap`, so the h1 wrapped to two lines with some fonts and jumped after the first paint (CLS 0.054–0.078 on `/en` once the font changed). Now `supports-[width:1cqi]:text-nowrap!`. The SSR width estimate was retuned from measurements: title 0.345 em per character (measured 0.317–0.369 in Inter, 0.308–0.359 in the fallback), tagline 0.37 (0.353–0.378 / 0.335–0.371); the old 0.43 painted ~20 % too small before hydration.
+- [x] **Evaluated, not done: home sections as server components.** The static candidates (Compliance renders nothing except French + NF525; TrustBar ~6 KB source) would save ~2 KB of JS, offset by the RSC payload they add. The markup reduction above was done instead.
+- [x] **Browser check** (Chromium, 360 / 390 / 430 / 1280 px): no horizontal overflow; phone hero unchanged; phone inputs 16 px (desktop newsletter field 14 px, unchanged). Below 640 px nothing was rearranged; the font and the headline fix apply at every width.
+- [ ] **Not verified**: PageSpeed on the deployed site; a real iPhone.
+- **Next levers (each its own change)**: React Query in the root layout (~36 KB compressed on every marketing page; the offline POS persister depends on its setup), the four date-fns locales in `i18n-provider` (~14 KB compressed).
+- **Seen, not caused here**: `/pricing` still calls `/api/subscriptions/status` for logged-out visitors (401 in the console).
+
 ## 3.56.0 — Lighthouse 2026-12: home page speed, accessibility, agents (2026-12-08)
 
 Started from PageSpeed on the French home page, mobile: Performance 46, Accessibility 92, Best Practices 100, SEO 100, Agentic Browsing 1/3. Cause of the 46, proven by running Lighthouse with one thing removed at a time: the hero photo (a CSS `grayscale contrast` filter plus an endless zoom/drift animation) under the blurred floating nav made the renderer wait on the GPU on every frame (headless Chrome and PSI use a software GPU). Removing only that scored 93–94.

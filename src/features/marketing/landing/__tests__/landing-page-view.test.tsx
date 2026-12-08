@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { EagerI18nProvider } from "@/components/lang/i18n-provider-eager";
 
-vi.mock("@/lib/auth-client", () => ({ useUser: () => ({ user: null }) }));
+vi.mock("@/lib/session-client", () => ({ useUser: () => ({ user: null }) }));
 vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
 vi.mock("@/features/marketing/home/components/margin-calculator-section", () => ({
   MarginCalculatorSection: () => <section data-testid="commission-calculator" />,

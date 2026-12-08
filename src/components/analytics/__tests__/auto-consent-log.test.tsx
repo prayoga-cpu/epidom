@@ -34,6 +34,9 @@ describe("an automatic consent, from the boot script to the admin log", () => {
     const { unmount } = render(<MetaPixelConsentBridge />);
     expect(sent.events.map((e) => `${e.kind}:${e.name}`)).toEqual(["PIXEL:PageView", "CONSENT:AUTO"]);
     expect(sent.events[1]).toMatchObject({ analytics: true, marketing: true, source: "site", locale: "id" });
+    // fbevents.js itself waits for the visitor to use the page (tracking-vendors.ts).
+    expect(document.querySelector('script[src*="connect.facebook.net"]')).toBeNull();
+    window.dispatchEvent(new Event("pointerdown"));
     expect(document.querySelector('script[src*="connect.facebook.net"]')).not.toBeNull();
 
     unmount();

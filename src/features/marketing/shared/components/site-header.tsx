@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/features/dashboard/shared/theme-toggle";
 import { useI18n } from "@/components/lang/i18n-provider";
 import { ChevronRight, ChevronDown, ArrowLeft, LogIn } from "lucide-react";
 import { EpidomLogo } from "./epidom-logo";
-import { useSession, signOut } from "@/lib/auth-client";
+import { useSession } from "@/lib/session-client";
 import { getNavigationByVariant, type LandingNavEntry } from "@/config/navigation.config";
 import { trackEvent } from "@/lib/analytics";
 import { getLocalizedPath } from "@/lib/i18n-routing";
@@ -141,7 +141,11 @@ export const SiteHeader = memo(function SiteHeader({
     router.push("/register");
   };
   const handleGoToStores = () => router.push("/stores");
+  // The better-auth client loads only here, on a click: the website's pages
+  // never show this button (showLogout is the signed-in pages' header, which
+  // load the auth client anyway), and a static import put it on all of them.
   const handleLogout = async () => {
+    const { signOut } = await import("@/lib/auth-client");
     await signOut();
     router.push("/");
   };

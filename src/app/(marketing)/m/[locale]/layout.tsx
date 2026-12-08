@@ -19,23 +19,34 @@ import { Inter, Instrument_Serif } from "next/font/google";
 
 /**
  * The marketing site's two typefaces (the type rules are in globals.css,
- * "Marketing typography"): Inter for everything, headings included, as one
- * variable file with its optical-size axis, so large headings get Inter's
- * display cut; Instrument Serif for the few warm accent words (.epi-script,
- * the hero tagline). latin-ext for French and Indonesian. The app and the
- * storefronts keep their own fonts: these are scoped to .epidom-dark-page.
+ * "Marketing typography"): Inter for everything, headings included;
+ * Instrument Serif for the few warm accent words (.epi-script, the hero
+ * tagline). The app and the storefronts keep their own fonts: these are scoped
+ * to .epidom-dark-page.
+ *
+ * `subsets` is the list of files to PRELOAD, not the list the page can use:
+ * the stylesheet carries every subset's @font-face, and a browser fetches
+ * latin-ext by unicode-range the moment a page shows one of its letters (œ, Œ).
+ * Preloading it on every page cost two extra font requests that competed with
+ * the stylesheet. Instrument Serif is only ever set in italic, so its upright
+ * face is not declared at all. 8 preloads per page became 4.
+ *
+ * Inter is the weight axis only. Its optical-size axis (`axes: ["opsz"]`, a
+ * display cut for large headings) made the one preloaded file 134 KB instead
+ * of ~48 KB; preloaded at high priority next to the hero photo, the fonts held
+ * the photo back on a slow phone (Lighthouse 2026-12: 383 KB of fonts before a
+ * 19 KB photo). Headings keep Inter's text cut.
  */
 const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  axes: ["opsz"],
+  subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
 
 const instrumentSerif = Instrument_Serif({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: ["400"],
-  style: ["normal", "italic"],
+  style: ["italic"],
   variable: "--font-instrument-serif",
   display: "swap",
 });
@@ -99,8 +110,6 @@ export default async function LandingLayout({
       <Script id="set-html-lang" strategy="afterInteractive">
         {`document.documentElement.lang=${JSON.stringify(initialLocale)}`}
       </Script>
-      <WebsiteStructuredData locale={initialLocale} />
-      <OrganizationStructuredData locale={initialLocale} />
       <ErrorBoundary>
         <Suspense fallback={<LoadingPage />}>
           <MarketingI18nProvider locale={initialLocale}>
@@ -117,6 +126,11 @@ export default async function LandingLayout({
           </MarketingI18nProvider>
         </Suspense>
       </ErrorBoundary>
+      {/* After the content: search engines read JSON-LD anywhere in the page,
+          and before the header these 1.4 KB sat between the browser and the
+          hero photo on every page (Lighthouse 2026-12). */}
+      <WebsiteStructuredData locale={initialLocale} />
+      <OrganizationStructuredData locale={initialLocale} />
     </div>
   );
 }

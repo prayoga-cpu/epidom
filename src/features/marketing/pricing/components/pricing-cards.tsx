@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useI18n } from "@/components/lang/i18n-provider";
-import { useUser } from "@/lib/auth-client";
+import { useUser } from "@/lib/session-client";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent, trackConversion, trackMetaPixelEvent } from "@/lib/analytics";
 import { getWhatsAppOptions, whatsappHref } from "@/lib/constants/contact";

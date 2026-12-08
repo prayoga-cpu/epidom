@@ -58,35 +58,119 @@ export function resetTrackingVendorState(): void {
   gaConfigured = false;
   metaInitialised = false;
   metaRevoked = false;
+  resetEngagement();
 }
 
-/** Scripts waiting for the page to finish loading (by id), so two calls before then insert one. */
+/** Scripts waiting for the visitor (by id), so two calls before then insert one. */
 const pendingScripts = new Set<string>();
 
 /**
- * Runs `task` once the page has loaded and the main thread is idle: right
- * away (or at the next idle moment) when it already has, else after the
- * `load` event. The vendor scripts are ~390 KB of JavaScript (gtag.js and
- * fbevents.js) that used to download and run while the page was still
- * hydrating, adding to Lighthouse's blocking time. The stubs queue every call
- * meanwhile, so nothing is lost: the config, the PageView and any event fire
- * when the script arrives. Safari has no requestIdleCallback: it runs at `load`.
+ * How long after the page's `load` event the vendor scripts wait for a visitor
+ * who has not touched the page yet. A visitor who leaves sooner without a tap,
+ * a key or a scroll is not counted by Google Analytics or the Meta Pixel (the
+ * site's own log, tracking-events.ts, still is): accepted by the owner
+ * 2026-12-08 for a faster first screen.
  */
-function whenPageIdle(task: () => void): void {
-  const idle = () => {
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(task, { timeout: 3000 });
-    } else {
-      task();
-    }
+export const ENGAGEMENT_FALLBACK_MS = 5000;
+
+/**
+ * What counts as the visitor using the page (a click on the consent bar is
+ * one). Taps, keys and the wheel are caught anywhere (capture); `scroll` only
+ * when the page itself scrolls (it bubbles to window from the document, not
+ * from an element): a carousel or tab strip that scrolls itself on mount is
+ * not a visitor.
+ */
+const ENGAGEMENT_EVENTS: ReadonlyArray<[string, AddEventListenerOptions]> = [
+  ["pointerdown", { capture: true, passive: true }],
+  ["keydown", { capture: true, passive: true }],
+  ["touchstart", { capture: true, passive: true }],
+  ["wheel", { capture: true, passive: true }],
+  ["scroll", { passive: true }],
+];
+
+let engaged = false;
+let waiting: Array<() => void> = [];
+let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+let stopListening: (() => void) | undefined;
+
+function runWaiting(): void {
+  engaged = true;
+  stopListening?.();
+  stopListening = undefined;
+  if (fallbackTimer !== undefined) clearTimeout(fallbackTimer);
+  fallbackTimer = undefined;
+  const tasks = waiting;
+  waiting = [];
+  if (tasks.length === 0) return;
+  const run = () => tasks.forEach((task) => task());
+  // At the next idle moment, so the ~390 KB of vendor JavaScript does not land
+  // in the middle of the tap or scroll that released it. Safari has no
+  // requestIdleCallback: it runs at once.
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(run, { timeout: 2000 });
+  } else {
+    run();
+  }
+}
+
+/** Listens from the moment this module runs (hydration), so an early tap still counts. */
+function listenForEngagement(): void {
+  if (typeof window === "undefined" || engaged || stopListening) return;
+  const onEngage = () => runWaiting();
+  for (const [type, options] of ENGAGEMENT_EVENTS) window.addEventListener(type, onEngage, options);
+  stopListening = () => {
+    for (const [type, options] of ENGAGEMENT_EVENTS) window.removeEventListener(type, onEngage, options);
   };
-  if (document.readyState === "complete") idle();
-  else window.addEventListener("load", idle, { once: true });
+}
+
+function resetEngagement(): void {
+  stopListening?.();
+  stopListening = undefined;
+  if (fallbackTimer !== undefined) clearTimeout(fallbackTimer);
+  fallbackTimer = undefined;
+  engaged = false;
+  waiting = [];
+  listenForEngagement();
+}
+
+listenForEngagement();
+
+/** Starts the fallback clock: ENGAGEMENT_FALLBACK_MS after `load` (now, if it already fired). */
+function startFallback(): void {
+  if (fallbackTimer !== undefined) return;
+  const arm = () => {
+    if (engaged || fallbackTimer !== undefined) return;
+    const nav = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const sinceLoad = nav && nav.loadEventEnd > 0 ? performance.now() - nav.loadEventEnd : 0;
+    fallbackTimer = setTimeout(runWaiting, Math.max(0, ENGAGEMENT_FALLBACK_MS - sinceLoad));
+  };
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm, { once: true });
 }
 
 /**
- * Inserts a vendor script once, after the page has loaded (whenPageIdle), and
- * only if the consent it needs (`stillWanted`) is still there by then: a
+ * Runs `task` once the visitor has used the page (a tap, a key, a scroll) or
+ * ENGAGEMENT_FALLBACK_MS after the page loaded, whichever comes first; at once
+ * when that already happened. The vendor scripts are ~390 KB of JavaScript
+ * (gtag.js, fbevents.js and Meta's config) plus a facebook.com cookie: loaded
+ * with the page they slowed the first screen and cost Lighthouse's Best
+ * Practices the third-party-cookie check (2026-12). The stubs queue every call
+ * meanwhile, so nothing is lost for a visitor who stays: the config, the
+ * PageView and any event fire when the script arrives.
+ */
+function whenVisitorEngages(task: () => void): void {
+  if (engaged) {
+    task();
+    return;
+  }
+  waiting.push(task);
+  listenForEngagement();
+  startFallback();
+}
+
+/**
+ * Inserts a vendor script once, when the visitor engages (whenVisitorEngages),
+ * and only if the consent it needs (`stillWanted`) is still there by then: a
  * choice withdrawn in the meantime requests nothing.
  */
 function injectScriptOnce(id: string, src: string, stillWanted: () => boolean): void {
@@ -94,7 +178,7 @@ function injectScriptOnce(id: string, src: string, stillWanted: () => boolean): 
     Boolean(document.getElementById(id) || document.querySelector(`script[src="${src}"]`));
   if (present() || pendingScripts.has(id)) return;
   pendingScripts.add(id);
-  whenPageIdle(() => {
+  whenVisitorEngages(() => {
     pendingScripts.delete(id);
     if (present() || !stillWanted()) return;
     const script = document.createElement("script");

@@ -14,8 +14,11 @@ vi.mock("next/navigation", () => ({
   usePathname: () => h.path,
   useRouter: () => ({ push: h.push }),
 }));
-vi.mock("@/lib/auth-client", () => ({
+vi.mock("@/lib/session-client", () => ({
   useSession: () => ({ data: h.session }),
+}));
+// Imported on the log-out click only (site-header.tsx).
+vi.mock("@/lib/auth-client", () => ({
   signOut: h.signOut,
 }));
 vi.mock("@/lib/analytics", () => ({ trackEvent: h.trackEvent }));

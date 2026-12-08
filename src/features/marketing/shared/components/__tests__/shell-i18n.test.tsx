@@ -13,7 +13,8 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/some/missing/page",
   useRouter: () => ({ push: vi.fn() }),
 }));
-vi.mock("@/lib/auth-client", () => ({ useSession: () => ({ data: null }), signOut: vi.fn() }));
+vi.mock("@/lib/session-client", () => ({ useSession: () => ({ data: null }) }));
+vi.mock("@/lib/auth-client", () => ({ signOut: vi.fn() }));
 vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
 vi.mock("@/components/lang/lang-switcher", () => ({ default: () => null }));
 

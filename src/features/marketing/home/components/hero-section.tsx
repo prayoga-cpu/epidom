@@ -126,10 +126,13 @@ function useEmWidth(text: string, emPerChar: number) {
  * Average width of one character, in em of the set size (tracking included),
  * for the first paint before the real width is measured: the h1's Inter 600
  * (scaled by font-size-adjust, see "Marketing typography" in globals.css) and
- * the tagline's Instrument Serif italic.
+ * the tagline's Instrument Serif italic. Measured 2026-12 on the four titles:
+ * 0.317–0.369 in Inter, 0.308–0.359 in its fallback; taglines 0.353–0.378 and
+ * 0.335–0.371. The old 0.43 painted the title ~20% too small, and it grew when
+ * the page hydrated (a layout shift Lighthouse counts).
  */
-const TITLE_EM_PER_CHAR = 0.43;
-const TAGLINE_EM_PER_CHAR = 0.4;
+const TITLE_EM_PER_CHAR = 0.345;
+const TAGLINE_EM_PER_CHAR = 0.37;
 
 /** Tailwind's `sm`: below it a phone gets its own hero photo. */
 const PHONE_MEDIA = "(max-width: 639.98px)";
@@ -334,13 +337,18 @@ export function HeroSection({ onOpenMigration }: { onOpenMigration: () => void }
                   without adding to it (w-0 min-w-full) and is a size container,
                   so the tagline is sized to exactly that width (--tagline-em).
                 Without container units (older Safari) both keep their plain
-                sizes and may wrap, as before. */}
+                sizes and may wrap, as before.
+                The no-wrap is !important: `.epidom-dark-page .epi-display`
+                (globals.css) sets `text-wrap: balance`, which also switches
+                wrapping back on and outranks a utility, so the h1 wrapped
+                anyway: measured as two lines with some fonts and one with
+                others, it jumped after the first paint (2026-12). */}
             <div className="flex max-w-full flex-col">
               <h1
                 id="hero-title"
                 aria-label={titleHasBolt ? plainText(title) : undefined}
                 style={{ "--title-em": titleEm } as React.CSSProperties}
-                className="epi-display text-epi-cream-50 sm:short:[--title-size:clamp(36px,min(7vw,9svh),88px)] m-0 max-w-[8.2em] text-[length:var(--title-size)] text-balance [--title-size:clamp(40px,min(8vw,11svh),96px)] supports-[width:1cqi]:max-w-none supports-[width:1cqi]:text-[length:min(var(--title-size),calc(100cqi/var(--title-em)))] supports-[width:1cqi]:whitespace-nowrap"
+                className="epi-display text-epi-cream-50 sm:short:[--title-size:clamp(36px,min(7vw,9svh),88px)] m-0 max-w-[8.2em] text-[length:var(--title-size)] text-balance [--title-size:clamp(40px,min(8vw,11svh),96px)] supports-[width:1cqi]:max-w-none supports-[width:1cqi]:text-[length:min(var(--title-size),calc(100cqi/var(--title-em)))] supports-[width:1cqi]:text-nowrap!"
               >
                 {/* A two-line title is measured as a block, its longest line. */}
                 <span ref={titleRef} className={titleLines > 1 ? "inline-block" : undefined}>

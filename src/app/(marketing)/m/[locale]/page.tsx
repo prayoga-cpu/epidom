@@ -34,13 +34,15 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <>
-      <ProductStructuredData locale={locale} />
       <ResumeLastVisited />
 
       {/* overflow-x-clip, not -hidden: hidden would break the sticky pinned sections. */}
       <div className="w-full overflow-x-clip">
         <LandingPageSections exampleStorefrontSlug={exampleStorefrontSlug} />
       </div>
+      {/* After the sections, not before the hero: search engines read JSON-LD
+          anywhere in the page (2 KB that used to sit ahead of the LCP photo). */}
+      <ProductStructuredData locale={locale} />
     </>
   );
 }

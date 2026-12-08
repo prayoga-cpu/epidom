@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/components/lang/i18n-provider";
 import { POS_TRIAL_REGISTER_HREF } from "@/features/onboarding/lib/plan-intent";
-import { useUser } from "@/lib/auth-client";
+import { useUser } from "@/lib/session-client";
 import { getLocalizedPath } from "@/lib/i18n-routing";
 
 /**

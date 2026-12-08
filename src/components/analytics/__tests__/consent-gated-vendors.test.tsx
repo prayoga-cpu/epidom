@@ -28,6 +28,7 @@ import { MetaPixelConsentBridge } from "../meta-pixel-consent-bridge";
 import { GoogleAnalyticsScript, GOOGLE_ANALYTICS_STUB } from "../google-analytics-script";
 import { MetaPixelScript, META_PIXEL_STUB } from "../meta-pixel-script";
 import {
+  ENGAGEMENT_FALLBACK_MS,
   GA_MEASUREMENT_ID,
   META_PIXEL_ID,
   deleteCookiesMatching,
@@ -56,6 +57,10 @@ function resetEnvironment() {
   for (const key of ["gtag", "dataLayer", "fbq", "_fbq", GA_DISABLE]) delete win()[key];
   wipeCookies();
   resetTrackingVendorState();
+  // Most tests are about consent, not timing: the visitor has already used the
+  // page. "vendor scripts wait for the visitor" below starts from a page no
+  // one has touched.
+  window.dispatchEvent(new Event("pointerdown"));
 }
 
 /** Every element that could make a request to a vendor. */
@@ -230,10 +235,11 @@ describe("loading on page load when the choice is already saved", () => {
   });
 });
 
-describe("vendor scripts wait for the page to finish loading", () => {
+describe("vendor scripts wait for the visitor", () => {
   // jsdom is already "complete"; a real page hydrates (and mounts the bridges)
-  // while it is still loading, and the ~390 KB of vendor JavaScript must not
-  // compete with that (Lighthouse blocking time).
+  // while it is still loading. The ~390 KB of vendor JavaScript and Meta's
+  // facebook.com cookie wait for the visitor to use the page (a tap, a key, a
+  // scroll), or ENGAGEMENT_FALLBACK_MS after load: never during the first screen.
   function whileLoading(run: () => void) {
     Object.defineProperty(document, "readyState", { value: "loading", configurable: true });
     try {
@@ -243,27 +249,87 @@ describe("vendor scripts wait for the page to finish loading", () => {
     }
   }
 
-  it("a saved choice queues the calls at once but inserts the scripts at load", () => {
-    setCookiePreferences({ analytics: true, marketing: true });
-    whileLoading(() => {
-      mountBridges();
-      expect(requestingNodes()).toHaveLength(0);
-      // The stubs already hold GA's config and the pixel's PageView.
-      expect((win().dataLayer as IArguments[]).some((e) => e[0] === "config")).toBe(true);
+  describe("on a page no one has touched yet", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+      // Forget the engagement resetEnvironment() simulates.
+      resetTrackingVendorState();
     });
-    window.dispatchEvent(new Event("load"));
-    expect(document.querySelectorAll(GTAG_SRC)).toHaveLength(1);
-    expect(document.querySelectorAll(FBEVENTS_SRC)).toHaveLength(1);
-  });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
 
-  it("consent withdrawn before the page finished loading requests nothing", () => {
-    setCookiePreferences({ analytics: true, marketing: true });
-    whileLoading(() => {
-      mountBridges();
-      act(() => setCookiePreferences({ analytics: false, marketing: false }));
+    it("a saved choice queues the calls at once and inserts the scripts on the first tap", () => {
+      setCookiePreferences({ analytics: true, marketing: true });
+      whileLoading(() => {
+        mountBridges();
+        expect(requestingNodes()).toHaveLength(0);
+        // The stubs already hold GA's config and the pixel's PageView.
+        expect((win().dataLayer as IArguments[]).some((e) => e[0] === "config")).toBe(true);
+      });
+      window.dispatchEvent(new Event("load"));
+      expect(requestingNodes()).toHaveLength(0);
+
+      window.dispatchEvent(new Event("pointerdown"));
+      expect(document.querySelectorAll(GTAG_SRC)).toHaveLength(1);
+      expect(document.querySelectorAll(FBEVENTS_SRC)).toHaveLength(1);
     });
-    window.dispatchEvent(new Event("load"));
-    expect(requestingNodes()).toHaveLength(0);
+
+    it("a key or a page scroll counts as using the page", () => {
+      setCookiePreferences({ analytics: true, marketing: false });
+      mountBridges();
+      window.dispatchEvent(new Event("scroll"));
+      expect(document.querySelectorAll(GTAG_SRC)).toHaveLength(1);
+
+      resetEnvironment();
+      resetTrackingVendorState();
+      setCookiePreferences({ analytics: true, marketing: false });
+      mountBridges();
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }));
+      expect(document.querySelectorAll(GTAG_SRC)).toHaveLength(1);
+    });
+
+    it("an element scrolling itself (a carousel, a tab strip) is not the visitor", () => {
+      setCookiePreferences({ analytics: true, marketing: true });
+      mountBridges();
+      const strip = document.createElement("div");
+      document.body.appendChild(strip);
+      strip.dispatchEvent(new Event("scroll")); // does not bubble, like a real one
+      expect(requestingNodes()).toHaveLength(0);
+      strip.remove();
+    });
+
+    it("with no interaction, the scripts arrive ENGAGEMENT_FALLBACK_MS after load", () => {
+      setCookiePreferences({ analytics: true, marketing: true });
+      mountBridges();
+      vi.advanceTimersByTime(ENGAGEMENT_FALLBACK_MS - 1);
+      expect(requestingNodes()).toHaveLength(0);
+      vi.advanceTimersByTime(1);
+      expect(document.querySelectorAll(GTAG_SRC)).toHaveLength(1);
+      expect(document.querySelectorAll(FBEVENTS_SRC)).toHaveLength(1);
+    });
+
+    it("the clock starts at load, not at hydration", () => {
+      setCookiePreferences({ analytics: true, marketing: true });
+      whileLoading(() => mountBridges());
+      vi.advanceTimersByTime(ENGAGEMENT_FALLBACK_MS * 2);
+      expect(requestingNodes()).toHaveLength(0);
+      window.dispatchEvent(new Event("load"));
+      vi.advanceTimersByTime(ENGAGEMENT_FALLBACK_MS);
+      expect(document.querySelectorAll(GTAG_SRC)).toHaveLength(1);
+    });
+
+    it("consent withdrawn before the visitor engaged requests nothing", () => {
+      setCookiePreferences({ analytics: true, marketing: true });
+      whileLoading(() => {
+        mountBridges();
+        act(() => setCookiePreferences({ analytics: false, marketing: false }));
+      });
+      window.dispatchEvent(new Event("load"));
+      window.dispatchEvent(new Event("pointerdown"));
+      vi.advanceTimersByTime(ENGAGEMENT_FALLBACK_MS);
+      expect(requestingNodes()).toHaveLength(0);
+    });
   });
 
   it("consent saved by another tab (storage event) is picked up", () => {

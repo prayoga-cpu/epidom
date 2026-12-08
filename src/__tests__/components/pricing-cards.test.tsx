@@ -79,7 +79,7 @@ vi.mock("@/components/lang/i18n-provider", () => ({
 }));
 
 // The real hook fetches /api/session; a test decides instead who is signed in.
-vi.mock("@/lib/auth-client", () => ({
+vi.mock("@/lib/session-client", () => ({
   useUser: () => ({ user: state.user, loading: state.loading, session: null }),
 }));
 

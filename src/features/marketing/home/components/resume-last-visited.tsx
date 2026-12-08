@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/lib/auth-client";
+import { useUser } from "@/lib/session-client";
 import {
   LAST_VISITED_COOKIE,
   REMEMBER_PREF_COOKIE,
