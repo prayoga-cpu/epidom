@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { preload } from "react-dom";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { INTL_LOCALES, useI18n } from "@/components/lang/i18n-provider";
@@ -130,6 +131,52 @@ function useEmWidth(text: string, emPerChar: number) {
 const TITLE_EM_PER_CHAR = 0.43;
 const TAGLINE_EM_PER_CHAR = 0.4;
 
+/** Tailwind's `sm`: below it a phone gets its own hero photo. */
+const PHONE_MEDIA = "(max-width: 639.98px)";
+const WIDE_MEDIA = "(min-width: 640px)";
+
+/**
+ * The hero photo, art-directed: phones get hero-phone.jpeg (the middle of the
+ * photo, grey and contrasted in the file itself), wider screens the colour
+ * photo. One <img>, so one download; each variant is preloaded for its own
+ * screen width only (a preload's `media` keeps the other one from loading).
+ * No blur placeholder: getImageProps can't remove it once the photo loads, and
+ * the card is navy underneath anyway.
+ *
+ * Why not CSS filters on one photo, as before: a filtered photo animating
+ * under the blurred floating nav cost a 2–10 s first-frame stall in Lighthouse
+ * and PageSpeed (software GPU), the bulk of the home page's blocking time.
+ */
+function HeroPhoto({ photo, alt }: { photo: NonNullable<typeof HERO_PHOTO>; alt: string }) {
+  const common = { alt, fill: true, sizes: "100vw" } as const;
+  const { props: wide } = getImageProps({ ...common, src: photo.src });
+  const { props: phone } = getImageProps({
+    ...common,
+    src: photo.phoneSrc,
+    loading: "eager",
+    fetchPriority: "high",
+  });
+  for (const [variant, media] of [
+    [phone, PHONE_MEDIA],
+    [wide, WIDE_MEDIA],
+  ] as const) {
+    preload(variant.src, {
+      as: "image",
+      imageSrcSet: variant.srcSet,
+      imageSizes: variant.sizes,
+      fetchPriority: "high",
+      media,
+    });
+  }
+  return (
+    <picture>
+      <source media={WIDE_MEDIA} srcSet={wide.srcSet} sizes={wide.sizes} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- getImageProps output (alt included), art-directed by the <source> above */}
+      <img {...phone} className="epi-hero-photo object-cover object-[50%_40%]" />
+    </picture>
+  );
+}
+
 /**
  * A fact's value that opens something: plain text until hovered, then gold. The
  * pseudo-element is its tap area, 44px tall on a phone (the rows are 25px
@@ -248,18 +295,7 @@ export function HeroSection({ onOpenMigration }: { onOpenMigration: () => void }
           // where supported), the photo drifts very slowly (globals.css). The
           // photo never fades in: it is the LCP and paints straight away.
           <div className="epi-hero-parallax absolute inset-0 -z-20 overflow-hidden">
-            <Image
-              src={HERO_PHOTO.src}
-              alt={HERO_PHOTO.alt[locale]}
-              fill
-              preload
-              loading="eager"
-              fetchPriority="high"
-              sizes="100vw"
-              // The build always provides blurDataURL for a static import; tests don't.
-              placeholder={HERO_PHOTO.src.blurDataURL ? "blur" : "empty"}
-              className="epi-hero-photo object-cover object-[50%_40%] max-sm:contrast-110 max-sm:grayscale"
-            />
+            <HeroPhoto photo={HERO_PHOTO} alt={HERO_PHOTO.alt[locale]} />
           </div>
         ) : null}
         {/* Navy wash, a darker pool behind the headline (the photo's white wall

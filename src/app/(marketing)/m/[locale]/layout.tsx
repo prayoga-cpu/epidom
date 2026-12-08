@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/features/marketing/shared/components/site-header";
 import { SiteFooter } from "@/features/marketing/shared/components/site-footer";
 import { Suspense } from "react";
 import Script from "next/script";
 import type { Locale } from "@/components/lang/i18n-provider";
-import { SeededI18nProvider } from "@/components/lang/seeded-i18n-provider";
+import { MarketingI18nProvider } from "@/components/lang/marketing-i18n-provider";
 import { CookieConsentBar } from "@/features/marketing/shared/components/cookie-consent-bar";
 import { ReferralBanner } from "@/features/referrals/components/referral-banner";
 import { RevealRoot } from "@/features/marketing/shared/components/reveal-root";
@@ -39,6 +39,19 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
   display: "swap",
 });
+
+/**
+ * The marketing site lets people zoom. The root layout locks the viewport
+ * (`maximumScale: 1, userScalable: false`) for the app's till and dashboard;
+ * on a public website that blocks anyone who needs to enlarge the text, and
+ * Lighthouse fails the page for it (accessibility). Every other viewport field
+ * (width, initial scale, safe-area fit, theme colour) still comes from the root.
+ * Every marketing input is 16 px on a phone, or iOS would zoom into it on focus.
+ */
+export const viewport: Viewport = {
+  maximumScale: 5,
+  userScalable: true,
+};
 
 export const metadata: Metadata = {
   title: "Epidom",
@@ -90,7 +103,7 @@ export default async function LandingLayout({
       <OrganizationStructuredData locale={initialLocale} />
       <ErrorBoundary>
         <Suspense fallback={<LoadingPage />}>
-          <SeededI18nProvider locale={initialLocale}>
+          <MarketingI18nProvider locale={initialLocale}>
             <SiteHeader />
             {/* The one <main> landmark of every marketing page: pages wrap their own
                 content in a <div>, never a second <main>. */}
@@ -101,7 +114,7 @@ export default async function LandingLayout({
             <ReferralBanner />
             {/* Scroll reveal for every [data-reveal] element (see reveal-root.tsx). */}
             <RevealRoot />
-          </SeededI18nProvider>
+          </MarketingI18nProvider>
         </Suspense>
       </ErrorBoundary>
     </div>

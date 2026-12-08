@@ -1,5 +1,5 @@
 import type React from "react";
-import { I18nProvider } from "@/components/lang/i18n-provider";
+import { I18nProvider } from "@/components/lang/app-i18n-provider";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (

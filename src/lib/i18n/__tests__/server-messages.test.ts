@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 // The catalog under test: a tiny French dictionary, plus a Thai one with no
 // `serverMessages` table at all. English is the baseline and is never read.
-vi.mock("@/locales", () => {
+// server-messages.ts reads the registry (no dictionary of its own), so the
+// registry is what is mocked.
+vi.mock("@/locales/registry", () => {
   const fr = {
     serverMessages: {
       customer_not_found: "Client introuvable",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
-import { I18nProvider } from "@/components/lang/i18n-provider";
+import { I18nProvider } from "@/components/lang/app-i18n-provider";
 import { SiteHeader } from "@/features/marketing/shared/components/site-header";
 
 export const metadata: Metadata = {

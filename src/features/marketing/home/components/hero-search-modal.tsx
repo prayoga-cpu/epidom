@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { motion, useDragControls, type PanInfo } from "motion/react";
 import { ArrowUpRight, Check, CircleSlash, Loader2, Search, Store, X } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/components/lang/i18n-provider";
@@ -31,6 +36,65 @@ function useIsPhone() {
     () => window.matchMedia(PHONE_QUERY).matches,
     () => false
   );
+}
+
+/** How far down (px) the drawer is dragged before letting go closes it, or how fast (px/s) a flick must be. */
+const DISMISS_OFFSET = 120;
+const DISMISS_VELOCITY = 600;
+/** The drawer follows the finger at this share of the drag: it feels held back, as a sheet should. */
+const DRAG_RESISTANCE = 0.6;
+
+/**
+ * Drag the phone drawer down to close it. Only the handle and the title row
+ * start a drag (the list must still scroll); the drawer follows the finger
+ * downwards and never above its resting place, closes past DISMISS_OFFSET or
+ * on a fast flick, and otherwise eases back. Written straight to the element's
+ * style, so a drag never re-renders. It replaced the `motion` library, which
+ * was 117 KB of JavaScript on every marketing page for this one gesture.
+ */
+function useDragToDismiss(enabled: boolean, onDismiss: () => void) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; startY: number; lastY: number; lastT: number; velocity: number } | null>(
+    null
+  );
+
+  function start(e: ReactPointerEvent<HTMLElement>) {
+    if (!enabled || e.button !== 0) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    drag.current = { id: e.pointerId, startY: e.clientY, lastY: e.clientY, lastT: e.timeStamp, velocity: 0 };
+    if (sheetRef.current) sheetRef.current.style.transition = "none";
+  }
+
+  function move(e: ReactPointerEvent<HTMLElement>) {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    const dt = e.timeStamp - d.lastT;
+    if (dt > 0) d.velocity = ((e.clientY - d.lastY) / dt) * 1000;
+    d.lastY = e.clientY;
+    d.lastT = e.timeStamp;
+    const offset = Math.max(0, e.clientY - d.startY) * DRAG_RESISTANCE;
+    if (sheetRef.current) sheetRef.current.style.transform = `translate3d(0, ${offset}px, 0)`;
+  }
+
+  function end(e: ReactPointerEvent<HTMLElement>) {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    drag.current = null;
+    if (e.clientY - d.startY > DISMISS_OFFSET || d.velocity > DISMISS_VELOCITY) {
+      onDismiss();
+      return;
+    }
+    const sheet = sheetRef.current;
+    if (sheet) {
+      sheet.style.transition = "transform 200ms ease-out";
+      sheet.style.transform = "";
+    }
+  }
+
+  return {
+    sheetRef,
+    handleProps: { onPointerDown: start, onPointerMove: move, onPointerUp: end, onPointerCancel: end },
+  };
 }
 
 /** What a visitor types: "@my-cafe", "my-cafe" or a pasted "epidom.fr/@my-cafe". */
@@ -84,7 +148,7 @@ export function HeroSearchModal({
 }) {
   const { t } = useI18n();
   const isPhone = useIsPhone();
-  const dragControls = useDragControls();
+  const { sheetRef, handleProps } = useDragToDismiss(isPhone, () => onOpenChange(false));
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [stores, setStores] = useState<Store[]>([]);
@@ -146,10 +210,6 @@ export function HeroSearchModal({
     trackEvent("hero_store_search", { cta: "claim" });
   }
 
-  function onDragEnd(_: PointerEvent, info: PanInfo) {
-    if (info.offset.y > 120 || info.velocity.y > 600) onOpenChange(false);
-  }
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPortal>
@@ -161,13 +221,8 @@ export function HeroSearchModal({
             aria-describedby={undefined}
             onCloseAutoFocus={(e) => e.preventDefault()}
           >
-            <motion.div
-              drag={isPhone ? "y" : false}
-              dragControls={dragControls}
-              dragListener={false}
-              dragConstraints={{ top: 0, bottom: 0 }}
-              dragElastic={{ top: 0, bottom: 0.6 }}
-              onDragEnd={onDragEnd}
+            <div
+              ref={sheetRef}
               className={cn(
                 "bg-epi-navy-900 text-epi-cream-50 pointer-events-auto flex w-full flex-col overflow-hidden outline-none",
                 "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -179,14 +234,14 @@ export function HeroSearchModal({
             >
               {/* Drag handle: the only place a drag starts, so the list can scroll. */}
               <div
-                onPointerDown={(e) => isPhone && dragControls.start(e)}
+                {...handleProps}
                 className="flex touch-none justify-center pt-3 pb-1 sm:hidden"
               >
                 <span aria-hidden="true" className="h-1.5 w-10 rounded-full bg-white/25" />
               </div>
 
               <div
-                onPointerDown={(e) => isPhone && dragControls.start(e)}
+                {...handleProps}
                 className="flex touch-none items-center justify-between gap-3 px-5 pt-2 pb-3 sm:touch-auto sm:pt-5"
               >
                 <DialogTitle className="text-epi-cream-50 m-0 text-base font-medium">
@@ -349,7 +404,7 @@ export function HeroSearchModal({
                   </p>
                 ) : null}
               </div>
-            </motion.div>
+            </div>
           </DialogPrimitive.Content>
         </div>
       </DialogPortal>

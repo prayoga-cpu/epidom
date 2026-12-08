@@ -82,13 +82,13 @@ export function NewsletterSignup() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder={t("footer.newsletterPlaceholder")}
               disabled={status === "sending"}
-              className="w-full sm:flex-1"
+              // 16 px on a phone (iOS zooms into a smaller field on focus), 14 from sm.
+              className="w-full text-base sm:flex-1 sm:text-sm"
               style={{
                 background: "rgba(255,255,255,0.05)",
                 border: "1px solid rgba(255,255,255,0.12)",
                 borderRadius: 10,
                 padding: "11px 16px",
-                fontSize: 14,
                 color: "rgba(251,249,228,0.9)",
                 outline: "none",
                 WebkitAppearance: "none",

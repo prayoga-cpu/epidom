@@ -1172,7 +1172,16 @@ html[data-app-zoomed] [data-radix-popper-content-wrapper] > * {
     filter: blur(0);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+/* Phones keep a still photo at the drift's starting frame (same crop as
+   before): an endlessly animating layer under the floating nav's backdrop
+   blur made every frame re-blur the photo, a 2–10 s first-frame stall in
+   Lighthouse and PageSpeed (software GPU). From 640 px up nothing changed. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 639.98px) {
+  .epi-hero-photo {
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
   .epi-hero-photo {
     animation: epi-ambient 40s var(--epi-ease-in-out) infinite alternate;
   }
@@ -1183,6 +1192,8 @@ html[data-app-zoomed] [data-radix-popper-content-wrapper] > * {
       animation-range: exit 0% exit 100%;
     }
   }
+}
+@media (prefers-reduced-motion: no-preference) {
   .epi-rise {
     animation: epi-rise 0.8s var(--epi-ease-out) 0.15s both;
   }

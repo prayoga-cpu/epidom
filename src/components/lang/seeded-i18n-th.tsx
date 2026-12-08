@@ -3,7 +3,9 @@
 import type React from "react";
 import { th } from "@/locales/th";
 import { seedLocale, type Lang } from "@/locales";
-import { I18nProvider } from "./i18n-provider";
+// The app entry: the storefront needs full English (fallback, and the visitor
+// may switch to it). The marketing site uses marketing-i18n-provider.tsx instead.
+import { I18nProvider } from "./app-i18n-provider";
 
 // Seeded at module scope so the dictionary is resident before the first
 // render, on the server too (see seeded-i18n-provider.tsx for why each

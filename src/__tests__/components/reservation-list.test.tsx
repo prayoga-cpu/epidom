@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { I18nProvider } from "@/components/lang/i18n-provider";
+import { I18nProvider } from "@/components/lang/app-i18n-provider";
 
 // ── Mocks ────────────────────────────────────────────────────────────────────
 

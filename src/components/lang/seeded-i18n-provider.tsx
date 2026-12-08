@@ -15,11 +15,13 @@ import type { Locale } from "./i18n-provider";
  * build put every language's chunk in the page's script tags.) Switching
  * language later still works: I18nProvider loads the other chunk on demand.
  *
- * - Marketing site: the URL decides the language (`/`, `/id/*`, `/th/*`, `/en/*`), so
- *   it is fixed (`initialLocale`).
- * - Public storefront: the server renders the store's own language, then the
- *   visitor's saved choice or browser language takes over after hydration,
- *   as before (`followVisitorPreference`).
+ * Used by the public storefront and the newsletter pages: the server renders
+ * the store's (or the e-mail's) language, then the visitor's saved choice or
+ * browser language takes over after hydration (`followVisitorPreference`), or
+ * the language stays fixed. These ship the FULL dictionary, plus English.
+ *
+ * The marketing site does not use this: it ships generated slices instead
+ * (marketing-i18n-provider.tsx).
  */
 const FrenchSeededI18nProvider = dynamic(() =>
   import("./seeded-i18n-fr").then((m) => m.FrenchSeededI18nProvider)

@@ -4,7 +4,8 @@ import type React from "react";
 import { fr } from "@/locales/fr";
 import { id } from "@/locales/id";
 import { seedLocale, type Lang } from "@/locales";
-import { I18nProvider, type Locale } from "./i18n-provider";
+import type { Locale } from "./i18n-provider";
+import { I18nProvider } from "./app-i18n-provider";
 
 /**
  * Keeps every locale resident *before* the first render, instead of

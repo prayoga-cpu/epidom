@@ -87,6 +87,9 @@ export function PlanBillingToggle({
         aria-hidden="true"
         className={cn("mx-0.5 h-5 w-px shrink-0 sm:mx-1", dark ? "bg-white/10" : "bg-border")}
       />
+      {/* The small label is drawn by the span; the real <select> lies over it,
+          transparent and at 16 px, because iOS zooms the page into any control
+          under 16 px when it gets focus (the marketing site allows zoom). */}
       <div className="relative">
         <select
           data-testid="plan-currency"
@@ -94,12 +97,7 @@ export function PlanBillingToggle({
           value={currency}
           disabled={disabled}
           onChange={(event) => onCurrencyChange(event.target.value as PriceCurrency)}
-          className={cn(
-            "focus-visible:ring-ring/50 h-10 cursor-pointer appearance-none rounded-full bg-transparent py-0 pr-6 pl-2.5 text-[10px] font-semibold tracking-wide uppercase outline-none focus-visible:ring-[3px] disabled:opacity-60 sm:pr-8 sm:pl-4 sm:text-xs sm:tracking-wider",
-            // Setup on a phone: 16 px, or iOS zooms the page into the select.
-            !dark && "max-sm:text-base",
-            muted
-          )}
+          className="peer absolute inset-0 size-full cursor-pointer appearance-none rounded-full text-base opacity-0 outline-none disabled:cursor-default"
         >
           {PRICE_CURRENCIES.map((option) => (
             <option key={option} value={option} className="text-black">
@@ -107,6 +105,18 @@ export function PlanBillingToggle({
             </option>
           ))}
         </select>
+        <span
+          aria-hidden="true"
+          className={cn(
+            "peer-focus-visible:ring-ring/50 pointer-events-none flex h-10 items-center rounded-full pr-6 pl-2.5 text-[10px] font-semibold tracking-wide uppercase peer-focus-visible:ring-[3px] peer-disabled:opacity-60 sm:pr-8 sm:pl-4 sm:text-xs sm:tracking-wider",
+            // Setup on a phone shows the currency at 16 px, as it did before the
+            // select moved on top (the select itself is always 16 px).
+            !dark && "max-sm:text-base",
+            muted
+          )}
+        >
+          {currency}
+        </span>
         <ChevronDown
           aria-hidden="true"
           className={cn(

@@ -54,18 +54,55 @@ let metaRevoked = false;
 
 /** Test hook: forget what this module has done in the current page. */
 export function resetTrackingVendorState(): void {
+  pendingScripts.clear();
   gaConfigured = false;
   metaInitialised = false;
   metaRevoked = false;
 }
 
-function injectScriptOnce(id: string, src: string): void {
-  if (document.getElementById(id) || document.querySelector(`script[src="${src}"]`)) return;
-  const script = document.createElement("script");
-  script.id = id;
-  script.async = true;
-  script.src = src;
-  document.head.appendChild(script);
+/** Scripts waiting for the page to finish loading (by id), so two calls before then insert one. */
+const pendingScripts = new Set<string>();
+
+/**
+ * Runs `task` once the page has loaded and the main thread is idle: right
+ * away (or at the next idle moment) when it already has, else after the
+ * `load` event. The vendor scripts are ~390 KB of JavaScript (gtag.js and
+ * fbevents.js) that used to download and run while the page was still
+ * hydrating, adding to Lighthouse's blocking time. The stubs queue every call
+ * meanwhile, so nothing is lost: the config, the PageView and any event fire
+ * when the script arrives. Safari has no requestIdleCallback: it runs at `load`.
+ */
+function whenPageIdle(task: () => void): void {
+  const idle = () => {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(task, { timeout: 3000 });
+    } else {
+      task();
+    }
+  };
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+}
+
+/**
+ * Inserts a vendor script once, after the page has loaded (whenPageIdle), and
+ * only if the consent it needs (`stillWanted`) is still there by then: a
+ * choice withdrawn in the meantime requests nothing.
+ */
+function injectScriptOnce(id: string, src: string, stillWanted: () => boolean): void {
+  const present = () =>
+    Boolean(document.getElementById(id) || document.querySelector(`script[src="${src}"]`));
+  if (present() || pendingScripts.has(id)) return;
+  pendingScripts.add(id);
+  whenPageIdle(() => {
+    pendingScripts.delete(id);
+    if (present() || !stillWanted()) return;
+    const script = document.createElement("script");
+    script.id = id;
+    script.async = true;
+    script.src = src;
+    document.head.appendChild(script);
+  });
 }
 
 /** Same shape as the inline stub: queues calls, makes no network request. */
@@ -133,7 +170,7 @@ export function enableGoogleAnalytics(): void {
   if (typeof window === "undefined") return;
   ensureGtagStub();
   w()[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
-  injectScriptOnce(GTAG_SCRIPT_ID, GTAG_SCRIPT_SRC);
+  injectScriptOnce(GTAG_SCRIPT_ID, GTAG_SCRIPT_SRC, hasAnalyticsConsent);
   if (!gaConfigured) {
     w().gtag!("config", GA_MEASUREMENT_ID);
     gaConfigured = true;
@@ -165,7 +202,7 @@ export function enableMetaPixel(): void {
     // fbevents.js sends by itself on client-side navigation don't pass here.
     sendTrackingEvent({ kind: "PIXEL", name: "PageView", ...sitePageContext() });
   }
-  injectScriptOnce(FBEVENTS_SCRIPT_ID, FBEVENTS_SCRIPT_SRC);
+  injectScriptOnce(FBEVENTS_SCRIPT_ID, FBEVENTS_SCRIPT_SRC, hasMarketingConsent);
 }
 
 export function disableMetaPixel(): void {

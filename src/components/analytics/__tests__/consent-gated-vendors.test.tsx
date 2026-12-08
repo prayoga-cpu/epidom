@@ -228,6 +228,43 @@ describe("loading on page load when the choice is already saved", () => {
     mountBridges();
     expect(requestingNodes()).toHaveLength(0);
   });
+});
+
+describe("vendor scripts wait for the page to finish loading", () => {
+  // jsdom is already "complete"; a real page hydrates (and mounts the bridges)
+  // while it is still loading, and the ~390 KB of vendor JavaScript must not
+  // compete with that (Lighthouse blocking time).
+  function whileLoading(run: () => void) {
+    Object.defineProperty(document, "readyState", { value: "loading", configurable: true });
+    try {
+      run();
+    } finally {
+      delete (document as unknown as Record<string, unknown>).readyState;
+    }
+  }
+
+  it("a saved choice queues the calls at once but inserts the scripts at load", () => {
+    setCookiePreferences({ analytics: true, marketing: true });
+    whileLoading(() => {
+      mountBridges();
+      expect(requestingNodes()).toHaveLength(0);
+      // The stubs already hold GA's config and the pixel's PageView.
+      expect((win().dataLayer as IArguments[]).some((e) => e[0] === "config")).toBe(true);
+    });
+    window.dispatchEvent(new Event("load"));
+    expect(document.querySelectorAll(GTAG_SRC)).toHaveLength(1);
+    expect(document.querySelectorAll(FBEVENTS_SRC)).toHaveLength(1);
+  });
+
+  it("consent withdrawn before the page finished loading requests nothing", () => {
+    setCookiePreferences({ analytics: true, marketing: true });
+    whileLoading(() => {
+      mountBridges();
+      act(() => setCookiePreferences({ analytics: false, marketing: false }));
+    });
+    window.dispatchEvent(new Event("load"));
+    expect(requestingNodes()).toHaveLength(0);
+  });
 
   it("consent saved by another tab (storage event) is picked up", () => {
     mountBridges();

@@ -1,9 +1,12 @@
 "use client";
 
 import type React from "react";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { enUS, fr, id as idLocale, th as thLocale, type Locale as DateFnsLocale } from "date-fns/locale";
-import { getLocaleMessages, isLocaleLoaded, loadLocale } from "@/locales";
+// The registry, not "@/locales": this module must not import a dictionary. The
+// marketing site renders from generated slices and never ships the full ones;
+// the app's providers seed full English through app-i18n-provider.tsx.
+import { getLocaleMessages, hasLocaleMessages, isLocaleLoaded, loadLocale } from "@/locales/registry";
 import { getLanguagePreference, setLanguagePreference } from "@/lib/cookie-consent";
 import { UI_LOCALE_COOKIE } from "@/lib/i18n-routing";
 import {
@@ -104,6 +107,17 @@ export function I18nProvider({
   defaultLocale?: Locale;
 }) {
   const startLocale = initialLocale ?? defaultLocale ?? "en";
+  /**
+   * The language this provider was seeded with (the URL's on the marketing
+   * site, the store's on the storefront). Only it may render from a generated
+   * slice (a partial dictionary, see src/locales/registry.ts); any other
+   * language waits for its full dictionary.
+   */
+  const seededLocale = initialLocale ?? defaultLocale;
+  const renderable = useCallback(
+    (l: Locale) => isLocaleLoaded(l) || (l === seededLocale && hasLocaleMessages(l)),
+    [seededLocale]
+  );
   const [locale, setLocaleState] = useState<Locale>(startLocale);
   /**
    * The locale whose dictionary is loaded and therefore renderable. Lags
@@ -111,13 +125,29 @@ export function I18nProvider({
    * through this so a half-applied switch can never render raw keys.
    */
   const [loadedLocale, setLoadedLocale] = useState<Locale>(() =>
-    isLocaleLoaded(startLocale) ? startLocale : "en"
+    renderable(startLocale) ? startLocale : "en"
   );
+  /** Bumped when a full dictionary arrives after a slice missed a key, so t() re-reads. */
+  const [dictionaryVersion, setDictionaryVersion] = useState(0);
+  const fullRequested = useRef(new Set<Locale>());
 
-  // Pull in the active locale's chunk whenever it isn't resident yet. `en` is
-  // static, so for English this never runs at all.
+  // No English at all (an app surface rendered without app-i18n-provider):
+  // fetch it rather than show raw keys for good.
   useEffect(() => {
-    if (isLocaleLoaded(locale)) {
+    if (hasLocaleMessages("en") || loadedLocale !== "en") return;
+    if (process.env.NODE_ENV !== "production") {
+      console.error(
+        "[i18n] No English dictionary: render this I18nProvider through @/components/lang/app-i18n-provider."
+      );
+    }
+    void loadLocale("en").then(() => setDictionaryVersion((v) => v + 1));
+  }, [loadedLocale]);
+
+  // Pull in the active locale's chunk whenever it isn't resident yet (English
+  // is seeded synchronously on the app, and the seeded language on marketing
+  // and storefront pages, so for those this does nothing).
+  useEffect(() => {
+    if (renderable(locale)) {
       setLoadedLocale(locale);
       return;
     }
@@ -130,7 +160,7 @@ export function I18nProvider({
     return () => {
       cancelled = true;
     };
-  }, [locale]);
+  }, [locale, renderable]);
 
   useEffect(() => {
     if (initialLocale) {
@@ -194,10 +224,31 @@ export function I18nProvider({
       const active = getLocaleMessages(loadedLocale) as TranslationObject | undefined;
       let value = active ? get(active, key) : undefined;
 
-      // Fallback to English if key is missing. `en` is statically imported so
-      // this is always available — the fallback never depends on a chunk.
+      // A slice without this key (the marketing slices are generated from the
+      // code that reads them: scripts/build-marketing-dictionaries.ts). Fetch
+      // the full dictionary once and re-render, so a miss costs a moment of
+      // raw key, never a page that stays broken.
+      if (value === undefined && !isLocaleLoaded(loadedLocale) && hasLocaleMessages(loadedLocale)) {
+        if (process.env.NODE_ENV !== "production") {
+          console.error(
+            `[i18n] "${key}" is not in the ${loadedLocale} marketing dictionary: run \`pnpm i18n:marketing\`.`
+          );
+        }
+        if (typeof window !== "undefined" && !fullRequested.current.has(loadedLocale)) {
+          const missing = loadedLocale;
+          fullRequested.current.add(missing);
+          queueMicrotask(() => {
+            void loadLocale(missing).then(() => setDictionaryVersion((v) => v + 1));
+          });
+        }
+      }
+
+      // Fallback to English if the key is missing. On the app and the
+      // storefront English is seeded synchronously; the marketing site has
+      // none (every key exists in all four languages: locale-parity.test.ts).
       if (value === undefined && loadedLocale !== "en") {
-        value = get(getLocaleMessages("en") as TranslationObject, key);
+        const english = getLocaleMessages("en") as TranslationObject | undefined;
+        value = english ? get(english, key) : undefined;
       }
 
       // Support function values like footer.rights(year)
@@ -211,7 +262,9 @@ export function I18nProvider({
       // If value is still undefined, return the key so it never crashes!
       return key;
     },
-    [loadedLocale]
+    // dictionaryVersion: a new t (and so a re-render) once a full dictionary lands.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [loadedLocale, dictionaryVersion]
   );
 
   const formatDate = useCallback(

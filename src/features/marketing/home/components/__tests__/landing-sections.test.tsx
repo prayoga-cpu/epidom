@@ -701,7 +701,9 @@ describe("ThreeSpacesSection", () => {
 });
 
 describe("PosTourSection", () => {
-  const tabs = () => screen.getAllByRole("tab");
+  // An accordion: one button per feature, aria-expanded on the open one.
+  const tabs = () => within(screen.getByRole("group", { name: tabsLabel() })).getAllByRole("button");
+  const tabsLabel = () => text(mockLocale.value, "redesign.posTour.tabsLabel");
 
   it.each(["fr", "en", "id"] as const)("%s: every string it asks for exists", (loc) => {
     mockLocale.value = loc;
@@ -713,7 +715,7 @@ describe("PosTourSection", () => {
   it("opens on phone orders: its pitch is shown and only the visible screens are announced", () => {
     mockLocale.value = "en";
     render(<PosTourSection />);
-    expect(tabs()[0]).toHaveAttribute("aria-selected", "true");
+    expect(tabs()[0]).toHaveAttribute("aria-expanded", "true");
     expect(tabs()[0]).toHaveTextContent(text("en", "redesign.posTour.f1Tab"));
     expect(
       screen.getByText(text("en", onlinePaymentCopyKey("redesign.posTour.f1Body")))
@@ -723,14 +725,20 @@ describe("PosTourSection", () => {
     }
     // The other features' screens stay mounted for an instant switch, hidden from screen readers.
     expect(screen.queryByRole("img", { name: PRODUCT_SCREENS.posCashier.alt.en })).toBeNull();
-    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", tabs()[0].id);
+    // The open button controls its own pitch, a region it labels; no tabs, no tab panel
+    // (a tab list may hold only tabs: Lighthouse's accessibility audit failed the old markup).
+    const pitch = document.getElementById(tabs()[0].getAttribute("aria-controls")!);
+    expect(pitch).toHaveAttribute("role", "region");
+    expect(pitch).toHaveAttribute("aria-labelledby", tabs()[0].id);
+    expect(screen.queryByRole("tablist")).toBeNull();
+    expect(screen.queryByRole("tabpanel")).toBeNull();
   });
 
   it("has a staff schedule and clock-in feature with its own screen", () => {
     mockLocale.value = "en";
     render(<PosTourSection />);
-    fireEvent.click(screen.getByRole("tab", { name: /Staff schedule and clock-in/ }));
-    expect(tabs()[4]).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(screen.getByRole("button", { name: /Staff schedule and clock-in/ }));
+    expect(tabs()[4]).toHaveAttribute("aria-expanded", "true");
     expect(
       screen.getByRole("img", { name: PRODUCT_SCREENS.backOfficeSchedule.alt.en })
     ).toBeInTheDocument();
@@ -740,9 +748,9 @@ describe("PosTourSection", () => {
   it("a tap opens that feature: its pitch and its screen, and stops the autoplay", () => {
     mockLocale.value = "en";
     render(<PosTourSection />);
-    fireEvent.click(screen.getByRole("tab", { name: /One link, no app store/ }));
-    expect(tabs()[3]).toHaveAttribute("aria-selected", "true");
-    expect(tabs()[0]).toHaveAttribute("aria-selected", "false");
+    fireEvent.click(screen.getByRole("button", { name: /One link, no app store/ }));
+    expect(tabs()[3]).toHaveAttribute("aria-expanded", "true");
+    expect(tabs()[0]).toHaveAttribute("aria-expanded", "false");
     expect(
       screen.getByRole("img", { name: PRODUCT_SCREENS.posCashier.alt.en })
     ).toBeInTheDocument();
@@ -753,7 +761,7 @@ describe("PosTourSection", () => {
     mockLocale.value = "en";
     const { container } = render(<PosTourSection />);
     fireEvent.animationEnd(container.querySelector("[style*='animation-duration']")!);
-    expect(tabs()[1]).toHaveAttribute("aria-selected", "true");
+    expect(tabs()[1]).toHaveAttribute("aria-expanded", "true");
     fireEvent.click(tabs()[3]);
     // Picked by hand: nothing advances any more.
     expect(container.querySelector("[style*='animation-duration']")?.className).not.toMatch(
@@ -814,17 +822,18 @@ describe("PosTourSection", () => {
   });
 
   it("arrow keys, Home and End move between features (roving focus)", () => {
+    mockLocale.value = "en";
     render(<PosTourSection />);
     expect(tabs().map((tab) => tab.tabIndex)).toEqual([0, -1, -1, -1, -1]);
     fireEvent.keyDown(tabs()[0], { key: "ArrowUp" });
-    expect(tabs()[4]).toHaveAttribute("aria-selected", "true");
+    expect(tabs()[4]).toHaveAttribute("aria-expanded", "true");
     expect(tabs()[4]).toHaveFocus();
     fireEvent.keyDown(tabs()[4], { key: "ArrowDown" });
-    expect(tabs()[0]).toHaveAttribute("aria-selected", "true");
+    expect(tabs()[0]).toHaveAttribute("aria-expanded", "true");
     fireEvent.keyDown(tabs()[0], { key: "End" });
-    expect(tabs()[4]).toHaveAttribute("aria-selected", "true");
+    expect(tabs()[4]).toHaveAttribute("aria-expanded", "true");
     fireEvent.keyDown(tabs()[4], { key: "Home" });
-    expect(tabs()[0]).toHaveAttribute("aria-selected", "true");
+    expect(tabs()[0]).toHaveAttribute("aria-expanded", "true");
     expect(tabs()[0]).toHaveFocus();
   });
 });
@@ -921,7 +930,7 @@ describe("UsesSection", () => {
     mockLocale.value = "en";
     render(<UsesSection />);
     const carousel = screen.getByRole("group", { name: "Cafés" });
-    expect(carousel.querySelectorAll("img[src^='/images/uses/cafe-']").length).toBe(3);
+    expect(carousel.querySelectorAll("img[src*='%2Fimages%2Fuses%2Fcafe-']").length).toBe(3);
     const dots = within(carousel).getAllByRole("button", { name: /Photo \d of 3/ });
     expect(dots).toHaveLength(3);
     expect(dots[0]).toHaveAttribute("aria-current", "true");
@@ -940,10 +949,11 @@ describe("UsesSection", () => {
   it("drops a photo that fails to load, so the gradient shows and no image is ever broken", () => {
     mockLocale.value = "en";
     render(<UsesSection />);
-    const photo = document.querySelector<HTMLImageElement>("img[src='/images/uses/cafe-1.jpg']")!;
+    // next/image: the optimiser URL carries the file's path, encoded.
+    const photo = document.querySelector<HTMLImageElement>("img[src*='%2Fimages%2Fuses%2Fcafe-1.jpg']")!;
     expect(photo).not.toBeNull();
     fireEvent.error(photo);
-    expect(document.querySelector("img[src='/images/uses/cafe-1.jpg']")).toBeNull();
+    expect(document.querySelector("img[src*='%2Fimages%2Fuses%2Fcafe-1.jpg']")).toBeNull();
   });
 });
 

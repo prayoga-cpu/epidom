@@ -4,7 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { geistMono } from "@/lib/fonts";
 import { ConditionalAnalytics } from "@/components/analytics/conditional-analytics";
 import { Suspense } from "react";
-import { I18nProvider } from "@/components/lang/i18n-provider";
+import { I18nProvider } from "@/components/lang/app-i18n-provider";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { SessionProvider } from "@/components/providers/session-provider";
 import { LoadingPage } from "@/features/loading/loading-page";

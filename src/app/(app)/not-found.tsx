@@ -1,6 +1,6 @@
 import { generateMetadata as genMeta } from "@/lib/seo";
 import { NotFoundContent } from "@/features/marketing/shared/components/not-found-content";
-import { I18nProvider } from "@/components/lang/i18n-provider";
+import { I18nProvider } from "@/components/lang/app-i18n-provider";
 
 /**
  * 404 Not Found Page (App Group Level)

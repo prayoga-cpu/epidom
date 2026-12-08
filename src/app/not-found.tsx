@@ -1,12 +1,13 @@
 import { generateMetadata as genMeta } from "@/lib/seo";
-import { NotFoundContent } from "@/features/marketing/shared/components/not-found-content";
-import { I18nProvider } from "@/components/lang/i18n-provider";
+import { RootNotFound } from "@/features/marketing/shared/components/root-not-found";
 
 /**
  * 404 Not Found Page (Root Level)
  *
  * Shown when user navigates to a page that doesn't exist
- * Uses marketing branding and multilanguage support
+ * Uses marketing branding and multilanguage support. Rendered through
+ * RootNotFound (a lazy chunk): this page is part of every page's payload, so a
+ * static import here ships its dictionaries with every marketing page.
  */
 export const metadata = genMeta({
   title: "Page Not Found - EPIDOM",
@@ -14,13 +15,5 @@ export const metadata = genMeta({
 });
 
 export default function NotFound() {
-  return (
-    <I18nProvider>
-      {/* NotFoundContent paints the navy surface and fills the viewport itself; the
-          navy here only covers an overscroll bounce. */}
-      <main className="bg-epi-navy-900">
-        <NotFoundContent showDashboardButton={true} />
-      </main>
-    </I18nProvider>
-  );
+  return <RootNotFound />;
 }

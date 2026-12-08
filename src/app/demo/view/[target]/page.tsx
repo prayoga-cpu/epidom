@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { DemoWindow } from "@/components/demo-window";
-import { I18nProvider } from "@/components/lang/i18n-provider";
+import { I18nProvider } from "@/components/lang/app-i18n-provider";
 import { DEMO_SLUG } from "@/lib/demo/demo-constants";
 
 export const metadata: Metadata = {

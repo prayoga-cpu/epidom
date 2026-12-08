@@ -7,6 +7,15 @@ import {
 // Kept in public/ where it was supplied; the static import gives next/image its
 // size and blur placeholder, and the optimiser serves AVIF/WebP at each width.
 import heroPhoto from "../../../../../public/images/hero.jpeg";
+// The phone hero (below 640 px): the middle 640 px of hero.jpeg, the part a
+// phone's tall card actually shows, with the phone look baked in. It used to
+// be CSS (`contrast-110 grayscale`) on the full photo, which, under the blurred
+// floating nav, cost a 2–10 s first-frame stall in Lighthouse and PageSpeed
+// (software GPU). Made with sharp from hero.jpeg: extract {left 320, top 0,
+// 640×853}, recomb with the CSS grayscale weights (0.2126, 0.7152, 0.0722),
+// linear(1.1, -12.8) for contrast(1.1), b-w, JPEG q85 mozjpeg. Redo it the
+// same way when the hero photo changes.
+import heroPhonePhoto from "../../../../../public/images/hero-phone.jpeg";
 
 /**
  * The home page's photos and screenshots. An entry stays null until the real
@@ -27,8 +36,9 @@ export interface LocalizedImage {
   alt: Record<Locale, string>;
 }
 
-export const HERO_PHOTO: LocalizedImage | null = {
+export const HERO_PHOTO: (LocalizedImage & { phoneSrc: StaticImageData }) | null = {
   src: heroPhoto,
+  phoneSrc: heroPhonePhoto,
   alt: {
     fr: "Trois membres d'une équipe de café rient derrière le comptoir : l'une tient un long ticket de caisse, un autre montre un téléphone et une petite imprimante de tickets.",
     en: "Three café staff laughing behind the counter: one holds a long printed receipt, another shows a phone and a small receipt printer.",

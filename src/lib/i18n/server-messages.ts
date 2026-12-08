@@ -30,7 +30,7 @@
  * use-localize-server-message.ts for that reason).
  */
 
-import { getLocaleMessages, type Lang } from "@/locales";
+import { getLocaleMessages, type Lang } from "@/locales/registry";
 
 const NAMESPACE = "serverMessages";
 const MAX_KEY_LENGTH = 80;

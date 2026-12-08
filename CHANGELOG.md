@@ -9,6 +9,17 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.56.0] - 2026-12-08 · fix
+
+- **Faster home page on phones.** On phones, the photo at the top of the home page is now a lighter black-and-white version made for small screens (47 KB instead of 186 KB), and it no longer zooms and drifts endlessly, which made phones stutter while the page loaded. On tablets and computers the photo and its slow zoom are unchanged.
+- **Lighter photos further down.** The photos in the "Made for cafés, restaurants, bakeries and bars" carousel were downloaded at full size (up to 660 KB each). They are now sized for the screen and load only when you scroll to them, and the client logos under the photo no longer compete with it while the page opens.
+- **Less to download on every page of the website.** Each page of the website now carries only the texts it can show (about 1,200 instead of 10,000), in its own language only: a French, Indonesian or Thai page no longer downloads the English texts as well. The app is unchanged.
+- **Analytics after the page.** When a visitor has accepted cookies, Google Analytics and the Meta Pixel now start once the page has finished loading instead of competing with it. Nothing is lost: page views and events from before that moment are sent as soon as they start.
+- **You can zoom the website again.** Pinch-to-zoom was blocked on every page; it works again on the public website (the app and the till stay as they are). On phones, the newsletter e-mail field and the currency picker on Pricing are now 16 px, so an iPhone no longer zooms in when you tap them.
+- **Screen readers.** The POS tour on the home page is announced as a list of sections that open and close, which is what it is, instead of as tabs. Its look and its keyboard arrows are unchanged.
+- **For AI assistants.** `llms.txt` now lists the site's main pages, free tools, guides and other languages as links.
+- Phone layout (below 640 px): the hero photo and its motion changed on phones only; the design from 640 px up is unchanged. Pinch-to-zoom is an accessibility fix and applies at every width.
+
 ## [3.55.0] - 2026-12-04 · ux
 
 - **The schedule fits a phone.** On a phone the week's roster is now a list of days, each with who works and which shift, instead of a grid you had to scroll sideways. Tap a shift to change it, the « + » beside a name to add one, or « + Name » for someone who is free that day. Its three buttons (Blocks, Template, Publish) share one row. The attendance log, the hours and overtime, and the salary tab are short rows too, each figure with its name (« Expected 8h · Worked 8h 30m »).

@@ -29,19 +29,44 @@ Independent café, restaurant, bakery, coffee shop, warung (small Indonesian foo
 
 ## Key pages
 
-- Homepage: https://epidom.fr/en
-- Pricing: https://epidom.fr/en/pricing
-- Products (features): https://epidom.fr/en/products
-- Comparisons: https://epidom.fr/en/compare
-- Blog and guides: https://epidom.fr/en/blog
-- Free tools: https://epidom.fr/en/recipe-cost-calculator, https://epidom.fr/en/delivery-app-commission-calculator
-- Guides by business and feature: https://epidom.fr/en/cafe-pos-system, https://epidom.fr/en/bakery-pos-system, https://epidom.fr/en/free-qr-code-menu, https://epidom.fr/en/commission-free-online-ordering, https://epidom.fr/en/offline-pos-system, https://epidom.fr/en/kitchen-display-system, https://epidom.fr/en/restaurant-inventory-software, https://epidom.fr/en/restaurant-staff-scheduling, https://epidom.fr/en/receipt-printer-pos, https://epidom.fr/en/claude-connector-pos
-- About: https://epidom.fr/en/about
-- Custom builds (Enterprise, with Prionation): https://epidom.fr/en/build-with-us
-- Contact: https://epidom.fr/en/contact
-- Changelog (product release notes): https://epidom.fr/en/changelog
+- [Homepage](https://www.epidom.fr/en): what Epidom is, the live POS demo and the margin calculator
+- [Pricing](https://www.epidom.fr/en/pricing): Free, POS, Operations and Enterprise, monthly or yearly, in EUR, USD or IDR
+- [Products](https://www.epidom.fr/en/products): every feature by plan
+- [Comparisons](https://www.epidom.fr/en/compare): Epidom next to other POS and ordering tools
+- [Blog and guides](https://www.epidom.fr/en/blog)
+- [About](https://www.epidom.fr/en/about)
+- [Custom builds](https://www.epidom.fr/en/build-with-us): Enterprise, built with Prionation
+- [Changelog](https://www.epidom.fr/en/changelog): product release notes
 - Example live storefront: a published `/@slug` page reachable from the homepage
+
+## Free tools
+
+- [Recipe cost calculator](https://www.epidom.fr/en/recipe-cost-calculator)
+- [Delivery app commission calculator](https://www.epidom.fr/en/delivery-app-commission-calculator)
+
+## Guides by business and feature
+
+- [Café POS system](https://www.epidom.fr/en/cafe-pos-system)
+- [Bakery POS system](https://www.epidom.fr/en/bakery-pos-system)
+- [Free QR code menu](https://www.epidom.fr/en/free-qr-code-menu)
+- [Commission-free online ordering](https://www.epidom.fr/en/commission-free-online-ordering)
+- [Offline POS system](https://www.epidom.fr/en/offline-pos-system)
+- [Kitchen display system](https://www.epidom.fr/en/kitchen-display-system)
+- [Restaurant inventory software](https://www.epidom.fr/en/restaurant-inventory-software)
+- [Restaurant staff scheduling](https://www.epidom.fr/en/restaurant-staff-scheduling)
+- [Receipt printer POS](https://www.epidom.fr/en/receipt-printer-pos)
+- [Claude connector for the POS](https://www.epidom.fr/en/claude-connector-pos)
+
+## Other languages
+
+- [French (the default site)](https://www.epidom.fr/)
+- [Indonesian](https://www.epidom.fr/id)
+- [Thai](https://www.epidom.fr/th)
+
+## Optional
+
+- [Extended notes for AI assistants](https://www.epidom.fr/llms-full.txt)
 
 ## Contact
 
-For business inquiries: see https://epidom.fr/en/contact
+- [Contact form and WhatsApp](https://www.epidom.fr/en/contact): business inquiries

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -51,6 +52,9 @@ const SLIDES: Record<Kind, readonly { n: number; portrait?: boolean }[]> = {
 };
 
 const AUTOPLAY_MS = 5000;
+
+/** The carousel is the card's full width on a phone and half of it from md (the container is 1240 px with 32 px gutters). */
+const PHOTO_SIZES = "(min-width: 1240px) 588px, (min-width: 768px) 50vw, 100vw";
 
 function UsesCarousel({ kind, Icon, label }: { kind: Kind; Icon: LucideIcon; label: string }) {
   const { t } = useI18n();
@@ -103,25 +107,27 @@ function UsesCarousel({ kind, Icon, label }: { kind: Kind; Icon: LucideIcon; lab
             {!failed[slide.n] && (
               <>
                 {slide.portrait && (
-                  /* eslint-disable-next-line @next/next/no-img-element -- decorative blurred backdrop */
-                  <img
+                  // Decorative blurred backdrop: blurred anyway, so a small file.
+                  <Image
                     src={src}
                     alt=""
                     aria-hidden="true"
-                    loading="lazy"
-                    className="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-2xl"
+                    fill
+                    sizes="128px"
+                    className="scale-110 object-cover opacity-70 blur-2xl"
                   />
                 )}
-                {/* eslint-disable-next-line @next/next/no-img-element -- owner-supplied files: a missing one hides itself */}
-                <img
+                {/* Owner-supplied files in public/: the optimiser serves each at
+                    the card's width as AVIF/WebP (they are 1600 px JPEGs of
+                    350–750 KB), lazily, since the section is well below the
+                    fold. A missing one still hides itself. */}
+                <Image
                   src={src}
                   alt=""
-                  loading={i === 0 ? "eager" : "lazy"}
+                  fill
+                  sizes={PHOTO_SIZES}
                   onError={() => setFailed((f) => ({ ...f, [slide.n]: true }))}
-                  className={cn(
-                    "absolute inset-0 size-full",
-                    slide.portrait ? "object-contain" : "object-cover"
-                  )}
+                  className={slide.portrait ? "object-contain" : "object-cover"}
                 />
               </>
             )}

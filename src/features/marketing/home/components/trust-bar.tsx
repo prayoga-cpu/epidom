@@ -28,13 +28,16 @@ export function TrustBar({ brands = TRUSTED_BRANDS }: { brands?: readonly Truste
 
   const logo = (brand: TrustedBrand, decorative: boolean) => (
     <li key={`${brand.slug}${decorative ? "-copy" : ""}`} className="shrink-0">
+      {/* Lazy: the strip sits under the full-height hero at every width. An
+          eager <img> makes React preload it from the page's <head>, where these
+          12 logos competed with the hero photo (Lighthouse 2026-12). */}
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVGs */}
       <img
         src={brand.logo}
         alt={decorative ? "" : brand.name}
         height={logoHeight(brand.aspect)}
         width={Math.round(logoHeight(brand.aspect) * brand.aspect)}
-        loading="eager"
+        loading="lazy"
         decoding="sync"
         draggable={false}
         style={{ "--h": logoHeight(brand.aspect) } as CSSProperties}

@@ -98,8 +98,12 @@ function useMediaQuery(query: string) {
  * focused, never with reduced motion.
  *
  * Every screen stays mounted and cross-fades so a change never waits on a
- * download; the hidden ones are aria-hidden. The list follows the ARIA tabs
- * pattern (arrow keys, Home, End).
+ * download; the hidden ones are aria-hidden. The list is an accordion: each
+ * feature's button says whether it is open (aria-expanded) and controls its own
+ * pitch; arrow keys, Home and End move between the buttons (roving focus). It
+ * was marked up as tabs until 3.56.0, but a tab list may hold only tabs, and
+ * each feature's pitch sits inside the list: Lighthouse failed the page for it
+ * (accessibility, and the agentic browsing check on the same tree).
  */
 export function PosTourSection() {
   const { t, locale } = useI18n();
@@ -113,7 +117,6 @@ export function PosTourSection() {
   const fillRef = useRef<HTMLDivElement | null>(null);
   const progress = useRef(0);
   const baseId = useId();
-  const current = FEATURES[active];
 
   // Pinned: the scroll through the section decides the open feature and how
   // far its line has filled. The line is written straight to the element (a
@@ -216,8 +219,7 @@ export function PosTourSection() {
 
               <div
                 data-reveal
-                role="tablist"
-                aria-orientation="vertical"
+                role="group"
                 aria-label={t("redesign.posTour.tabsLabel")}
                 className="lg:mt-auto"
                 onMouseEnter={() => setPaused(true)}
@@ -234,11 +236,9 @@ export function PosTourSection() {
                           tabs.current[index] = el;
                         }}
                         type="button"
-                        role="tab"
                         id={`${baseId}-tab-${key}`}
-                        aria-selected={selected}
-                        aria-controls={`${baseId}-panel`}
-                        aria-describedby={selected ? `${baseId}-body` : undefined}
+                        aria-expanded={selected}
+                        aria-controls={`${baseId}-body-${key}`}
                         tabIndex={selected ? 0 : -1}
                         onClick={() => choose(index)}
                         onKeyDown={(event) => onTabKeyDown(event, index)}
@@ -273,7 +273,9 @@ export function PosTourSection() {
                         )}
                       >
                         <div
-                          id={selected ? `${baseId}-body` : undefined}
+                          id={`${baseId}-body-${key}`}
+                          role="region"
+                          aria-labelledby={`${baseId}-tab-${key}`}
                           // Indented to sit under the title, past the icon (size-5 + gap-3).
                           className="min-h-0 overflow-hidden pl-8"
                         >
@@ -321,9 +323,6 @@ export function PosTourSection() {
 
             <div
               data-reveal="scale"
-              role="tabpanel"
-              id={`${baseId}-panel`}
-              aria-labelledby={`${baseId}-tab-${current.key}`}
               style={{ backgroundImage: aurora() }}
               className="epi-pin-stage relative isolate min-h-[340px] min-w-0 overflow-hidden rounded-3xl border border-white/10 sm:min-h-[460px] lg:min-h-[560px]"
             >

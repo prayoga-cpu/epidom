@@ -7,7 +7,7 @@ import { geistMono } from "@/lib/fonts";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ConditionalAnalytics } from "@/components/analytics/conditional-analytics";
-import { I18nProvider } from "@/components/lang/i18n-provider";
+import { I18nProvider } from "@/components/lang/app-i18n-provider";
 import { SkipToContent } from "@/components/shared/skip-to-content";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { PageShell } from "@/features/dashboard/shared/page-shell";
