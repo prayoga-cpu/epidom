@@ -10,7 +10,7 @@ import { LANDING_PAGES } from "@/features/marketing/landing/content";
 import { landingHreflang, landingUrl } from "@/features/marketing/landing/metadata";
 import type { LandingGroup } from "@/features/marketing/landing/registry";
 
-const BASE_URL = "https://epidom.fr";
+const BASE_URL = "https://www.epidom.fr";
 
 // Static marketing routes. Keep in sync with src/app/(marketing)/m/[locale]/*/page.tsx
 // and the LOCALIZED_MARKETING_PATHS allowlist in src/proxy.ts; the "sitemap vs

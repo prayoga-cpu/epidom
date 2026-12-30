@@ -88,7 +88,7 @@ export function LandingRoute({ slug, locale }: { slug: string; locale: Locale })
         items={[
           {
             name: BREADCRUMB_LABELS[page.locale].home,
-            url: `https://epidom.fr${getLocalizedPath("/", page.locale)}`,
+            url: `https://www.epidom.fr${getLocalizedPath("/", page.locale)}`,
           },
           { name: page.h1, url: landingUrl(page.slug, page.locale) },
         ]}

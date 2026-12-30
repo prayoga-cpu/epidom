@@ -1,6 +1,6 @@
 # Epidom — extended notes for AI assistants
 
-This file extends https://epidom.fr/llms.txt. Everything here is also stated on the linked pages; if they differ, the pages win.
+This file extends https://www.epidom.fr/llms.txt. Everything here is also stated on the linked pages; if they differ, the pages win.
 
 ## Epidom Claude connector (Beta)
 
@@ -17,11 +17,11 @@ What it is: a remote Model Context Protocol (MCP) server that lets a store owner
 - Privacy: Epidom records which tool was called, by whom and when, never the questions or the answers.
 - Status: Beta. Charts inside Claude and a listing in Claude's connector directory are not available yet.
 
-Pages: https://epidom.fr/en/claude-connector-pos (English), https://epidom.fr/connecteur-claude-caisse (French), https://epidom.fr/id/konektor-claude-kasir (Indonesian). Plans: https://epidom.fr/en/pricing
+Pages: https://www.epidom.fr/en/claude-connector-pos (English), https://www.epidom.fr/connecteur-claude-caisse (French), https://www.epidom.fr/id/konektor-claude-kasir (Indonesian). Plans: https://www.epidom.fr/en/pricing
 
 ## Where to find the rest
 
-- Short overview: https://epidom.fr/llms.txt
-- Sitemap: https://epidom.fr/sitemap.xml
-- Comparisons with other POS products: https://epidom.fr/en/compare
-- Changelog: https://epidom.fr/en/changelog
+- Short overview: https://www.epidom.fr/llms.txt
+- Sitemap: https://www.epidom.fr/sitemap.xml
+- Comparisons with other POS products: https://www.epidom.fr/en/compare
+- Changelog: https://www.epidom.fr/en/changelog

@@ -151,19 +151,19 @@ describe("hreflang groups", () => {
   it("point each language at its own slug", () => {
     const languages = landingHreflang("recipe-cost");
     expect(languages).toEqual({
-      fr: "https://epidom.fr/calcul-cout-de-revient",
-      id: "https://epidom.fr/id/kalkulator-hpp",
-      en: "https://epidom.fr/en/recipe-cost-calculator",
-      th: "https://epidom.fr/th/recipe-cost-calculator-th",
-      "x-default": "https://epidom.fr/calcul-cout-de-revient",
+      fr: "https://www.epidom.fr/calcul-cout-de-revient",
+      id: "https://www.epidom.fr/id/kalkulator-hpp",
+      en: "https://www.epidom.fr/en/recipe-cost-calculator",
+      th: "https://www.epidom.fr/th/recipe-cost-calculator-th",
+      "x-default": "https://www.epidom.fr/calcul-cout-de-revient",
     });
   });
 
   it("fall back to English for x-default when a group has no French page", () => {
-    expect(landingHreflang("cafe")["x-default"]).toBe("https://epidom.fr/en/cafe-pos-system");
+    expect(landingHreflang("cafe")["x-default"]).toBe("https://www.epidom.fr/en/cafe-pos-system");
     expect(Object.keys(LANDING_GROUPS.restaurant)).toEqual(["id", "th"]);
     expect(landingHreflang("restaurant")["x-default"]).toBe(
-      "https://epidom.fr/id/aplikasi-kasir-restoran"
+      "https://www.epidom.fr/id/aplikasi-kasir-restoran"
     );
   });
 });

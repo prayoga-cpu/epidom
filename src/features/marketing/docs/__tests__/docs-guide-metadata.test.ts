@@ -11,7 +11,7 @@ vi.mock("@/features/marketing/docs/components/docs-guide-view", () => ({
 
 import { generateMetadata } from "@/app/(marketing)/m/[locale]/docs/[slug]/page";
 
-const BASE = "https://epidom.fr";
+const BASE = "https://www.epidom.fr";
 const urlOf = (locale: Locale, slug: string) =>
   `${BASE}${locale === "fr" ? "" : `/${locale}`}/docs/${slug}`;
 

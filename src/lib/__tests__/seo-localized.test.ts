@@ -8,20 +8,20 @@ const languagesOf = (md: ReturnType<typeof buildLocalizedMetadata>) =>
 describe("buildLocalizedMetadata", () => {
   it("points the canonical, og:url and og:locale at the served locale", () => {
     const md = buildLocalizedMetadata({ ...base, locale: "id" });
-    expect(md.alternates?.canonical).toBe("https://epidom.fr/id/pricing");
-    expect(md.openGraph?.url).toBe("https://epidom.fr/id/pricing");
+    expect(md.alternates?.canonical).toBe("https://www.epidom.fr/id/pricing");
+    expect(md.openGraph?.url).toBe("https://www.epidom.fr/id/pricing");
     expect((md.openGraph as { locale?: string }).locale).toBe(OG_LOCALE.id);
   });
 
   it("uses the unprefixed URL for fr and the root path for home", () => {
     expect(buildLocalizedMetadata({ ...base, locale: "fr" }).alternates?.canonical).toBe(
-      "https://epidom.fr/pricing"
+      "https://www.epidom.fr/pricing"
     );
     const home = buildLocalizedMetadata({ ...base, basePath: "/", locale: "en" });
-    expect(home.alternates?.canonical).toBe("https://epidom.fr/en");
+    expect(home.alternates?.canonical).toBe("https://www.epidom.fr/en");
     expect(languagesOf(home)).toMatchObject({
-      fr: "https://epidom.fr/",
-      "x-default": "https://epidom.fr/",
+      fr: "https://www.epidom.fr/",
+      "x-default": "https://www.epidom.fr/",
     });
   });
 
@@ -62,7 +62,7 @@ describe("buildLocalizedMetadata", () => {
 
   it("canonicalises to the served copy when the page is not authored in the asked locale", () => {
     const md = buildLocalizedMetadata({ ...base, locale: "id", authoredLocales: ["fr", "en"] });
-    expect(md.alternates?.canonical).toBe("https://epidom.fr/en/pricing");
+    expect(md.alternates?.canonical).toBe("https://www.epidom.fr/en/pricing");
     expect((md.openGraph as { locale?: string }).locale).toBe("en_US");
     expect(Object.keys(languagesOf(md)).sort()).toEqual(["en", "fr", "x-default"]);
   });

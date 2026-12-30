@@ -43,24 +43,24 @@ describe("resolveServedLocale", () => {
 describe("buildAuthoredHreflang", () => {
   it("lists only the authored locales, with x-default on fr when fr is authored", () => {
     expect(buildAuthoredHreflang("/compare/sunday", ["fr", "en"])).toEqual({
-      fr: "https://epidom.fr/compare/sunday",
-      en: "https://epidom.fr/en/compare/sunday",
-      "x-default": "https://epidom.fr/compare/sunday",
+      fr: "https://www.epidom.fr/compare/sunday",
+      en: "https://www.epidom.fr/en/compare/sunday",
+      "x-default": "https://www.epidom.fr/compare/sunday",
     });
   });
 
   it("puts x-default on en when fr is not authored", () => {
     expect(buildAuthoredHreflang("/compare/moka", ["id", "en"])).toEqual({
-      id: "https://epidom.fr/id/compare/moka",
-      en: "https://epidom.fr/en/compare/moka",
-      "x-default": "https://epidom.fr/en/compare/moka",
+      id: "https://www.epidom.fr/id/compare/moka",
+      en: "https://www.epidom.fr/en/compare/moka",
+      "x-default": "https://www.epidom.fr/en/compare/moka",
     });
   });
 
   it("puts x-default on the first authored locale when only id is authored", () => {
     expect(buildAuthoredHreflang("/compare/x", ["id"])).toEqual({
-      id: "https://epidom.fr/id/compare/x",
-      "x-default": "https://epidom.fr/id/compare/x",
+      id: "https://www.epidom.fr/id/compare/x",
+      "x-default": "https://www.epidom.fr/id/compare/x",
     });
   });
 
@@ -78,7 +78,7 @@ describe("buildLocaleAlternates", () => {
       requestedLocale: "fr",
     });
     expect(alt.servedLocale).toBe("fr");
-    expect(alt.canonical).toBe("https://epidom.fr/compare/sunday");
+    expect(alt.canonical).toBe("https://www.epidom.fr/compare/sunday");
   });
 
   it("canonicalizes a fallback visit to the URL of the locale actually served", () => {
@@ -88,7 +88,7 @@ describe("buildLocaleAlternates", () => {
       requestedLocale: "id",
     });
     expect(alt.servedLocale).toBe("en");
-    expect(alt.canonical).toBe("https://epidom.fr/en/compare/sunday");
+    expect(alt.canonical).toBe("https://www.epidom.fr/en/compare/sunday");
     // and hreflang still lists only what is authored
     expect(Object.keys(alt.languages).sort()).toEqual(["en", "fr", "x-default"]);
   });
@@ -99,54 +99,54 @@ describe("buildLocaleAlternates", () => {
       authoredLocales: ["id", "en"],
       requestedLocale: "fr",
     });
-    expect(alt.canonical).toBe("https://epidom.fr/en/compare/moka");
+    expect(alt.canonical).toBe("https://www.epidom.fr/en/compare/moka");
   });
 });
 
 describe("generateMetadata hreflang", () => {
   it("passes explicit alternates.languages through untouched", () => {
     const languages = {
-      fr: "https://epidom.fr/compare/sunday",
-      "x-default": "https://epidom.fr/compare/sunday",
+      fr: "https://www.epidom.fr/compare/sunday",
+      "x-default": "https://www.epidom.fr/compare/sunday",
     };
     const md = generateMetadata({
-      canonical: "https://epidom.fr/en/compare/sunday",
+      canonical: "https://www.epidom.fr/en/compare/sunday",
       alternates: { languages },
     });
-    expect(md.alternates?.canonical).toBe("https://epidom.fr/en/compare/sunday");
+    expect(md.alternates?.canonical).toBe("https://www.epidom.fr/en/compare/sunday");
     expect(languagesOf(md)).toEqual(languages);
   });
 
   it("still lists every locale, x-default on fr, for an unprefixed canonical", () => {
-    const md = generateMetadata({ canonical: "https://epidom.fr/pricing" });
+    const md = generateMetadata({ canonical: "https://www.epidom.fr/pricing" });
     expect(languagesOf(md)).toEqual({
-      fr: "https://epidom.fr/pricing",
-      id: "https://epidom.fr/id/pricing",
-      th: "https://epidom.fr/th/pricing",
-      en: "https://epidom.fr/en/pricing",
-      "x-default": "https://epidom.fr/pricing",
+      fr: "https://www.epidom.fr/pricing",
+      id: "https://www.epidom.fr/id/pricing",
+      th: "https://www.epidom.fr/th/pricing",
+      en: "https://www.epidom.fr/en/pricing",
+      "x-default": "https://www.epidom.fr/pricing",
     });
   });
 
   it("handles the home page canonical", () => {
-    const md = generateMetadata({ canonical: "https://epidom.fr" });
+    const md = generateMetadata({ canonical: "https://www.epidom.fr" });
     expect(languagesOf(md)).toMatchObject({
-      fr: "https://epidom.fr/",
-      id: "https://epidom.fr/id",
-      en: "https://epidom.fr/en",
+      fr: "https://www.epidom.fr/",
+      id: "https://www.epidom.fr/id",
+      en: "https://www.epidom.fr/en",
     });
   });
 
   it("claims only the page itself for a locale-prefixed canonical, never a re-prefixed URL", () => {
-    const md = generateMetadata({ canonical: "https://epidom.fr/id/blog/some-post" });
+    const md = generateMetadata({ canonical: "https://www.epidom.fr/id/blog/some-post" });
     const languages = languagesOf(md)!;
-    expect(languages).toEqual({ id: "https://epidom.fr/id/blog/some-post" });
+    expect(languages).toEqual({ id: "https://www.epidom.fr/id/blog/some-post" });
     expect(JSON.stringify(languages)).not.toMatch(/\/id\/id\/|\/en\/id\//);
   });
 
   it("does the same for the en prefix", () => {
-    const md = generateMetadata({ canonical: "https://epidom.fr/en/build-with-us" });
-    expect(languagesOf(md)).toEqual({ en: "https://epidom.fr/en/build-with-us" });
+    const md = generateMetadata({ canonical: "https://www.epidom.fr/en/build-with-us" });
+    expect(languagesOf(md)).toEqual({ en: "https://www.epidom.fr/en/build-with-us" });
   });
 });
 
@@ -163,7 +163,7 @@ describe("generateStructuredData", () => {
   it("puts the contact point and logo only on the Organization, where schema.org defines them", () => {
     expect(generateStructuredData("organization")).toMatchObject({
       contactPoint: { email: SUPPORT_EMAIL_PRIMARY },
-      logo: "https://epidom.fr/images/icon-512.png",
+      logo: "https://www.epidom.fr/images/icon-512.png",
     });
     for (const type of ["website", "product"] as const) {
       const data = generateStructuredData(type);
@@ -229,7 +229,7 @@ describe("generateMetadata twitter card", () => {
     const md = generateMetadata({
       title: "Page",
       description: "About the page.",
-      openGraph: { url: "https://epidom.fr/x" },
+      openGraph: { url: "https://www.epidom.fr/x" },
     });
     expect((md.openGraph as { title?: string }).title).toBe("Page");
     expect(twitterOf(md).title).toBe("Page");

@@ -9,6 +9,10 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.57.1] - 2026-12-30 · fix
+
+- **Search engines are given the website's real address.** The site opens on www.epidom.fr, but its pages, its sitemap and its language links told Google and Bing that their address was epidom.fr, which only redirects. They all name www.epidom.fr now: the website, the public store pages and their menus, the sales pages, the sitemap, and the files for AI assistants. Links to epidom.fr and printed QR codes keep working as before. Nothing changes on screen, on phones or computers.
+
 ## [3.57.0] - 2026-12-08 · fix
 
 - **The home page opens faster on phones.** The website's main typeface is now about a third of its former size (48 KB instead of 134 KB), and a page fetches 4 font files before it shows instead of 8. The photo at the top no longer waits behind them. Letters with accents that need a less common file (œ, for instance) still load it when a page uses them. Large headings are now drawn with Inter's regular letter shapes instead of its separate display cut, so they are a little wider.

@@ -32,9 +32,9 @@ describe("/contact metadata", () => {
 
   it("keeps the hreflang alternates and canonicalises to the served locale", async () => {
     const paths = {
-      fr: "https://epidom.fr/contact",
-      id: "https://epidom.fr/id/contact",
-      en: "https://epidom.fr/en/contact",
+      fr: "https://www.epidom.fr/contact",
+      id: "https://www.epidom.fr/id/contact",
+      en: "https://www.epidom.fr/en/contact",
     };
     for (const locale of ["fr", "id", "en"] as const) {
       const metadata = await metadataFor(locale);

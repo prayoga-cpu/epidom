@@ -14,7 +14,7 @@ const blocked = (path: string) => disallow.some((d) => path.startsWith(d));
 
 describe("robots.txt", () => {
   it("points crawlers at the sitemap on the canonical host", () => {
-    expect(config.sitemap).toBe("https://epidom.fr/sitemap.xml");
+    expect(config.sitemap).toBe("https://www.epidom.fr/sitemap.xml");
   });
 
   it("applies to every crawler and allows the site by default", () => {

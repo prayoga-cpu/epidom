@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .flatMap((c) => c.items)
     .filter((i) => i.isAvailable)
     .map((i) => i.name);
-  const url = `https://epidom.fr/@${cleanSlug}/menu`;
+  const url = `https://www.epidom.fr/@${cleanSlug}/menu`;
   const title = storefrontMenuTitle(facts, locale);
   const description = storefrontMenuDescription(facts, itemNames, locale);
 

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://epidom.fr";
+const BASE_URL = "https://www.epidom.fr";
 
 const DISALLOW = [
   "/api/",

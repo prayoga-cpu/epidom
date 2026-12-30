@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   if (!post) notFound();
 
-  const canonical = `https://epidom.fr${getLocalizedPath(`/blog/${slug}`, locale)}`;
+  const canonical = `https://www.epidom.fr${getLocalizedPath(`/blog/${slug}`, locale)}`;
 
   return (
     <div className="w-full overflow-x-clip">

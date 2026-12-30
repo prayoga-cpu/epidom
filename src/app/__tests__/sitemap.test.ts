@@ -32,7 +32,7 @@ import sitemap from "../sitemap";
 
 type Entry = MetadataRoute.Sitemap[number];
 
-const BASE = "https://epidom.fr";
+const BASE = "https://www.epidom.fr";
 const urlOf = (path: string, locale: Locale) => `${BASE}${getLocalizedPath(path, locale)}`;
 const isoShaped = (v: unknown) =>
   typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) && !Number.isNaN(Date.parse(v));

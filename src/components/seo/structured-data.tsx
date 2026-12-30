@@ -287,7 +287,7 @@ export function StorefrontStructuredData({
   /** "Rp 3.000 – Rp 25.000", from the menu's own prices. */
   priceRange?: string;
 }) {
-  const url = `https://epidom.fr/@${slug}`;
+  const url = `https://www.epidom.fr/@${slug}`;
   // A street or a city makes an address; a country alone is too often the
   // onboarding default to state as a fact.
   const postalAddress =
@@ -363,7 +363,7 @@ export function MenuStructuredData({
     "@context": "https://schema.org",
     "@type": "Menu",
     name: `${displayName} Menu`,
-    url: `https://epidom.fr/@${slug}/menu`,
+    url: `https://www.epidom.fr/@${slug}/menu`,
     hasMenuSection: categories
       .filter((cat) => cat.items.some((i) => i.isAvailable))
       .map((cat) => ({
@@ -421,7 +421,7 @@ export function BlogPostingStructuredData({
     publisher: {
       "@type": "Organization",
       name: "Epidom",
-      logo: { "@type": "ImageObject", url: "https://epidom.fr/images/icon-512.png" },
+      logo: { "@type": "ImageObject", url: "https://www.epidom.fr/images/icon-512.png" },
     },
   };
 
@@ -519,8 +519,8 @@ export function WebPageStructuredData({
           description,
           inLanguage,
           dateModified,
-          isPartOf: { "@type": "WebSite", name: "EPIDOM", url: "https://epidom.fr" },
-          publisher: { "@type": "Organization", name: "EPIDOM", url: "https://epidom.fr" },
+          isPartOf: { "@type": "WebSite", name: "EPIDOM", url: "https://www.epidom.fr" },
+          publisher: { "@type": "Organization", name: "EPIDOM", url: "https://www.epidom.fr" },
         }),
       }}
     />
@@ -588,9 +588,9 @@ export function ClaudeConnectorStructuredData({
           isAccessoryOrAddOnFor: {
             "@type": "SoftwareApplication",
             name: "EPIDOM",
-            url: "https://epidom.fr",
+            url: "https://www.epidom.fr",
           },
-          publisher: { "@type": "Organization", name: "EPIDOM", url: "https://epidom.fr" },
+          publisher: { "@type": "Organization", name: "EPIDOM", url: "https://www.epidom.fr" },
           featureList,
         }),
       }}

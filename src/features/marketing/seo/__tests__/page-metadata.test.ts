@@ -7,7 +7,7 @@ import { DEFAULT_LOCALE, LOCALES, getLocalizedPath } from "@/lib/i18n-routing";
 import { OG_LOCALE } from "@/lib/seo";
 import { PAGES, buildPageMetadata, pageMetadata, type MarketingMetaPage } from "../page-metadata";
 
-const SITE = "https://epidom.fr";
+const SITE = "https://www.epidom.fr";
 const KEYS = Object.keys(PAGES) as MarketingMetaPage[];
 
 /** Page file (under src/app/(marketing)/) that must export the metadata for each key. */

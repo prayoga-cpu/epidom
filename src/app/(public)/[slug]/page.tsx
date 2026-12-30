@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: storefront.description,
     tagline: storefront.tagline,
   };
-  const url = `https://epidom.fr/@${cleanSlug}`;
+  const url = `https://www.epidom.fr/@${cleanSlug}`;
   const title = storefrontTitle(facts, locale);
   const description = storefrontDescription(facts, locale);
   const image = storefront.heroImageUrl || storefront.logoUrl;

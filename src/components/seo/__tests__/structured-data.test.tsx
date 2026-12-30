@@ -39,7 +39,7 @@ describe("site-wide JSON-LD only states what the site can back up", () => {
   it("Organization keeps its real details", () => {
     const data = jsonLdOf(<OrganizationStructuredData locale="fr" />);
     expect(data["@type"]).toBe("Organization");
-    expect(data.url).toBe("https://epidom.fr");
+    expect(data.url).toBe("https://www.epidom.fr");
     expect(data.parentOrganization).toMatchObject({ name: "Prionation" });
   });
 });
@@ -108,15 +108,15 @@ describe("BreadcrumbList", () => {
     const data = jsonLdOf(
       <BreadcrumbStructuredData
         items={[
-          { name: "Accueil", url: "https://epidom.fr/" },
-          { name: "Blog", url: "https://epidom.fr/blog" },
+          { name: "Accueil", url: "https://www.epidom.fr/" },
+          { name: "Blog", url: "https://www.epidom.fr/blog" },
         ]}
       />
     );
     expect(data["@type"]).toBe("BreadcrumbList");
     expect(data.itemListElement).toEqual([
-      { "@type": "ListItem", position: 1, name: "Accueil", item: "https://epidom.fr/" },
-      { "@type": "ListItem", position: 2, name: "Blog", item: "https://epidom.fr/blog" },
+      { "@type": "ListItem", position: 1, name: "Accueil", item: "https://www.epidom.fr/" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.epidom.fr/blog" },
     ]);
   });
 });
@@ -143,7 +143,7 @@ describe("StorefrontStructuredData", () => {
       addressCountry: "Indonesia",
     });
     expect(data.priceRange).toBe("Rp 3.000 – Rp 25.000");
-    expect(data.hasMenu).toBe("https://epidom.fr/@ellens-bakery/menu");
+    expect(data.hasMenu).toBe("https://www.epidom.fr/@ellens-bakery/menu");
   });
 
   it("stays a plain FoodEstablishment without an address when the store has none", async () => {

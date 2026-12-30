@@ -13,17 +13,17 @@ describe("legal page metadata", () => {
       const en = buildLegalMetadata(page, "en");
       const th = buildLegalMetadata(page, "th");
 
-      expect(fr.alternates?.canonical).toBe(`https://epidom.fr/${page}`);
-      expect(id.alternates?.canonical).toBe(`https://epidom.fr/id/${page}`);
-      expect(en.alternates?.canonical).toBe(`https://epidom.fr/en/${page}`);
-      expect(th.alternates?.canonical).toBe(`https://epidom.fr/th/${page}`);
+      expect(fr.alternates?.canonical).toBe(`https://www.epidom.fr/${page}`);
+      expect(id.alternates?.canonical).toBe(`https://www.epidom.fr/id/${page}`);
+      expect(en.alternates?.canonical).toBe(`https://www.epidom.fr/en/${page}`);
+      expect(th.alternates?.canonical).toBe(`https://www.epidom.fr/th/${page}`);
 
       expect(id.alternates?.languages).toEqual({
-        fr: `https://epidom.fr/${page}`,
-        id: `https://epidom.fr/id/${page}`,
-        th: `https://epidom.fr/th/${page}`,
-        en: `https://epidom.fr/en/${page}`,
-        "x-default": `https://epidom.fr/${page}`,
+        fr: `https://www.epidom.fr/${page}`,
+        id: `https://www.epidom.fr/id/${page}`,
+        th: `https://www.epidom.fr/th/${page}`,
+        en: `https://www.epidom.fr/en/${page}`,
+        "x-default": `https://www.epidom.fr/${page}`,
       });
     }
   );
@@ -57,7 +57,7 @@ describe("legal page metadata", () => {
 
   it("reads the locale from the page's route segment", async () => {
     const meta = await legalMetadata("privacy")({ params: Promise.resolve({ locale: "id" }) });
-    expect(meta.alternates?.canonical).toBe("https://epidom.fr/id/privacy");
+    expect(meta.alternates?.canonical).toBe("https://www.epidom.fr/id/privacy");
   });
 
   it("keeps the site-wide share image", () => {

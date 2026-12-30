@@ -96,7 +96,7 @@ describe("the sales page files", () => {
   // noindex, see next.config.ts).
   it.each(EVERY_COPY)("%s (%s) names its three languages for search engines", (page, locale) => {
     const html = readFileSync(fileFor(page, locale), "utf8");
-    const origin = "https://epidom.fr";
+    const origin = "https://www.epidom.fr";
 
     expect(html).toContain(`<link rel="alternate" hreflang="fr" href="${origin}/${page}">`);
     expect(html).toContain(`<link rel="alternate" hreflang="en" href="${origin}/en/${page}">`);

@@ -27,7 +27,7 @@ import { sumupPosProComparison } from "../data/sumup-pos-pro";
 import { sundayComparison } from "../data/sunday";
 import { zeltyComparison } from "../data/zelty";
 
-const BASE = "https://epidom.fr";
+const BASE = "https://www.epidom.fr";
 const ALL: Locale[] = ["fr", "id", "en"];
 
 async function metadataFor(map: typeof sundayComparison, locale: string | null) {
@@ -176,7 +176,7 @@ describe("compare social card", () => {
     const { md } = await metadataFor(sundayComparison, "fr");
     const og = ogOf(md);
     expect(og.images?.length).toBeGreaterThan(0);
-    expect(og.images?.[0].url).toMatch(/^https:\/\/epidom\.fr\//);
+    expect(og.images?.[0].url).toMatch(/^https:\/\/www\.epidom\.fr\//);
 
     const tw = twitterOf(md);
     expect(tw.images?.length).toBeGreaterThan(0);

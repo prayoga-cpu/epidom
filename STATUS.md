@@ -1,5 +1,15 @@
 # STATUS.md
 
+## 3.57.1 — Public SEO URLs on the www host (2026-12-30)
+
+Every path on `https://epidom.fr` answers 308 to `https://www.epidom.fr`, but canonicals, hreflang, the sitemap, `robots.txt`, OG URLs and JSON-LD named the apex, so each page declared a redirect as its real address.
+
+- [x] **One origin**: `SITE_ORIGIN` in `src/lib/seo.ts` is `https://www.epidom.fr`; marketing pages, blog, landing, legal, store pages, sitemap, robots, structured data, `public/sales-pages/*.html` and `llms*.txt` follow it
+- [x] **Guard**: `src/lib/__tests__/site-origin.test.ts` fails when a public SEO file names the apex again
+- [x] **Left alone on purpose**: visible `epidom.fr/@name` copy and QR codes, auth trusted origins, cookies, e-mails, the desktop app, `app-url.ts`
+- [ ] **Owner**: in Search Console, use the domain property (or add `https://www.epidom.fr/`) and submit `https://www.epidom.fr/sitemap.xml`
+- [ ] **Owner to confirm**: `/@testaldi` ("aldi coffee") is public and in the sitemap; unpublish it if it is a test store
+
 ## 3.57.0 — Lighthouse round 2: fonts, header session, analytics on engagement (2026-12-08)
 
 Follow-up to 3.56.0, from its "levers" list. Each change was measured on a local production build (`npx next build` + `next start`) against main (8079ce32) built the same way, Lighthouse 13.7 mobile, runs alternating between the two builds so machine heat hits both alike (4 runs each per page).

@@ -7,7 +7,7 @@ import type { LandingGroup } from "./registry";
 import type { LandingPage } from "./types";
 import { ogImageUrl } from "@/features/marketing/seo/og-url";
 
-const SITE = "https://epidom.fr";
+const SITE = "https://www.epidom.fr";
 
 /** Absolute URL of a landing page in its own language. */
 export function landingUrl(slug: string, locale: Locale): string {

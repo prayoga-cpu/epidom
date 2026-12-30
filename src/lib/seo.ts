@@ -73,12 +73,12 @@ const defaultSEO: SEOConfig = {
     title: "Epidom — Storefront, Online Ordering & POS for F&B",
     description:
       "Public menu page, WhatsApp & online ordering, and POS cashier for cafés, restaurants, and warungs. Free storefront, forever.",
-    url: "https://epidom.fr",
+    url: "https://www.epidom.fr",
     siteName: "Epidom",
     images: [
       {
         // 1200x630 cut from the home page hero (public/images/screens/website-home.png).
-        url: "https://epidom.fr/images/og-image.png",
+        url: "https://www.epidom.fr/images/og-image.png",
         width: 1200,
         height: 630,
         alt: "Epidom — Realtime POS with transparent margin for cafés",
@@ -94,7 +94,7 @@ const defaultSEO: SEOConfig = {
     title: "Epidom — Storefront, Online Ordering & POS for F&B",
     description:
       "Public menu page, WhatsApp & online ordering, and POS cashier for F&B businesses. Free storefront, forever.",
-    images: ["https://epidom.fr/images/og-image.png"],
+    images: ["https://www.epidom.fr/images/og-image.png"],
   },
   robots: {
     index: true,
@@ -109,7 +109,12 @@ const defaultSEO: SEOConfig = {
   },
 };
 
-const SITE_ORIGIN = "https://epidom.fr";
+/**
+ * The one host public pages live on: the apex answers every path with a 308 to
+ * www, so canonicals, hreflang, the sitemap and JSON-LD must name www.
+ * src/lib/__tests__/site-origin.test.ts keeps every public SEO file on it.
+ */
+export const SITE_ORIGIN = "https://www.epidom.fr";
 
 /**
  * hreflang alternates for a marketing page, derived from its canonical URL
@@ -241,12 +246,12 @@ export function generateMetadata(config: Partial<SEOConfig> = {}): Metadata {
       address: false,
       telephone: false,
     },
-    metadataBase: new URL("https://epidom.fr"),
+    metadataBase: new URL(SITE_ORIGIN),
     alternates: {
       canonical: canonicalUrl,
       languages:
         seo.alternates?.languages ??
-        (canonicalUrl?.startsWith("https://epidom.fr")
+        (canonicalUrl?.startsWith(SITE_ORIGIN)
           ? buildHreflangAlternates(canonicalUrl)
           : undefined),
     },
@@ -421,7 +426,7 @@ export function generateStructuredData(
   type: "website" | "organization" | "product" | "service",
   data?: any
 ) {
-  const baseUrl = "https://epidom.fr";
+  const baseUrl = SITE_ORIGIN;
   const logo = `${baseUrl}/images/icon-512.png`;
   const image = `${baseUrl}/images/og-image.png`;
   // Kept in sync with SOCIAL in site-footer.tsx — Instagram is the only

@@ -6,7 +6,7 @@ import { DEFAULT_LOCALE, LOCALES, getLocalizedPath } from "@/lib/i18n-routing";
 
 export type LegalPage = "privacy" | "cookie-policy" | "gdpr" | "terms" | "refund-policy";
 
-const SITE = "https://epidom.fr";
+const SITE = "https://www.epidom.fr";
 
 const COPY: Record<LegalPage, Record<Locale, { title: string; description: string }>> = {
   privacy: {
