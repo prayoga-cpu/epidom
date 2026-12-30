@@ -11,6 +11,18 @@ import type { Locale } from "@/components/lang/i18n-provider";
  * the proxy, and the visitor's language never redirects it away.
  */
 export const LANDING_GROUPS = {
+  "best-pos": {
+    fr: "meilleur-logiciel-caisse-restaurant",
+    en: "best-pos-system-for-cafe",
+    id: "aplikasi-kasir-terbaik",
+    th: "best-pos-system-for-cafe-th",
+  },
+  "pos-price": {
+    fr: "prix-logiciel-caisse-restaurant",
+    en: "pos-system-cost",
+    id: "harga-aplikasi-kasir",
+    th: "pos-system-cost-th",
+  },
   "recipe-cost": {
     fr: "calcul-cout-de-revient",
     id: "kalkulator-hpp",
@@ -82,6 +94,24 @@ export const LANDING_GROUPS = {
     en: "drink-costing-template",
     id: "template-hpp-minuman",
     th: "drink-costing-template-th",
+  },
+  "opening-rules": {
+    fr: "autorisations-ouvrir-restaurant",
+    en: "licences-to-open-a-cafe-australia",
+    id: "izin-usaha-cafe",
+    th: "restaurant-licence-thailand-th",
+  },
+  "menu-template": {
+    fr: "modele-menu-restaurant-excel",
+    en: "restaurant-menu-template",
+    id: "template-menu-cafe",
+    th: "restaurant-menu-template-th",
+  },
+  "price-labels": {
+    fr: "etiquettes-prix-a-imprimer",
+    en: "printable-price-labels",
+    id: "label-harga-siap-cetak",
+    th: "printable-price-labels-th",
   },
   "qr-menu": {
     fr: "menu-qr-code-gratuit",
@@ -214,6 +244,26 @@ export const LANDING_LABELS: Record<string, string> = {
   "drink-costing-template": "Drink costing template",
   "template-hpp-minuman": "Template HPP minuman",
   "drink-costing-template-th": "ต้นทุนเครื่องดื่ม Excel",
+  "autorisations-ouvrir-restaurant": "Autorisations pour ouvrir un restaurant",
+  "licences-to-open-a-cafe-australia": "Licences to open a cafe (Australia)",
+  "izin-usaha-cafe": "Izin usaha cafe",
+  "restaurant-licence-thailand-th": "ใบอนุญาตเปิดร้านอาหาร",
+  "modele-menu-restaurant-excel": "Modèle de menu à imprimer",
+  "restaurant-menu-template": "Restaurant menu template",
+  "template-menu-cafe": "Template menu cafe",
+  "restaurant-menu-template-th": "เทมเพลตเมนูอาหาร",
+  "etiquettes-prix-a-imprimer": "Étiquettes de prix à imprimer",
+  "printable-price-labels": "Printable price labels",
+  "label-harga-siap-cetak": "Label harga siap cetak",
+  "printable-price-labels-th": "ป้ายราคาสินค้า",
+  "prix-logiciel-caisse-restaurant": "Prix d'un logiciel de caisse",
+  "pos-system-cost": "POS system cost",
+  "harga-aplikasi-kasir": "Harga aplikasi kasir",
+  "pos-system-cost-th": "ราคาระบบ POS",
+  "meilleur-logiciel-caisse-restaurant": "Choisir un logiciel de caisse",
+  "best-pos-system-for-cafe": "Best POS for a cafe",
+  "aplikasi-kasir-terbaik": "Aplikasi kasir terbaik",
+  "best-pos-system-for-cafe-th": "เลือกระบบ POS",
   "calcul-cout-de-revient": "Calcul du coût de revient",
   "calcul-commission-uber-eats": "Calcul des commissions Uber Eats",
   "menu-qr-code-gratuit": "Menu QR code gratuit",
@@ -271,6 +321,11 @@ const FEATURE_FOR: Partial<Record<LandingGroup, LandingGroup>> = {
   "recipe-costing-template": "stock-recipes",
   "stock-count": "stock-recipes",
   "allergen-chart": "qr-menu",
+  "opening-rules": "qr-menu",
+  "menu-template": "qr-menu",
+  "price-labels": "qr-menu",
+  "best-pos": "qr-menu",
+  "pos-price": "qr-menu",
   "staff-roster": "staff-scheduling",
   "opening-checklist": "receipt-printer",
   "profit-loss": "stock-recipes",
@@ -284,7 +339,7 @@ const FEATURE_FOR: Partial<Record<LandingGroup, LandingGroup>> = {
 export function relatedLandingLinks(
   group: LandingGroup,
   locale: Locale,
-  limit = 12
+  limit = 16
 ): Array<{ slug: string; label: string }> {
   const own = landingSlugIn(group, locale);
   const feature = FEATURE_FOR[group] && landingSlugIn(FEATURE_FOR[group], locale);

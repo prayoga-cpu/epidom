@@ -1,10 +1,11 @@
 import type { Locale } from "@/components/lang/i18n-provider";
 import type { CompetitorComparisonData } from "../types";
 
-// Facts verified against majoo.id (2026-08): 14-day free trial ("Coba
-// Gratis 14 Hari"), pricing not public (discount banner only, no numbers),
-// and a free storefront/omnichannel product. Do not add claims beyond
-// what's confirmed there.
+// Facts re-read 2026-12-30 on majoo.id only: 14-day free trial ("Coba Gratis
+// 14 Hari", home page); majoo.id/harga now publishes Starter Rp 249.000, Advance
+// Rp 499.000 and Prime Rp 999.000 per outlet per month, Prime+ on request, and
+// "Diskon hingga 50%". Before that (2026-08) no price was published. Do not add
+// claims beyond what's confirmed there.
 // Epidom column corrected 2026-10-14: only the storefront page is free; online
 // ordering is a POS-plan feature (14-day trial). No setup-time claims.
 export const majooComparison: Partial<Record<Locale, CompetitorComparisonData>> = {
@@ -12,15 +13,31 @@ export const majooComparison: Partial<Record<Locale, CompetitorComparisonData>> 
     slug: "majoo",
     eyebrow: "Epidom vs. Majoo",
     titleParts: ["Majoo: coba 14 hari.", "Epidom: gratis, nggak ada batas waktu."],
-    lede: "Majoo nawarin fitur lengkap buat berbagai jenis usaha, dengan uji coba gratis 14 hari. Bedanya sama Epidom: setelah 14 hari, kamu harus hubungi sales buat lanjut — harga Majoo nggak dipublikasikan di situs mereka. Epidom publish harga aslinya, dan tier gratis nggak pernah expired.",
+    lede: "Majoo nawarin fitur lengkap buat berbagai jenis usaha, dengan uji coba gratis 14 hari. Bedanya sama Epidom: setelah 14 hari, paket Majoo mulai dari Rp 249.000 per outlet per bulan. Di Epidom, halaman menu tetap gratis tanpa batas waktu, dan kasir mulai dari Rp 229.000 per bulan.",
     colCompetitor: "Majoo",
     rows: [
-      { feature: "Akses gratis", epidom: "Selamanya, tanpa batas waktu", competitor: "Uji coba 14 hari" },
-      { feature: "Transparansi harga", epidom: "Harga publik di halaman pricing", competitor: "Nggak dipublikasikan — harus hubungi sales" },
-      { feature: "Toko online / storefront", epidom: "Halaman toko gratis selamanya; pesan online di paket POS", competitor: "Ada (Toko Online / Omnichannel), bagian dari paket" },
-      { feature: "Setup awal", epidom: "Self-serve, tanpa perlu ngobrol sama sales", competitor: "Self-serve buat trial, lanjut butuh kontak sales" },
+      {
+        feature: "Akses gratis",
+        epidom: "Selamanya, tanpa batas waktu",
+        competitor: "Uji coba 14 hari",
+      },
+      {
+        feature: "Harga paket",
+        epidom: "POS Rp 229.000/bulan, Operations Rp 459.000/bulan",
+        competitor: "Starter Rp 249.000, Advance Rp 499.000, Prime Rp 999.000 per outlet/bulan",
+      },
+      {
+        feature: "Toko online / storefront",
+        epidom: "Halaman toko gratis selamanya; pesan online di paket POS",
+        competitor: "Ada (Toko Online / Omnichannel), bagian dari paket",
+      },
+      {
+        feature: "Setup awal",
+        epidom: "Self-serve, tanpa perlu ngobrol sama sales",
+        competitor: "Self-serve buat trial; paket bisa dipilih di situs mereka",
+      },
     ],
-    note: "Data Majoo diambil dari majoo.id per Agustus 2026. Majoo nggak mempublikasikan angka harga di halaman utama mereka — kalau kamu butuh perbandingan harga persis, hubungi sales Majoo langsung.",
+    note: "Data Majoo diambil dari majoo.id dan majoo.id/harga pada 30 Desember 2026. Situs mereka juga menampilkan promo, jadi harga yang dibayar bisa lebih rendah — cek langsung di sana.",
     faqEyebrow: "Pertanyaan",
     faqTitle: "Epidom vs Majoo",
     faqs: [
@@ -30,7 +47,7 @@ export const majooComparison: Partial<Record<Locale, CompetitorComparisonData>> 
       },
       {
         q: "Apa Majoo juga punya toko online?",
-        a: "Ya, lewat fitur Omnichannel/Toko Online mereka — tapi itu bagian dari paket berbayar, bagian dari paket berbayar. Di Epidom, halaman toko gratis, dan pesan online ada di paket POS (Rp 229.000/bulan, uji coba 14 hari).",
+        a: "Ya, lewat fitur Omnichannel/Toko Online mereka — tapi itu bagian dari paket berbayar. Di Epidom, halaman toko gratis, dan pesan online ada di paket POS (Rp 229.000/bulan, uji coba 14 hari).",
       },
     ],
     ctaTitle: "Nggak perlu nunggu 14 hari.",
@@ -40,15 +57,27 @@ export const majooComparison: Partial<Record<Locale, CompetitorComparisonData>> 
     slug: "majoo",
     eyebrow: "Epidom vs. Majoo",
     titleParts: ["Majoo: a 14-day trial.", "Epidom: free, no time limit."],
-    lede: "Majoo offers a full feature set for various business types, with a 14-day free trial. The difference from Epidom: after 14 days you need to contact sales to continue — Majoo doesn't publish pricing on their site. Epidom publishes real prices, and the free tier never expires.",
+    lede: "Majoo offers a full feature set for various business types, with a 14-day free trial. The difference from Epidom: after 14 days, Majoo's plans start at Rp 249,000 per outlet per month. At Epidom the menu page stays free with no time limit, and the till starts at Rp 229,000 a month.",
     colCompetitor: "Majoo",
     rows: [
       { feature: "Free access", epidom: "Forever, no time limit", competitor: "14-day trial" },
-      { feature: "Pricing transparency", epidom: "Public pricing page", competitor: "Not published — contact sales required" },
-      { feature: "Online storefront", epidom: "Storefront page free forever; online ordering on the POS plan", competitor: "Available (Toko Online / Omnichannel), part of a paid plan" },
-      { feature: "Initial setup", epidom: "Self-serve, no sales call needed", competitor: "Self-serve trial, continuing requires contacting sales" },
+      {
+        feature: "Plan prices",
+        epidom: "POS Rp 229,000/month, Operations Rp 459,000/month",
+        competitor: "Starter Rp 249,000, Advance Rp 499,000, Prime Rp 999,000 per outlet/month",
+      },
+      {
+        feature: "Online storefront",
+        epidom: "Storefront page free forever; online ordering on the POS plan",
+        competitor: "Available (Toko Online / Omnichannel), part of a paid plan",
+      },
+      {
+        feature: "Initial setup",
+        epidom: "Self-serve, no sales call needed",
+        competitor: "Self-serve trial; plans can be chosen on their site",
+      },
     ],
-    note: "Majoo facts sourced from majoo.id as of August 2026. Majoo doesn't publish pricing figures on their main pages — contact their sales team directly for an exact price comparison.",
+    note: "Majoo facts read on majoo.id and majoo.id/harga on December 30, 2026. Their site also shows discounts, so the price you pay may be lower — check there.",
     faqEyebrow: "Questions",
     faqTitle: "Epidom vs Majoo",
     faqs: [
@@ -58,7 +87,7 @@ export const majooComparison: Partial<Record<Locale, CompetitorComparisonData>> 
       },
       {
         q: "Does Majoo also have an online storefront?",
-        a: "Yes, through their Omnichannel/Toko Online feature — but it's part of a paid plan, part of a paid plan. At Epidom the storefront page is free, and online ordering is on the POS plan (Rp 229,000/month, 14-day trial).",
+        a: "Yes, through their Omnichannel/Toko Online feature — but it's part of a paid plan. At Epidom the storefront page is free, and online ordering is on the POS plan (Rp 229,000/month, 14-day trial).",
       },
     ],
     ctaTitle: "No need to wait 14 days.",
@@ -68,15 +97,27 @@ export const majooComparison: Partial<Record<Locale, CompetitorComparisonData>> 
     slug: "majoo",
     eyebrow: "Epidom เทียบกับ Majoo",
     titleParts: ["Majoo: ทดลองใช้ 14 วัน", "Epidom: ฟรี ไม่จำกัดเวลา"],
-    lede: "Majoo มีชุดฟีเจอร์ครบถ้วนสำหรับธุรกิจหลายประเภท พร้อมทดลองใช้ฟรี 14 วัน ความต่างจาก Epidom คือ หลัง 14 วันคุณต้องติดต่อฝ่ายขายเพื่อใช้งานต่อ เพราะ Majoo ไม่เผยแพร่ราคาบนเว็บไซต์ ส่วน Epidom เผยแพร่ราคาจริง และแพ็กเกจฟรีไม่มีวันหมดอายุ",
+    lede: "Majoo มีชุดฟีเจอร์ครบถ้วนสำหรับธุรกิจหลายประเภท พร้อมทดลองใช้ฟรี 14 วัน ความต่างจาก Epidom คือ หลัง 14 วัน แพ็กเกจของ Majoo เริ่มต้นที่ Rp 249,000 ต่อสาขาต่อเดือน ส่วน Epidom หน้าเมนูใช้ฟรีไม่จำกัดเวลา และระบบแคชเชียร์เริ่มต้นที่ Rp 229,000 ต่อเดือน",
     colCompetitor: "Majoo",
     rows: [
       { feature: "การใช้งานฟรี", epidom: "ตลอดไป ไม่จำกัดเวลา", competitor: "ทดลองใช้ 14 วัน" },
-      { feature: "ความโปร่งใสด้านราคา", epidom: "มีหน้าราคาที่เปิดเผยต่อสาธารณะ", competitor: "ไม่เผยแพร่ ต้องติดต่อฝ่ายขาย" },
-      { feature: "หน้าร้านออนไลน์", epidom: "หน้าร้านออนไลน์ฟรีตลอดไป การสั่งออนไลน์อยู่ในแพ็กเกจ POS", competitor: "มี (Toko Online / Omnichannel) เป็นส่วนหนึ่งของแพ็กเกจแบบชำระเงิน" },
-      { feature: "การตั้งค่าเริ่มต้น", epidom: "ตั้งค่าเองได้ ไม่ต้องคุยกับฝ่ายขาย", competitor: "ทดลองใช้แบบตั้งค่าเองได้ แต่ถ้าจะใช้ต่อต้องติดต่อฝ่ายขาย" },
+      {
+        feature: "ราคาแพ็กเกจ",
+        epidom: "POS Rp 229,000/เดือน Operations Rp 459,000/เดือน",
+        competitor: "Starter Rp 249,000 Advance Rp 499,000 Prime Rp 999,000 ต่อสาขา/เดือน",
+      },
+      {
+        feature: "หน้าร้านออนไลน์",
+        epidom: "หน้าร้านออนไลน์ฟรีตลอดไป การสั่งออนไลน์อยู่ในแพ็กเกจ POS",
+        competitor: "มี (Toko Online / Omnichannel) เป็นส่วนหนึ่งของแพ็กเกจแบบชำระเงิน",
+      },
+      {
+        feature: "การตั้งค่าเริ่มต้น",
+        epidom: "ตั้งค่าเองได้ ไม่ต้องคุยกับฝ่ายขาย",
+        competitor: "ทดลองใช้แบบตั้งค่าเองได้ และเลือกแพ็กเกจบนเว็บไซต์ได้",
+      },
     ],
-    note: "ข้อมูลของ Majoo มาจาก majoo.id ณ เดือนสิงหาคม 2026 Majoo ไม่เผยแพร่ตัวเลขราคาบนหน้าหลักของเขา หากต้องการเปรียบเทียบราคาที่แน่นอน โปรดติดต่อฝ่ายขายของ Majoo โดยตรง",
+    note: "ข้อมูลของ Majoo มาจาก majoo.id และ majoo.id/harga เมื่อวันที่ 30 ธันวาคม 2026 เว็บไซต์ของเขามีส่วนลดด้วย ราคาที่จ่ายจริงจึงอาจต่ำกว่านี้ โปรดตรวจสอบที่นั่น",
     faqEyebrow: "คำถาม",
     faqTitle: "Epidom เทียบกับ Majoo",
     faqs: [

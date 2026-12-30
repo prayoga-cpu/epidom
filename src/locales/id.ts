@@ -10868,6 +10868,7 @@ lifetime: "Akses seumur hidup",
       note: "Gratis, tanpa akun dan tanpa email. Bisa dibuka di Excel, Google Sheets, dan LibreOffice.",
       preview: "Pratinjau:",
       sheets: "Sheet di dalam file:",
+      picture: "Gambar lembar:",
     },
     recipeCost: {
       ingredients: "Bahan",

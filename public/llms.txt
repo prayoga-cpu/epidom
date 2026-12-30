@@ -56,6 +56,17 @@ Independent café, restaurant, bakery, coffee shop, warung (small Indonesian foo
 - [Opening and closing checklist](https://www.epidom.fr/en/restaurant-opening-closing-checklist): 28 tasks, a till count, and a PDF to print
 - [Restaurant profit and loss template](https://www.epidom.fr/en/restaurant-profit-and-loss-template): twelve months, prime cost and a dashboard
 - [Drink and cocktail costing template](https://www.epidom.fr/en/drink-costing-template): cost per drink, pour cost, glasses per bottle
+- [Licences to open a cafe in Australia](https://www.epidom.fr/en/licences-to-open-a-cafe-australia): the permits, in order, and a tracker that works out each deadline
+- [Restaurant menu template](https://www.epidom.fr/en/restaurant-menu-template): a dish list that lays itself out on one A4 page
+- [Printable price labels](https://www.epidom.fr/en/printable-price-labels): 24 labels to a page with price per kilo, and a PDF to print
+
+## Buying guides (prices read on vendors' own sites, 30 December 2026)
+
+- [POS system cost for a cafe or restaurant](https://www.epidom.fr/en/pos-system-cost): Square, Loyverse and Epidom prices, card fees, hardware and the bill for a year
+- [Best POS system for a cafe: how to choose](https://www.epidom.fr/en/best-pos-system-for-cafe): which system fits which situation, written by Epidom and saying so
+- [Prix d'un logiciel de caisse restaurant](https://www.epidom.fr/prix-logiciel-caisse-restaurant) and [quel logiciel choisir](https://www.epidom.fr/meilleur-logiciel-caisse-restaurant) (French)
+- [Harga aplikasi kasir](https://www.epidom.fr/id/harga-aplikasi-kasir) and [aplikasi kasir terbaik](https://www.epidom.fr/id/aplikasi-kasir-terbaik) (Indonesian)
+- [ราคาระบบ POS](https://www.epidom.fr/th/pos-system-cost-th) and [เลือกระบบ POS](https://www.epidom.fr/th/best-pos-system-for-cafe-th) (Thai)
 - In French: https://www.epidom.fr/business-plan-restaurant-excel, https://www.epidom.fr/fiche-technique-cuisine-excel, https://www.epidom.fr/releve-temperature-frigo, https://www.epidom.fr/plan-de-nettoyage-cuisine, https://www.epidom.fr/inventaire-restaurant-excel, https://www.epidom.fr/tableau-allergenes-restaurant, https://www.epidom.fr/planning-restaurant-excel, https://www.epidom.fr/check-list-ouverture-fermeture-restaurant, https://www.epidom.fr/tableau-de-bord-restaurant-excel, https://www.epidom.fr/fiche-technique-cocktail-excel
 - In Indonesian: https://www.epidom.fr/id/modal-buka-cafe, https://www.epidom.fr/id/template-hpp-excel, https://www.epidom.fr/id/form-suhu-kulkas, https://www.epidom.fr/id/jadwal-kebersihan-dapur, https://www.epidom.fr/id/template-stock-opname-cafe, https://www.epidom.fr/id/daftar-alergen-menu, https://www.epidom.fr/id/template-jadwal-shift-excel, https://www.epidom.fr/id/sop-buka-tutup-cafe, https://www.epidom.fr/id/laporan-keuangan-cafe-excel, https://www.epidom.fr/id/template-hpp-minuman
 

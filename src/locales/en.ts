@@ -10829,6 +10829,7 @@ lifetime: "Lifetime access",
       note: "Free, with no account and no email. Opens in Excel, Google Sheets and LibreOffice.",
       preview: "Preview:",
       sheets: "Sheets in the file:",
+      picture: "Picture of the sheet:",
     },
     recipeCost: {
       ingredients: "Ingredients",

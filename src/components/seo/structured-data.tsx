@@ -329,10 +329,7 @@ export function StorefrontStructuredData({
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
   );
 }
 
@@ -385,10 +382,7 @@ export function MenuStructuredData({
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
   );
 }
 
@@ -426,10 +420,7 @@ export function BlogPostingStructuredData({
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
   );
 }
 
@@ -499,12 +490,14 @@ export function WebPageStructuredData({
   description,
   inLanguage,
   dateModified,
+  images = [],
 }: {
   url: string;
   name: string;
   description: string;
   inLanguage: string;
   dateModified: string;
+  images?: string[];
 }) {
   return (
     <script
@@ -519,6 +512,7 @@ export function WebPageStructuredData({
           description,
           inLanguage,
           dateModified,
+          ...(images.length > 0 && { image: images }),
           isPartOf: { "@type": "WebSite", name: "EPIDOM", url: "https://www.epidom.fr" },
           publisher: { "@type": "Organization", name: "EPIDOM", url: "https://www.epidom.fr" },
         }),

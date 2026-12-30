@@ -1,0 +1,626 @@
+{
+  "fiche-technique-cuisine-excel": [
+    {
+      "src": "/template-images/fiche-technique-cuisine-excel-1.webp",
+      "sheet": "Fiche 1",
+      "height": 621
+    },
+    {
+      "src": "/template-images/fiche-technique-cuisine-excel-2.webp",
+      "sheet": "Ingrédients",
+      "height": 417
+    }
+  ],
+  "releve-temperature-frigo": [
+    {
+      "src": "/template-images/releve-temperature-frigo-1.webp",
+      "sheet": "Janvier",
+      "height": 675
+    },
+    {
+      "src": "/template-images/releve-temperature-frigo-2.webp",
+      "sheet": "Appareils",
+      "height": 416
+    }
+  ],
+  "plan-de-nettoyage-cuisine": [
+    {
+      "src": "/template-images/plan-de-nettoyage-cuisine-1.webp",
+      "sheet": "Plan",
+      "height": 675
+    },
+    {
+      "src": "/template-images/plan-de-nettoyage-cuisine-2.webp",
+      "sheet": "Semaine 1",
+      "height": 675
+    }
+  ],
+  "inventaire-restaurant-excel": [
+    {
+      "src": "/template-images/inventaire-restaurant-excel-1.webp",
+      "sheet": "Inventaire",
+      "height": 355
+    },
+    {
+      "src": "/template-images/inventaire-restaurant-excel-2.webp",
+      "sheet": "Synthèse",
+      "height": 675
+    }
+  ],
+  "business-plan-restaurant-excel": [
+    {
+      "src": "/template-images/business-plan-restaurant-excel-1.webp",
+      "sheet": "Budget",
+      "height": 625
+    },
+    {
+      "src": "/template-images/business-plan-restaurant-excel-2.webp",
+      "sheet": "Prévisionnel",
+      "height": 432
+    }
+  ],
+  "tableau-allergenes-restaurant": [
+    {
+      "src": "/template-images/tableau-allergenes-restaurant-1.webp",
+      "sheet": "Tableau",
+      "height": 287
+    },
+    {
+      "src": "/template-images/tableau-allergenes-restaurant-2.webp",
+      "sheet": "Plats",
+      "height": 287
+    }
+  ],
+  "planning-restaurant-excel": [
+    {
+      "src": "/template-images/planning-restaurant-excel-1.webp",
+      "sheet": "Semaine 1",
+      "height": 675
+    },
+    {
+      "src": "/template-images/planning-restaurant-excel-2.webp",
+      "sheet": "Équipe",
+      "height": 423
+    }
+  ],
+  "check-list-ouverture-fermeture-restaurant": [
+    {
+      "src": "/template-images/check-list-ouverture-fermeture-restaurant-1.webp",
+      "sheet": "Ouverture",
+      "height": 675
+    },
+    {
+      "src": "/template-images/check-list-ouverture-fermeture-restaurant-2.webp",
+      "sheet": "Caisse",
+      "height": 381
+    }
+  ],
+  "tableau-de-bord-restaurant-excel": [
+    {
+      "src": "/template-images/tableau-de-bord-restaurant-excel-1.webp",
+      "sheet": "Tableau de bord",
+      "height": 435
+    },
+    {
+      "src": "/template-images/tableau-de-bord-restaurant-excel-2.webp",
+      "sheet": "Mois par mois",
+      "height": 675
+    }
+  ],
+  "fiche-technique-cocktail-excel": [
+    {
+      "src": "/template-images/fiche-technique-cocktail-excel-1.webp",
+      "sheet": "Boissons",
+      "height": 318
+    },
+    {
+      "src": "/template-images/fiche-technique-cocktail-excel-2.webp",
+      "sheet": "Produits",
+      "height": 520
+    }
+  ],
+  "autorisations-ouvrir-restaurant": [
+    {
+      "src": "/template-images/autorisations-ouvrir-restaurant-1.webp",
+      "sheet": "Démarches",
+      "height": 527
+    },
+    {
+      "src": "/template-images/autorisations-ouvrir-restaurant-2.webp",
+      "sheet": "Renouvellements",
+      "height": 284
+    }
+  ],
+  "modele-menu-restaurant-excel": [
+    {
+      "src": "/template-images/modele-menu-restaurant-excel-1.webp",
+      "sheet": "Menu à imprimer",
+      "height": 481
+    },
+    {
+      "src": "/template-images/modele-menu-restaurant-excel-2.webp",
+      "sheet": "Plats",
+      "height": 675
+    }
+  ],
+  "etiquettes-prix-a-imprimer": [
+    {
+      "src": "/template-images/etiquettes-prix-a-imprimer-1.webp",
+      "sheet": "Étiquettes",
+      "height": 441
+    },
+    {
+      "src": "/template-images/etiquettes-prix-a-imprimer-2.webp",
+      "sheet": "Produits",
+      "height": 403
+    }
+  ],
+  "recipe-costing-template": [
+    {
+      "src": "/template-images/recipe-costing-template-1.webp",
+      "sheet": "Recipe 1",
+      "height": 586
+    },
+    {
+      "src": "/template-images/recipe-costing-template-2.webp",
+      "sheet": "Ingredients",
+      "height": 417
+    }
+  ],
+  "temperature-log-sheet": [
+    {
+      "src": "/template-images/temperature-log-sheet-1.webp",
+      "sheet": "January",
+      "height": 675
+    },
+    {
+      "src": "/template-images/temperature-log-sheet-2.webp",
+      "sheet": "Equipment",
+      "height": 416
+    }
+  ],
+  "kitchen-cleaning-schedule": [
+    {
+      "src": "/template-images/kitchen-cleaning-schedule-1.webp",
+      "sheet": "Plan",
+      "height": 675
+    },
+    {
+      "src": "/template-images/kitchen-cleaning-schedule-2.webp",
+      "sheet": "Week 1",
+      "height": 675
+    }
+  ],
+  "restaurant-inventory-template": [
+    {
+      "src": "/template-images/restaurant-inventory-template-1.webp",
+      "sheet": "Stock count",
+      "height": 355
+    },
+    {
+      "src": "/template-images/restaurant-inventory-template-2.webp",
+      "sheet": "Summary",
+      "height": 661
+    }
+  ],
+  "cafe-start-up-costs": [
+    {
+      "src": "/template-images/cafe-start-up-costs-1.webp",
+      "sheet": "Start-up costs",
+      "height": 625
+    },
+    {
+      "src": "/template-images/cafe-start-up-costs-2.webp",
+      "sheet": "Forecast",
+      "height": 432
+    }
+  ],
+  "allergen-matrix-template": [
+    {
+      "src": "/template-images/allergen-matrix-template-1.webp",
+      "sheet": "Chart",
+      "height": 320
+    },
+    {
+      "src": "/template-images/allergen-matrix-template-2.webp",
+      "sheet": "Dishes",
+      "height": 272
+    }
+  ],
+  "restaurant-roster-template": [
+    {
+      "src": "/template-images/restaurant-roster-template-1.webp",
+      "sheet": "Week 1",
+      "height": 675
+    },
+    {
+      "src": "/template-images/restaurant-roster-template-2.webp",
+      "sheet": "Team",
+      "height": 423
+    }
+  ],
+  "restaurant-opening-closing-checklist": [
+    {
+      "src": "/template-images/restaurant-opening-closing-checklist-1.webp",
+      "sheet": "Opening",
+      "height": 675
+    },
+    {
+      "src": "/template-images/restaurant-opening-closing-checklist-2.webp",
+      "sheet": "Till count",
+      "height": 381
+    }
+  ],
+  "restaurant-profit-and-loss-template": [
+    {
+      "src": "/template-images/restaurant-profit-and-loss-template-1.webp",
+      "sheet": "Dashboard",
+      "height": 435
+    },
+    {
+      "src": "/template-images/restaurant-profit-and-loss-template-2.webp",
+      "sheet": "Month by month",
+      "height": 675
+    }
+  ],
+  "drink-costing-template": [
+    {
+      "src": "/template-images/drink-costing-template-1.webp",
+      "sheet": "Drinks",
+      "height": 304
+    },
+    {
+      "src": "/template-images/drink-costing-template-2.webp",
+      "sheet": "Products",
+      "height": 467
+    }
+  ],
+  "licences-to-open-a-cafe-australia": [
+    {
+      "src": "/template-images/licences-to-open-a-cafe-australia-1.webp",
+      "sheet": "Steps",
+      "height": 498
+    },
+    {
+      "src": "/template-images/licences-to-open-a-cafe-australia-2.webp",
+      "sheet": "Renewals",
+      "height": 300
+    }
+  ],
+  "restaurant-menu-template": [
+    {
+      "src": "/template-images/restaurant-menu-template-1.webp",
+      "sheet": "Menu to print",
+      "height": 481
+    },
+    {
+      "src": "/template-images/restaurant-menu-template-2.webp",
+      "sheet": "Dishes",
+      "height": 675
+    }
+  ],
+  "printable-price-labels": [
+    {
+      "src": "/template-images/printable-price-labels-1.webp",
+      "sheet": "Labels",
+      "height": 441
+    },
+    {
+      "src": "/template-images/printable-price-labels-2.webp",
+      "sheet": "Products",
+      "height": 403
+    }
+  ],
+  "template-hpp-excel": [
+    {
+      "src": "/template-images/template-hpp-excel-1.webp",
+      "sheet": "Resep 1",
+      "height": 586
+    },
+    {
+      "src": "/template-images/template-hpp-excel-2.webp",
+      "sheet": "Bahan",
+      "height": 388
+    }
+  ],
+  "form-suhu-kulkas": [
+    {
+      "src": "/template-images/form-suhu-kulkas-1.webp",
+      "sheet": "Januari",
+      "height": 675
+    },
+    {
+      "src": "/template-images/form-suhu-kulkas-2.webp",
+      "sheet": "Alat",
+      "height": 395
+    }
+  ],
+  "jadwal-kebersihan-dapur": [
+    {
+      "src": "/template-images/jadwal-kebersihan-dapur-1.webp",
+      "sheet": "Jadwal",
+      "height": 675
+    },
+    {
+      "src": "/template-images/jadwal-kebersihan-dapur-2.webp",
+      "sheet": "Minggu 1",
+      "height": 675
+    }
+  ],
+  "template-stock-opname-cafe": [
+    {
+      "src": "/template-images/template-stock-opname-cafe-1.webp",
+      "sheet": "Stock opname",
+      "height": 355
+    },
+    {
+      "src": "/template-images/template-stock-opname-cafe-2.webp",
+      "sheet": "Ringkasan",
+      "height": 661
+    }
+  ],
+  "modal-buka-cafe": [
+    {
+      "src": "/template-images/modal-buka-cafe-1.webp",
+      "sheet": "Modal awal",
+      "height": 641
+    },
+    {
+      "src": "/template-images/modal-buka-cafe-2.webp",
+      "sheet": "Proyeksi",
+      "height": 432
+    }
+  ],
+  "daftar-alergen-menu": [
+    {
+      "src": "/template-images/daftar-alergen-menu-1.webp",
+      "sheet": "Tabel",
+      "height": 287
+    },
+    {
+      "src": "/template-images/daftar-alergen-menu-2.webp",
+      "sheet": "Menu",
+      "height": 272
+    }
+  ],
+  "template-jadwal-shift-excel": [
+    {
+      "src": "/template-images/template-jadwal-shift-excel-1.webp",
+      "sheet": "Minggu 1",
+      "height": 675
+    },
+    {
+      "src": "/template-images/template-jadwal-shift-excel-2.webp",
+      "sheet": "Tim",
+      "height": 423
+    }
+  ],
+  "sop-buka-tutup-cafe": [
+    {
+      "src": "/template-images/sop-buka-tutup-cafe-1.webp",
+      "sheet": "Buka",
+      "height": 675
+    },
+    {
+      "src": "/template-images/sop-buka-tutup-cafe-2.webp",
+      "sheet": "Kas",
+      "height": 381
+    }
+  ],
+  "laporan-keuangan-cafe-excel": [
+    {
+      "src": "/template-images/laporan-keuangan-cafe-excel-1.webp",
+      "sheet": "Dashboard",
+      "height": 455
+    },
+    {
+      "src": "/template-images/laporan-keuangan-cafe-excel-2.webp",
+      "sheet": "Per bulan",
+      "height": 675
+    }
+  ],
+  "template-hpp-minuman": [
+    {
+      "src": "/template-images/template-hpp-minuman-1.webp",
+      "sheet": "Minuman",
+      "height": 287
+    },
+    {
+      "src": "/template-images/template-hpp-minuman-2.webp",
+      "sheet": "Bahan",
+      "height": 467
+    }
+  ],
+  "izin-usaha-cafe": [
+    {
+      "src": "/template-images/izin-usaha-cafe-1.webp",
+      "sheet": "Langkah",
+      "height": 461
+    },
+    {
+      "src": "/template-images/izin-usaha-cafe-2.webp",
+      "sheet": "Perpanjangan",
+      "height": 284
+    }
+  ],
+  "template-menu-cafe": [
+    {
+      "src": "/template-images/template-menu-cafe-1.webp",
+      "sheet": "Menu siap cetak",
+      "height": 481
+    },
+    {
+      "src": "/template-images/template-menu-cafe-2.webp",
+      "sheet": "Daftar menu",
+      "height": 675
+    }
+  ],
+  "label-harga-siap-cetak": [
+    {
+      "src": "/template-images/label-harga-siap-cetak-1.webp",
+      "sheet": "Label",
+      "height": 441
+    },
+    {
+      "src": "/template-images/label-harga-siap-cetak-2.webp",
+      "sheet": "Produk",
+      "height": 403
+    }
+  ],
+  "recipe-costing-template-th": [
+    {
+      "src": "/template-images/recipe-costing-template-th-1.webp",
+      "sheet": "สูตร 1",
+      "height": 586
+    },
+    {
+      "src": "/template-images/recipe-costing-template-th-2.webp",
+      "sheet": "วัตถุดิบ",
+      "height": 428
+    }
+  ],
+  "temperature-log-sheet-th": [
+    {
+      "src": "/template-images/temperature-log-sheet-th-1.webp",
+      "sheet": "มกราคม",
+      "height": 675
+    },
+    {
+      "src": "/template-images/temperature-log-sheet-th-2.webp",
+      "sheet": "อุปกรณ์",
+      "height": 395
+    }
+  ],
+  "kitchen-cleaning-schedule-th": [
+    {
+      "src": "/template-images/kitchen-cleaning-schedule-th-1.webp",
+      "sheet": "แผน",
+      "height": 675
+    },
+    {
+      "src": "/template-images/kitchen-cleaning-schedule-th-2.webp",
+      "sheet": "สัปดาห์ 1",
+      "height": 675
+    }
+  ],
+  "restaurant-inventory-template-th": [
+    {
+      "src": "/template-images/restaurant-inventory-template-th-1.webp",
+      "sheet": "นับสต็อก",
+      "height": 341
+    },
+    {
+      "src": "/template-images/restaurant-inventory-template-th-2.webp",
+      "sheet": "สรุป",
+      "height": 661
+    }
+  ],
+  "cafe-start-up-costs-th": [
+    {
+      "src": "/template-images/cafe-start-up-costs-th-1.webp",
+      "sheet": "เงินลงทุน",
+      "height": 625
+    },
+    {
+      "src": "/template-images/cafe-start-up-costs-th-2.webp",
+      "sheet": "ประมาณการ",
+      "height": 432
+    }
+  ],
+  "allergen-matrix-template-th": [
+    {
+      "src": "/template-images/allergen-matrix-template-th-1.webp",
+      "sheet": "ตาราง",
+      "height": 287
+    },
+    {
+      "src": "/template-images/allergen-matrix-template-th-2.webp",
+      "sheet": "เมนู",
+      "height": 272
+    }
+  ],
+  "restaurant-roster-template-th": [
+    {
+      "src": "/template-images/restaurant-roster-template-th-1.webp",
+      "sheet": "สัปดาห์ 1",
+      "height": 675
+    },
+    {
+      "src": "/template-images/restaurant-roster-template-th-2.webp",
+      "sheet": "ทีม",
+      "height": 423
+    }
+  ],
+  "opening-closing-checklist-th": [
+    {
+      "src": "/template-images/opening-closing-checklist-th-1.webp",
+      "sheet": "เปิดร้าน",
+      "height": 675
+    },
+    {
+      "src": "/template-images/opening-closing-checklist-th-2.webp",
+      "sheet": "เงินสด",
+      "height": 381
+    }
+  ],
+  "restaurant-profit-and-loss-template-th": [
+    {
+      "src": "/template-images/restaurant-profit-and-loss-template-th-1.webp",
+      "sheet": "แดชบอร์ด",
+      "height": 435
+    },
+    {
+      "src": "/template-images/restaurant-profit-and-loss-template-th-2.webp",
+      "sheet": "รายเดือน",
+      "height": 675
+    }
+  ],
+  "drink-costing-template-th": [
+    {
+      "src": "/template-images/drink-costing-template-th-1.webp",
+      "sheet": "เครื่องดื่ม",
+      "height": 287
+    },
+    {
+      "src": "/template-images/drink-costing-template-th-2.webp",
+      "sheet": "วัตถุดิบ",
+      "height": 467
+    }
+  ],
+  "restaurant-licence-thailand-th": [
+    {
+      "src": "/template-images/restaurant-licence-thailand-th-1.webp",
+      "sheet": "ขั้นตอน",
+      "height": 446
+    },
+    {
+      "src": "/template-images/restaurant-licence-thailand-th-2.webp",
+      "sheet": "การต่ออายุ",
+      "height": 284
+    }
+  ],
+  "restaurant-menu-template-th": [
+    {
+      "src": "/template-images/restaurant-menu-template-th-1.webp",
+      "sheet": "เมนูสำหรับพิมพ์",
+      "height": 481
+    },
+    {
+      "src": "/template-images/restaurant-menu-template-th-2.webp",
+      "sheet": "รายการอาหาร",
+      "height": 675
+    }
+  ],
+  "printable-price-labels-th": [
+    {
+      "src": "/template-images/printable-price-labels-th-1.webp",
+      "sheet": "ป้ายราคา",
+      "height": 441
+    },
+    {
+      "src": "/template-images/printable-price-labels-th-2.webp",
+      "sheet": "สินค้า",
+      "height": 403
+    }
+  ]
+}

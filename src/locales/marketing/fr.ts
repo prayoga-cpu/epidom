@@ -1458,6 +1458,7 @@ export const frMarketing = {
       note: "Gratuit, sans compte et sans e-mail. S'ouvre dans Excel, Google Sheets et LibreOffice.",
       preview: "Aperçu :",
       sheets: "Feuilles du fichier :",
+      picture: "Image de la feuille\u00a0:",
     },
     recipeCost: {
       ingredients: "Ingrédients",

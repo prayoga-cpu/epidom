@@ -7,7 +7,7 @@ import { MarginCalculatorSection } from "@/features/marketing/home/components/ma
 import { usePosTrialHref } from "@/features/marketing/home/lib/use-pos-trial-href";
 import { trackEvent } from "@/lib/analytics";
 import { getLocalizedPath } from "@/lib/i18n-routing";
-import type { LandingBlock, LandingCta, LandingPage } from "../types";
+import type { LandingBlock, LandingCta, LandingPage, TemplatePicture } from "../types";
 import { RecipeCostCalculator } from "./recipe-cost-calculator";
 import { TemplateDownload } from "./template-download";
 
@@ -133,6 +133,77 @@ function Block({ block, page }: { block: LandingBlock; page: LandingPage }) {
           {block.text}
         </p>
       );
+    case "table":
+      return (
+        <figure className="m-0 overflow-hidden rounded-xl border border-white/12">
+          <figcaption
+            className="px-3 py-2.5 text-xs sm:text-sm"
+            style={{ color: "rgba(251,249,228,0.72)", background: "rgba(255,255,255,0.04)" }}
+          >
+            {block.caption}
+          </figcaption>
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={block.caption}>
+            <table className="w-full min-w-[560px] border-collapse text-left text-[13px] leading-normal sm:text-sm">
+              <thead>
+                <tr>
+                  {block.head.map((label) => (
+                    <th
+                      key={label}
+                      scope="col"
+                      className="px-3 py-2 align-bottom font-semibold"
+                      style={{ color: "var(--epi-gold-300)" }}
+                    >
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr key={row[0]} className="border-t border-white/8">
+                    {row.map((value, j) =>
+                      j === 0 ? (
+                        <th
+                          key={j}
+                          scope="row"
+                          className="px-3 py-2.5 align-top font-semibold"
+                          style={{ color: "var(--epi-cream-50)" }}
+                        >
+                          {value}
+                        </th>
+                      ) : (
+                        <td
+                          key={j}
+                          className="px-3 py-2.5 align-top"
+                          style={{ color: "rgba(251,249,228,0.82)" }}
+                        >
+                          {value}
+                        </td>
+                      )
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      );
+    case "links":
+      return (
+        <ul className="m-0 grid list-none gap-x-6 gap-y-1 p-0 sm:grid-cols-2">
+          {block.items.map((item) => (
+            <li key={item.path}>
+              <Link
+                href={getLocalizedPath(item.path, page.locale)}
+                className="inline-flex min-h-9 items-center underline underline-offset-4"
+                style={{ color: "var(--epi-gold-300)" }}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      );
     case "tool":
       // Rendered by LandingPageView outside the prose column (it needs the width).
       return null;
@@ -140,10 +211,10 @@ function Block({ block, page }: { block: LandingBlock; page: LandingPage }) {
 }
 
 /** The page's interactive tool, in a container wider than the prose. */
-function Tool({ page }: { page: LandingPage }) {
+function Tool({ page, pictures }: { page: LandingPage; pictures?: TemplatePicture[] }) {
   if (page.tool === "commission") return <MarginCalculatorSection preset={null} />;
   if (page.tool === "template" && page.template)
-    return <TemplateDownload slug={page.slug} template={page.template} />;
+    return <TemplateDownload slug={page.slug} template={page.template} pictures={pictures} />;
   if (page.tool === "recipe-cost")
     return (
       <section className="epi-section" style={{ paddingTop: 8 }}>
@@ -164,9 +235,11 @@ function Tool({ page }: { page: LandingPage }) {
 export function LandingPageView({
   page,
   related,
+  pictures,
 }: {
   page: LandingPage;
   related: Array<{ href: string; label: string }>;
+  pictures?: TemplatePicture[];
 }) {
   const { t, formatDateOnly } = useI18n();
   const ctaHref = useCtaHref(page.cta.target);
@@ -245,7 +318,7 @@ export function LandingPageView({
           </div>
         )}
 
-        {toolAt >= 0 && <Tool page={page} />}
+        {toolAt >= 0 && <Tool page={page} pictures={pictures} />}
 
         {after.length > 0 && (
           <div className="epi-section" style={{ paddingTop: 24 }}>

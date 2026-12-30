@@ -1,5 +1,14 @@
 # STATUS.md
 
+## 3.60.0 — Buying guides, three templates, file pictures (2026-12-30)
+
+- [x] **8 buying guides**: `best-pos` and `pos-price` × fr/en/id/th, first in the registry so every landing page links to them. New block types `table` and `links`
+- [x] **Prices read on official sites on 2026-12-30**: Moka, Majoo, Pawoon, Qasir, Olsera, Kasir Pintar, ESB, Square (AU, FR), Loyverse, SumUp, Zettle, Innovorder, L'Addition, Wongnai POS. Lightspeed and Popina price pages refuse automated reading: no price quoted
+- [x] **French pages** do not offer to replace a till: they tell readers to ask every vendor, Epidom included, for the certificate or attestation (see `NF525_SETTLED`)
+- [x] **12 template pages** in 3 groups (`opening-rules`, `menu-template`, `price-labels`); 104 pictures from `scripts/make-template-images.py` and `scripts/shoot-template-images.mjs`
+- [x] Formulas in all 52 workbooks recalculated with HyperFormula: 0 differences; no column too narrow
+- [ ] **Owner**: open one file in Excel itself; request indexing; re-read vendor prices every quarter; fill in `FISCAL_PUBLISHER` so the attestation can be issued
+
 ## 3.59.0 — Five more free templates (2026-12-30)
 
 - [x] **20 landing pages** in 5 groups (`allergen-chart`, `staff-roster`, `opening-checklist`, `profit-loss`, `drink-costing`) × fr/en/id/th; demand checked with Google suggestions in each language first
@@ -34,12 +43,12 @@ Every path on `https://epidom.fr` answers 308 to `https://www.epidom.fr`, but ca
 
 Follow-up to 3.56.0, from its "levers" list. Each change was measured on a local production build (`npx next build` + `next start`) against main (8079ce32) built the same way, Lighthouse 13.7 mobile, runs alternating between the two builds so machine heat hits both alike (4 runs each per page).
 
-| Page | Perf median, main → 3.57.0 | LCP median |
-|---|---|---|
-| `/` (fr) | 92 → 94 | 4.8 s → 2.1 s |
-| `/en` | 92 → 97 | 2.8 s → 2.1 s |
-| `/id` | 94 → 97 | 2.8 s → 2.1 s |
-| `/th` | 94 → 97 | 2.8 s → 2.1 s |
+| Page     | Perf median, main → 3.57.0 | LCP median    |
+| -------- | -------------------------- | ------------- |
+| `/` (fr) | 92 → 94                    | 4.8 s → 2.1 s |
+| `/en`    | 92 → 97                    | 2.8 s → 2.1 s |
+| `/id`    | 94 → 97                    | 2.8 s → 2.1 s |
+| `/th`    | 94 → 97                    | 2.8 s → 2.1 s |
 
 CLS 0 and Accessibility / Best Practices / SEO / Agentic Browsing 100 on both builds, every run. On a cool machine the French home scored 98/98/98/99/98.
 
@@ -214,13 +223,14 @@ The Vercel project `epidom` (`prj_9RQNfl3WynvjHEYdVHQOgkXwMZ4a`, same id) was tr
 - [ ] The `User.defaultLanding` column default is still `"dashboard"` (read as Home). Changing it needs a migration; not required.
 
 ## Landing finish (2026-11-11, **not committed**)
+
 - Order: Hero, logos, Uses, Three steps, POS tour, calculator, stories, plans, compliance, FAQ, final CTA.
 - Uses section: one card per kind, photos in public/images/uses (CC0/PD, CREDITS.md). Screenshots in public/images/screens retaken from the demo; analytics.png and kds.png captured but not wired.
 - Claimed link wired into onboarding (takeClaimedLink); demo user excluded from newsletter audiences.
 - Uses card: carousel (3-4 CC0/PD photos per kind, portrait ones shown whole), CTAs = trial + blog guide. 15 guides in posts.industries.{en,fr,id}.ts (slugs in home/lib/industry-guides.ts); blog list has category chips.
 - Done: hero search no longer lists the demo café; the demo user is out of newsletters; no revenue/paying-customer query counts it (only /api/admin/capacity counts users/stores, which is accurate).
 - Demo menu now has 12 CC0/PD photos (public/images/demo, CREDITS.md); the seed rebuilds itself when they are missing.
-- Pos tour has 5 features (f5 = staff schedule, screen back-office-schedule.png, demo seeds roster + attendance via seedRoster). Step cards animate (.spc-* in globals.css, CountUp in three-spaces-section.tsx).
+- Pos tour has 5 features (f5 = staff schedule, screen back-office-schedule.png, demo seeds roster + attendance via seedRoster). Step cards animate (.spc-\* in globals.css, CountUp in three-spaces-section.tsx).
 - Tour f5 also shows pos-clock-in.png (phone, Operational > Clock In / Out selfie step; camera = a CC0 bartender photo injected in Playwright) over the schedule; background tour-staff-selfie.jpg. Storefront screenshots retaken with menu photos. Uses carousel is landscape only now.
 - Trusted-by strip: 12 client logos (white SVGs in public/images/clients, black + colour kept in home/assets/clients), marquee from 8 logos (CSS .epi-marquee), count in the label comes from the data; the owner supplied the list and its consent, the client-logos folder was removed after moving.
 - Testimonials: two DRAFT stories (Dinda/Abenz, Angelia/Casacosa) in data/case-studies.ts, dev-only until Dinda and Angelia approve the wording; photos go in public/images/people/{dinda,angelia}.jpg; CaseStudy got `logo` + `photo`.
@@ -306,39 +316,41 @@ active, €13.99 paid; `trial_will_end` fires; portal shortcut opens); the CI se
 type-check, 8734 tests) and `next build`. **Not verified:** a browser pass, the live Stripe account.
 
 **Operator steps (operator reported all done 2026-11-03):**
+
 - [x] Production Stripe env → LIVE keys, webhook secret and the four `NEXT_PUBLIC_STRIPE_PRICE_ID_*`
-  (found 2026-11-03: the new Vercel project had been copied from local `.env`, sandbox keys).
-  Right before the push the SERVING build (3.40.0) still accepted an event signed with the sandbox
-  webhook secret: env changes only reach new deployments. Re-check after this deploy (sign a
-  harmless `epidom.key_check` event with the sandbox `whsec_`: 400 = live secret in use).
+      (found 2026-11-03: the new Vercel project had been copied from local `.env`, sandbox keys).
+      Right before the push the SERVING build (3.40.0) still accepted an event signed with the sandbox
+      webhook secret: env changes only reach new deployments. Re-check after this deploy (sign a
+      harmless `epidom.key_check` event with the sandbox `whsec_`: 400 = live secret in use).
 - [x] Live webhook URL → `https://www.epidom.fr/api/webhooks/stripe` (the apex answers 308; Stripe
-  doesn't follow redirects).
+      doesn't follow redirects).
 - [x] `customer.subscription.trial_will_end` subscribed on that endpoint.
 - [ ] Customer portal: keep "Customers can update payment methods" on (Add a card needs it).
 - [ ] One real run after deploy: new account → POS trial → Billing shows 14 days + Add a card →
-  add a card → the notice says the card is saved.
+      add a card → the notice says the card is saved.
 
 ## 3.40.0 — Claude connector (remote MCP), **Beta** — merged into main 2026-11-03 (built 2026-10-29 on `dev`, branch deleted after the merge)
 
 Design and tool catalog: `docs/MCP.md`.
 
 **Built:**
+
 - [x] OAuth 2.1 provider (`@better-auth/oauth-provider` 1.6.33, better-auth bumped 1.6.11 → 1.6.33):
   - dynamic client registration and PKCE;
   - opaque hashed tokens, refresh rotation;
   - sign-in hop `/oauth/sign-in` and the consent screen `/oauth/consent`;
   - a localhost-port shim for Claude Code.
 - [x] Auth `baseURL` = `servingAppUrl()` (www in production) so the issuer and every OAuth endpoint
-  are reachable without the apex redirect. Google stays pinned to the apex callback
-  (`redirectURI`), the only one registered on the Google OAuth client (probed 2026-10-29: the www
-  callback is rejected like a bogus URI).
+      are reachable without the apex redirect. Google stays pinned to the apex callback
+      (`redirectURI`), the only one registered on the Google OAuth client (probed 2026-10-29: the www
+      callback is rejected like a bogus URI).
 - [x] `/api/mcp`: Streamable HTTP, stateless.
   - Its own bearer principal; per-call store access, plan, role and page checks.
   - Audit scope, with an `mcp.<tool>` ActivityEvent for each write.
   - `mcp_tool_call` usage rows; rate limits.
 - [x] 35 tools (incl. `decide_overtime`) and 5 prompts.
 - [x] Profile → Claude card: URL, steps, connected apps, revoke. API: `/api/user/connected-apps`.
-  Strings in fr, id and en.
+      Strings in fr, id and en.
 - [x] Route logic moved into services that the routes now also call:
   - top items, store alerts, stock adjust, supplier orders, roster, expenses;
   - the catalog importer, out of the `"use server"` actions file.
@@ -348,23 +360,27 @@ Design and tool catalog: `docs/MCP.md`.
 - [x] Client registration: 10/min per IP, and abandoned registrations (7 days, never used) pruned on each new one.
 
 **Later (not in this release):**
+
 - [ ] An MCP App (interactive chart).
 - [ ] Connectors Directory submission.
 
 **Verified live on the dev deployment (2026-10-29, `dpl_5gcjbyUgNbU3MCSTiU22oNjiwqNf`):**
+
 - [x] The preview build applied migration `20261029090000_claude_connector` to the Neon
-  `development` branch (`ep-restless-wildflower`); production untouched.
+      `development` branch (`ep-restless-wildflower`); production untouched.
 - [x] Discovery metadata on `https://dev.epidom.fr` (resource, issuer, registration, PKCE S256);
-  `/api/mcp` 401 + `resource_metadata`; bogus token 401.
+      `/api/mcp` 401 + `resource_metadata`; bogus token 401.
 - [x] Dynamic client registration 200 (public client); authorize → 302 `/oauth/sign-in` with the
-  signed query; signed out → `/login?callbackUrl=…`.
+      signed query; signed out → `/login?callbackUrl=…`.
 
 **Verified on production after the merge (2026-11-03, `00ae413b`, 3.40.0 live ~5 min after the push):**
+
 - [x] Discovery on www: issuer `https://www.epidom.fr/api/auth`, registration on www, PKCE S256; the protected-resource document for `https://www.epidom.fr/api/mcp` points at that issuer; `/api/mcp` answers 401 without a token.
 - [x] The production build applied `20261029090000_claude_connector` to the live database (the Neon dev branch during the incident), after the newer fiscal migration; the 5 connector tables exist.
 - [x] Sign-in unchanged after the better-auth 1.6.33 bump: Google redirect still `https://epidom.fr/api/auth/callback/google`, session endpoint 200, a wrong password 401. A real Google and e-mail sign-in by a person is still to do (below).
 
 **Not verified yet (needs a signed-in person on www.epidom.fr):**
+
 - [ ] Sign-in + consent + token, then tool calls, from claude.ai and Claude Code (and an ordinary Google and e-mail sign-in by a person, after the better-auth bump).
 - [ ] Consent screen, Profile card, Admin usage page, Data page hint in a browser.
 
@@ -522,13 +538,13 @@ _(AI agents: this file tracks the SEO/website phases below. Tick a box the momen
 
 ### Phase overview
 
-| Phase | Scope | Status |
-| --- | --- | --- |
-| 0 — Hygiene | Remove junk from the index, retarget titles, fix the H1 and structured data, crawler access | ✅ live in 3.12.1 (b7b36aec, 2026-10-14) |
-| 1 — Speed | Static marketing pages, one language bundle per visitor, image/favicon weight, Core Web Vitals baseline | ✅ bundle + favicon 3.13.0, static pages 3.16.0, share images 3.17.0, lab baseline + font preloads 3.17.1; field data open |
-| 2 — Pages that rank | Free tools, vertical pages, feature pages, more comparison pages, blog cadence | ✅ 3.14.0 (tools, 32 landing pages, 10 comparisons) + 3.15.0 (blog); ongoing cadence is the operator's |
-| 3 — Storefront loop | Server-rendered menus, store-language metadata, LocalBusiness detail, "Powered by" link | ✅ 3.13.0 |
-| 4 — Authority | Search Console, Business Profile, Play Store listing, directories, listicles, data PR | ⬜ not started |
+| Phase               | Scope                                                                                                   | Status                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Hygiene         | Remove junk from the index, retarget titles, fix the H1 and structured data, crawler access             | ✅ live in 3.12.1 (b7b36aec, 2026-10-14)                                                                                   |
+| 1 — Speed           | Static marketing pages, one language bundle per visitor, image/favicon weight, Core Web Vitals baseline | ✅ bundle + favicon 3.13.0, static pages 3.16.0, share images 3.17.0, lab baseline + font preloads 3.17.1; field data open |
+| 2 — Pages that rank | Free tools, vertical pages, feature pages, more comparison pages, blog cadence                          | ✅ 3.14.0 (tools, 32 landing pages, 10 comparisons) + 3.15.0 (blog); ongoing cadence is the operator's                     |
+| 3 — Storefront loop | Server-rendered menus, store-language metadata, LocalBusiness detail, "Powered by" link                 | ✅ 3.13.0                                                                                                                  |
+| 4 — Authority       | Search Console, Business Profile, Play Store listing, directories, listicles, data PR                   | ⬜ not started                                                                                                             |
 
 ---
 
@@ -554,21 +570,23 @@ _(AI agents: this file tracks the SEO/website phases below. Tick a box the momen
 - [x] **Per-page share images** (3.17.0): `/og/<landing|blog|compare>/<locale>/<slug>` (`src/app/og/[kind]/[locale]/[slug]/route.tsx`, `next/og`, Geist from the `geist` package, prerendered, `dynamicParams = false`); landing, blog and comparison metadata point at their own image (not file-based `opengraph-image`: that would live under the internal `/m/` path the proxy redirects). Home/pricing keep the site-wide `og-image.png`.
 - [x] **Core Web Vitals lab baseline** (2026-10-14, on 3.17.0 in production). The PageSpeed API was still over its daily quota, so measured with Playwright Chromium from Bali: 412×823 phone viewport, 150 ms RTT, 1.6 Mbps down, 4× CPU slowdown (Lighthouse's mobile throttling), fresh browser per run, median of 3. Script: `cwv.cjs` in the session scratchpad. No "before" lab numbers exist; before 3.16.0 only TTFB was measured (350–1,500 ms). CLS was 0 on every page.
 
-  | Page | TTFB | FCP | LCP | LCP element |
-  | --- | --- | --- | --- | --- |
-  | `/` | 177 ms | 1.97 s | 3.04 s | hero image |
-  | `/id` | 129 ms | 1.88 s | 2.50 s | hero image |
-  | `/en` | 168 ms | 1.98 s | 2.62 s | hero image |
-  | `/pricing` | 133 ms | 1.74 s | 2.30 s | h1 |
-  | `/id/pricing` | 140 ms | 1.83 s | 2.53 s | h1 |
-  | `/calcul-cout-de-revient` | 262 ms | 2.79 s | 3.99 s | first paragraph |
-  | `/blog/reduire-commission-deliveroo-uber-eats` | 333 ms | 3.06 s | 5.62 s* | first paragraph |
-  | `/compare/zelty` | 189 ms | 1.96 s | 3.00 s | first paragraph |
+  | Page                                           | TTFB   | FCP    | LCP      | LCP element     |
+  | ---------------------------------------------- | ------ | ------ | -------- | --------------- |
+  | `/`                                            | 177 ms | 1.97 s | 3.04 s   | hero image      |
+  | `/id`                                          | 129 ms | 1.88 s | 2.50 s   | hero image      |
+  | `/en`                                          | 168 ms | 1.98 s | 2.62 s   | hero image      |
+  | `/pricing`                                     | 133 ms | 1.74 s | 2.30 s   | h1              |
+  | `/id/pricing`                                  | 140 ms | 1.83 s | 2.53 s   | h1              |
+  | `/calcul-cout-de-revient`                      | 262 ms | 2.79 s | 3.99 s   | first paragraph |
+  | `/blog/reduire-commission-deliveroo-uber-eats` | 333 ms | 3.06 s | 5.62 s\* | first paragraph |
+  | `/compare/zelty`                               | 189 ms | 1.96 s | 3.00 s   | first paragraph |
 
   \*Network variance: a single traced run of the same page gave FCP 1.9 s / LCP 2.7 s. The trace showed the bottleneck: the 42 KB render-blocking stylesheet finished at ~1.76 s because 7 preloaded font files (~238 KB) were downloading alongside it, two of them never used on a marketing page.
+
 - [x] **Fewer font preloads** (3.17.1): GeistMono (57 KB, monospace, never painted first) is no longer preloaded on any page: `src/lib/fonts.ts` declares it with `preload: false` (same file and fallbacks as `geist/font/mono`) for the root, auth, Back Office and POS layouts, and a test fails if anything imports the package's version again; IM Fell's upright face is dropped (its only user, `.epi-script`, is always italic). Not done: Geist Sans (57 KB) is still preloaded on marketing pages, which never render it. It is the app's and storefronts' font, set on `<html>` so that portaled dialogs inherit it, and moving it out of the root layout is a bigger change.
 
   **After 3.17.1** (same method, 2026-10-14): the home page preloads 5 font files instead of 7, and the blog post's stylesheet finishes at 1.36 s instead of 1.76 s. Medians: `/` FCP 1.68 s / LCP 1.68 s (was 3.04 s), `/id` 1.69 / 1.69, `/en` 1.70 / 1.70, `/pricing` 1.49 / 1.49, `/id/pricing` 1.51 / 1.51, `/calcul-cout-de-revient` 1.57 / 1.57, blog post 1.56 / 1.56, `/compare/zelty` 1.52 / 1.52; CLS 0 everywhere. Part of the gain is network variance between runs (a single traced home run gave LCP 2.0 s, the hero image), but every page is now under Google's 2.5 s "good" LCP line in this lab setup.
+
 - [ ] **Real-user Web Vitals go nowhere.** `src/lib/web-vitals.ts` beacons LCP/CLS/INP/FCP/TTFB from every production page view to `/api/analytics/web-vitals`, whose handler discards them, so each visit costs function calls and yields no field data. Decision needed (see Decisions).
 
 ## Phase 2 — Pages that rank — ✅ 3.14.0 + 3.15.0
@@ -626,29 +644,29 @@ Content:
 
 Demand is an estimate (no Keyword Planner/Ahrefs data yet). Fill "Position" from Search Console once it is connected.
 
-| Market | Keyword | Target page | Phase | Position (baseline → now) |
-| --- | --- | --- | --- | --- |
-| fr | calcul coût de revient recette | margin calculator | 2 | – |
-| fr | commission Uber Eats restaurant | commission calculator | 2 | – |
-| fr | menu QR code gratuit restaurant | QR menu page / blog | 2 | – |
-| fr | commande en ligne sans commission | /commande-en-ligne-restaurant | 2 | – |
-| fr | alternative Zelty / SumUp / Sunday | /compare/* | 0 ✔ live | – |
-| fr | logiciel caisse café | /logiciel-caisse-cafe | 2 (after NF525) | – |
-| fr | logiciel caisse boulangerie | /logiciel-caisse-boulangerie | 2 (after NF525) | – |
-| fr | logiciel de caisse | home | 12+ months | – |
-| fr | connecteur Claude caisse / interroger Claude sur ma caisse | /connecteur-claude-caisse, /blog/interroger-claude-sur-votre-caisse | 3.42 | – |
-| id | konektor Claude kasir / tanya Claude soal kasir | /id/konektor-claude-kasir, /id/blog/tanya-claude-soal-kasir-anda | 3.42 | – |
-| en | Claude POS integration / ask Claude about my sales | /en/claude-connector-pos, /en/blog/ask-claude-about-your-cafe | 3.42 | – |
-| id | kalkulator HPP menu | margin calculator | 2 | – |
-| id | komisi GoFood GrabFood | commission calculator | 2 | – |
-| id | aplikasi kasir offline | /id/aplikasi-kasir-offline | 2 | – |
-| id | alternatif Moka / Majoo | /id/compare/* | 0 ✔ live | – |
-| id | aplikasi kasir cafe | home title + /id/aplikasi-kasir-cafe | 0 + 2 | – |
-| id | harga aplikasi kasir cafe | /id/pricing | 0 | – |
-| id | aplikasi kasir | home | 12+ months | – |
-| en | bakery POS system | /en/bakery-pos | 2 | – |
-| en | POS with recipe costing | feature page | 2 | – |
-| en | commission-free online ordering | /en/commission-free-online-ordering | 2 | – |
+| Market | Keyword                                                    | Target page                                                         | Phase           | Position (baseline → now) |
+| ------ | ---------------------------------------------------------- | ------------------------------------------------------------------- | --------------- | ------------------------- |
+| fr     | calcul coût de revient recette                             | margin calculator                                                   | 2               | –                         |
+| fr     | commission Uber Eats restaurant                            | commission calculator                                               | 2               | –                         |
+| fr     | menu QR code gratuit restaurant                            | QR menu page / blog                                                 | 2               | –                         |
+| fr     | commande en ligne sans commission                          | /commande-en-ligne-restaurant                                       | 2               | –                         |
+| fr     | alternative Zelty / SumUp / Sunday                         | /compare/\*                                                         | 0 ✔ live       | –                         |
+| fr     | logiciel caisse café                                       | /logiciel-caisse-cafe                                               | 2 (after NF525) | –                         |
+| fr     | logiciel caisse boulangerie                                | /logiciel-caisse-boulangerie                                        | 2 (after NF525) | –                         |
+| fr     | logiciel de caisse                                         | home                                                                | 12+ months      | –                         |
+| fr     | connecteur Claude caisse / interroger Claude sur ma caisse | /connecteur-claude-caisse, /blog/interroger-claude-sur-votre-caisse | 3.42            | –                         |
+| id     | konektor Claude kasir / tanya Claude soal kasir            | /id/konektor-claude-kasir, /id/blog/tanya-claude-soal-kasir-anda    | 3.42            | –                         |
+| en     | Claude POS integration / ask Claude about my sales         | /en/claude-connector-pos, /en/blog/ask-claude-about-your-cafe       | 3.42            | –                         |
+| id     | kalkulator HPP menu                                        | margin calculator                                                   | 2               | –                         |
+| id     | komisi GoFood GrabFood                                     | commission calculator                                               | 2               | –                         |
+| id     | aplikasi kasir offline                                     | /id/aplikasi-kasir-offline                                          | 2               | –                         |
+| id     | alternatif Moka / Majoo                                    | /id/compare/\*                                                      | 0 ✔ live       | –                         |
+| id     | aplikasi kasir cafe                                        | home title + /id/aplikasi-kasir-cafe                                | 0 + 2           | –                         |
+| id     | harga aplikasi kasir cafe                                  | /id/pricing                                                         | 0               | –                         |
+| id     | aplikasi kasir                                             | home                                                                | 12+ months      | –                         |
+| en     | bakery POS system                                          | /en/bakery-pos                                                      | 2               | –                         |
+| en     | POS with recipe costing                                    | feature page                                                        | 2               | –                         |
+| en     | commission-free online ordering                            | /en/commission-free-online-ordering                                 | 2               | –                         |
 
 ## Decisions needed
 
@@ -719,7 +737,7 @@ Demand is an estimate (no Keyword Planner/Ahrefs data yet). Fill "Position" from
 
 Plan: partners (Aaron = owner of a sales page, referral-link partners with a 10% first-invoice discount), 30% for the customer's first 3 months, manual payouts, per-page admin access. Release A ships the tracking before the sales-page ads start (2026-10-20); Release B (3.23.0) adds partners, admin access per page, the discount, commissions and the partner page.
 
-- [x] Proxy cookies (`src/lib/attribution/cookies.ts`, called next to `applyConsentModeCookie`; page responses only, never redirects/API/bots; `.epidom.fr` on apex+www via `sharedCookieDomainForHost`): `epidom_source` = last referral link (`?ref=` only on `/`, `/register`, `/pricing`, any language) or sales page; `epidom_touch` = last utm_* tags + ad-click flag (fbclid/gclid/ttclid — the flag only, never the id) + landing path + outside referrer host; `epidom_sales_page` now also set server-side (Safari ITP caps the tracker.js copy at 7 days / 24 h after an ad click). `ref` added to the proxy's intent params.
+- [x] Proxy cookies (`src/lib/attribution/cookies.ts`, called next to `applyConsentModeCookie`; page responses only, never redirects/API/bots; `.epidom.fr` on apex+www via `sharedCookieDomainForHost`): `epidom_source` = last referral link (`?ref=` only on `/`, `/register`, `/pricing`, any language) or sales page; `epidom_touch` = last utm\_\* tags + ad-click flag (fbclid/gclid/ttclid — the flag only, never the id) + landing path + outside referrer host; `epidom_sales_page` now also set server-side (Safari ITP caps the tracker.js copy at 7 days / 24 h after an ad click). `ref` added to the proxy's intent params.
 - [x] `SignupAttribution` table (migration `20261019090000_signup_attributions`), one row per browser sign-up, written once by `recordSignupAttribution` from the Better Auth create hook (email POST and Google callback both carry the cookies); `fbc` from Meta's `_fbc` only (marketing consent).
 - [x] `/admin/sales-pages`: "Tracked sign-ups" — by campaign (sign-ups, trials, paying) and each sign-up (came from, ad, utm, plan + status, store). No emails.
 - [x] Cookie policy s4.item5 + privacy s2.item12 in en/fr/id, dates → 19 Oct 2026.
@@ -730,7 +748,7 @@ Plan: partners (Aaron = owner of a sales page, referral-link partners with a 10%
 
 ### Changelog underscores + report language — 3.21.1 (2026-10-17, pushed f9c92750)
 
-- [x] Found by the production verification of 3.21.0: the changelog's inline-Markdown parser (`src/components/shared/rich-text.tsx`, used only by the three changelog views) read `_…_` inside a word as emphasis, so epidom_consent_mode / epidom_sales_page rendered as "epidom*consent*mode". `_` emphasis now needs word edges on both sides (CommonMark), checked in code (no regex lookbehind: Safari < 16.4 can't parse it).
+- [x] Found by the production verification of 3.21.0: the changelog's inline-Markdown parser (`src/components/shared/rich-text.tsx`, used only by the three changelog views) read `_…_` inside a word as emphasis, so epidom*consent_mode / epidom_sales_page rendered as "epidom*consent*mode". `*` emphasis now needs word edges on both sides (CommonMark), checked in code (no regex lookbehind: Safari < 16.4 can't parse it).
 - [x] `currentTrackingLocale()` falls back to `?lang=` then `getLanguagePreference()` when `<html lang>` isn't set yet (app routes set it in an effect after the bridge's first PageView / AUTO beacon), so those rows carry a locale.
 
 ### Cookie banner by country — 3.21.0 (2026-10-17, pushed baf52255, verified live)

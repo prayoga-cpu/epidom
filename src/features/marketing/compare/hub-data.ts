@@ -116,10 +116,10 @@ export const COMPARE_HUB_ENTRIES: CompareHubEntry[] = [
     slug: "majoo",
     name: "Majoo",
     blurb: {
-      fr: "Essai de 14 jours, tarifs non publiés.",
-      id: "Uji coba 14 hari, harga nggak dipublikasikan.",
-      en: "14-day trial, pricing not published.",
-      th: "ทดลองใช้ 14 วัน ไม่เปิดเผยราคา",
+      fr: "Essai de 14 jours, puis à partir de Rp 249 000 par mois.",
+      id: "Uji coba 14 hari, lalu mulai Rp 249.000/bulan.",
+      en: "14-day trial, then from Rp 249,000/month.",
+      th: "ทดลองใช้ 14 วัน จากนั้นเริ่มต้น Rp 249,000/เดือน",
     },
   },
   {

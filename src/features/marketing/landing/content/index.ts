@@ -14,6 +14,11 @@ import { staffRosterPages } from "./staff-roster";
 import { openingChecklistPages } from "./opening-checklist";
 import { profitLossPages } from "./profit-loss";
 import { drinkCostingPages } from "./drink-costing";
+import { openingRulesPages } from "./opening-rules";
+import { menuTemplatePages } from "./menu-template";
+import { priceLabelPages } from "./price-labels";
+import { bestPosPages } from "./best-pos";
+import { posPricePages } from "./pos-price";
 import { qrMenuPages } from "./qr-menu";
 import { receiptPrinterPages } from "./receipt-printer";
 import { recipeCostPages } from "./recipe-cost";
@@ -43,6 +48,11 @@ export const LANDING_PAGES: readonly LandingPage[] = [
   ...openingChecklistPages,
   ...profitLossPages,
   ...drinkCostingPages,
+  ...openingRulesPages,
+  ...menuTemplatePages,
+  ...priceLabelPages,
+  ...bestPosPages,
+  ...posPricePages,
   ...qrMenuPages,
   ...onlineOrderingPages,
   ...cafePages,

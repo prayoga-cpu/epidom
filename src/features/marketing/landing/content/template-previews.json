@@ -171,6 +171,80 @@
       ["Moscow mule", "1,58", "9,50", "19,9 %", "6,34"]
     ]
   },
+  "autorisations-ouvrir-restaurant": {
+    "file": "/templates/autorisations-ouvrir-restaurant.xlsx",
+    "sheets": ["Démarches", "Renouvellements", "Aide"],
+    "title": "Démarches",
+    "head": ["Démarche", "Où", "À faire avant le", "Statut"],
+    "rows": [
+      [
+        "Demander si les travaux, l'enseigne ou la terrasse exigent une autorisation",
+        "Mairie",
+        "07/02/2027",
+        "Plus tard"
+      ],
+      [
+        "Vérifier que le bail et le règlement de copropriété acceptent un restaurant",
+        "Bailleur, syndic",
+        "07/02/2027",
+        "Fait"
+      ],
+      ["Immatriculer l'entreprise", "Guichet unique des formalités", "08/04/2027", "Plus tard"],
+      [
+        "Suivre la formation au permis d'exploitation (20 h, sur 3 jours au moins)",
+        "Organisme agréé",
+        "23/04/2027",
+        "Plus tard"
+      ],
+      [
+        "Former une personne à l'hygiène alimentaire (14 h)",
+        "Organisme de formation",
+        "23/04/2027",
+        "Plus tard"
+      ],
+      [
+        "Assurer le local, le matériel et la responsabilité civile",
+        "Assureur",
+        "08/05/2027",
+        "Plus tard"
+      ]
+    ]
+  },
+  "modele-menu-restaurant-excel": {
+    "file": "/templates/modele-menu-restaurant-excel.xlsx",
+    "sheets": ["Plats", "Menu à imprimer", "Aide"],
+    "title": "Plats",
+    "head": ["Rubrique", "Plat", "Description", "Prix", "Allergènes", "Au menu ?"],
+    "rows": [
+      ["Entrées", "Velouté de potimarron", "Châtaignes, crème légère", "8,50", "lait", "oui"],
+      ["Entrées", "Œuf mollet", "Lentilles du Puy, moutarde", "9,00", "œuf, moutarde", "oui"],
+      ["Plats", "Joue de bœuf", "Carottes, purée maison", "21,00", "lait, céleri", "oui"],
+      ["Plats", "Dos de cabillaud", "Poireaux, beurre citronné", "23,00", "poisson, lait", ""],
+      [
+        "Plats",
+        "Risotto aux champignons",
+        "Parmesan, noisettes",
+        "18,00",
+        "lait, fruits à coque",
+        "oui"
+      ],
+      ["Desserts", "Tarte aux pommes", "Crème fraîche", "8,00", "gluten, lait, œuf", "oui"]
+    ]
+  },
+  "etiquettes-prix-a-imprimer": {
+    "file": "/templates/etiquettes-prix-a-imprimer.xlsx",
+    "sheets": ["Produits", "Étiquettes", "Aide"],
+    "title": "Produits",
+    "head": ["Produit", "Prix", "Vendu", "Poids (g)", "Prix au kilo", "Allergènes ou note"],
+    "rows": [
+      ["Baguette tradition", "1,30", "la pièce", "250", "5,20", "gluten"],
+      ["Croissant au beurre", "1,35", "la pièce", "60", "22,50", "gluten, lait, œuf"],
+      ["Pain de campagne", "4,20", "la pièce", "500", "8,40", "gluten"],
+      ["Tarte au citron", "4,50", "la part", "120", "37,50", "gluten, lait, œuf"],
+      ["Cookie chocolat noisette", "2,80", "la pièce", "90", "31,11", "gluten, lait, noisette"]
+    ],
+    "pdf": "/templates/etiquettes-prix-a-imprimer.pdf"
+  },
   "recipe-costing-template": {
     "file": "/templates/recipe-costing-template.xlsx",
     "sheets": ["Ingredients", "Recipe 1 – 10", "Summary", "Help"],
@@ -339,6 +413,78 @@
       ["Espresso martini", "4.25", "21.00", "22.2%", "14.85"],
       ["Flat white", "1.63", "5.50", "32.6%", "3.37"]
     ]
+  },
+  "licences-to-open-a-cafe-australia": {
+    "file": "/templates/licences-to-open-a-cafe-australia.xlsx",
+    "sheets": ["Steps", "Renewals", "Help"],
+    "title": "Steps",
+    "head": ["Step", "Where", "Do it by", "Status"],
+    "rows": [
+      [
+        "Ask if the address can be used as a food business, and if building work needs approval",
+        "Local council",
+        "07/02/2027",
+        "Later"
+      ],
+      [
+        "Apply for a liquor licence, if you will serve alcohol",
+        "State or territory liquor regulator",
+        "07/02/2027",
+        "Done"
+      ],
+      [
+        "Register the business and get an ABN",
+        "Australian Business Register",
+        "09/03/2027",
+        "Later"
+      ],
+      [
+        "Send the kitchen plans and ask about the fit-out rules (Standard 3.2.3)",
+        "Local council",
+        "08/04/2027",
+        "Later"
+      ],
+      [
+        "Appoint a food safety supervisor with a certificate",
+        "Registered training organisation",
+        "23/04/2027",
+        "Later"
+      ],
+      [
+        "Ask for a footpath dining permit, if you want outdoor tables",
+        "Local council",
+        "23/04/2027",
+        "Later"
+      ]
+    ]
+  },
+  "restaurant-menu-template": {
+    "file": "/templates/restaurant-menu-template.xlsx",
+    "sheets": ["Dishes", "Menu to print", "Help"],
+    "title": "Dishes",
+    "head": ["Section", "Dish", "Description", "Price", "Allergens", "On the menu?"],
+    "rows": [
+      ["Breakfast", "Eggs on sourdough", "Two eggs, your way", "15.00", "gluten, egg", "yes"],
+      ["Breakfast", "Avocado toast", "Feta, lemon, chilli", "19.00", "gluten, milk", "yes"],
+      ["Lunch", "Chicken burger", "Slaw, chips", "24.00", "gluten, egg, milk", "yes"],
+      ["Lunch", "Barramundi", "Greens, lemon butter", "32.00", "fish, milk", ""],
+      ["Lunch", "Pumpkin salad", "Seeds, goat cheese", "21.00", "milk", "yes"],
+      ["Drinks", "Flat white", "Oat milk +1", "5.50", "milk", "yes"]
+    ]
+  },
+  "printable-price-labels": {
+    "file": "/templates/printable-price-labels.xlsx",
+    "sheets": ["Products", "Labels", "Help"],
+    "title": "Products",
+    "head": ["Product", "Price", "Sold", "Weight (g)", "Price per kg", "Allergens or note"],
+    "rows": [
+      ["Sourdough loaf", "9.50", "each", "750", "12.67", "gluten"],
+      ["Butter croissant", "6.00", "each", "70", "85.71", "gluten, milk, egg"],
+      ["Lemon tart", "8.50", "slice", "130", "65.38", "gluten, milk, egg"],
+      ["Sausage roll", "7.50", "each", "180", "41.67", "gluten, egg"],
+      ["Choc hazelnut cookie", "5.00", "each", "90", "55.56", "gluten, milk, hazelnut"]
+    ],
+    "pdf": "/templates/printable-price-labels.pdf"
   },
   "template-hpp-excel": {
     "file": "/templates/template-hpp-excel.xlsx",
@@ -521,6 +667,68 @@
       ["Es teh jumbo", "2.720", "6.000", "45,3%", "3.280"]
     ]
   },
+  "izin-usaha-cafe": {
+    "file": "/templates/izin-usaha-cafe.xlsx",
+    "sheets": ["Langkah", "Perpanjangan", "Bantuan"],
+    "title": "Langkah",
+    "head": ["Langkah", "Di mana", "Paling lambat", "Status"],
+    "rows": [
+      [
+        "Periksa apakah lokasi boleh dipakai untuk usaha makanan",
+        "Pemilik, kelurahan, dinas tata ruang",
+        "09/03/2027",
+        "Nanti"
+      ],
+      [
+        "Daftar NIB dengan KBLI yang tepat (56101 restoran, 56303 kafe)",
+        "oss.go.id",
+        "08/04/2027",
+        "Selesai"
+      ],
+      ["Ajukan sertifikat halal", "BPJPH atau LPH", "08/04/2027", "Nanti"],
+      [
+        "Penuhi Sertifikat Standar sesuai tingkat risiko di OSS",
+        "oss.go.id dan dinas terkait",
+        "23/04/2027",
+        "Nanti"
+      ],
+      ["Minta pemeriksaan laik higiene sanitasi", "Dinas Kesehatan", "23/04/2027", "Nanti"],
+      [
+        "Daftarkan usaha untuk pajak makanan dan minuman",
+        "Badan pendapatan daerah",
+        "08/05/2027",
+        "Nanti"
+      ]
+    ]
+  },
+  "template-menu-cafe": {
+    "file": "/templates/template-menu-cafe.xlsx",
+    "sheets": ["Daftar menu", "Menu siap cetak", "Bantuan"],
+    "title": "Daftar menu",
+    "head": ["Bagian", "Nama menu", "Keterangan", "Harga", "Alergen", "Tampilkan?"],
+    "rows": [
+      ["Kopi", "Es kopi susu gula aren", "Espresso, susu, gula aren", "28.000", "susu", "ya"],
+      ["Kopi", "Americano", "Panas atau dingin", "25.000", "", "ya"],
+      ["Makanan", "Nasi goreng kampung", "Telur, kerupuk", "45.000", "telur, udang", "ya"],
+      ["Makanan", "Ayam betutu", "Nasi, sambal matah", "65.000", "", ""],
+      ["Makanan", "Mie goreng", "Sayur, telur", "42.000", "gluten, telur", "ya"],
+      ["Penutup", "Pisang goreng", "Madu, es krim", "30.000", "gluten, susu", "ya"]
+    ]
+  },
+  "label-harga-siap-cetak": {
+    "file": "/templates/label-harga-siap-cetak.xlsx",
+    "sheets": ["Produk", "Label", "Bantuan"],
+    "title": "Produk",
+    "head": ["Produk", "Harga", "Satuan", "Berat (g)", "Harga per kg", "Alergen atau catatan"],
+    "rows": [
+      ["Roti sobek cokelat", "28.000", "per buah", "300", "93.333", "gluten, susu, telur"],
+      ["Croissant butter", "25.000", "per buah", "65", "384.615", "gluten, susu"],
+      ["Bolu pandan", "45.000", "per loyang", "400", "112.500", "gluten, telur"],
+      ["Donat gula", "10.000", "per buah", "55", "181.818", "gluten, susu, telur"],
+      ["Cookies cokelat", "18.000", "per buah", "80", "225.000", "gluten, susu"]
+    ],
+    "pdf": "/templates/label-harga-siap-cetak.pdf"
+  },
   "recipe-costing-template-th": {
     "file": "/templates/recipe-costing-template-th.xlsx",
     "sheets": ["วัตถุดิบ", "สูตร 1 – 10", "สรุป", "วิธีใช้"],
@@ -690,5 +898,74 @@
       ["ลาเต้เย็น", "22.47", "65.00", "37.0%", "38.27"],
       ["ชาไทยเย็น", "14.03", "45.00", "33.4%", "28.03"]
     ]
+  },
+  "restaurant-licence-thailand-th": {
+    "file": "/templates/restaurant-licence-thailand-th.xlsx",
+    "sheets": ["ขั้นตอน", "การต่ออายุ", "วิธีใช้"],
+    "title": "ขั้นตอน",
+    "head": ["ขั้นตอน", "ติดต่อที่", "ทำภายใน", "สถานะ"],
+    "rows": [
+      [
+        "ตรวจว่าอาคารและสัญญาเช่าใช้เปิดร้านอาหารได้",
+        "เจ้าของอาคาร เขต เทศบาล หรือ อบต.",
+        "09/03/2027",
+        "ภายหลัง"
+      ],
+      [
+        "จดทะเบียนธุรกิจหรือนิติบุคคล",
+        "กรมพัฒนาธุรกิจการค้า หรือสำนักงานเขต",
+        "08/04/2027",
+        "เสร็จแล้ว"
+      ],
+      [
+        "ขอใบอนุญาต (พื้นที่เกิน 200 ตร.ม.) หรือหนังสือรับรองการแจ้ง (ไม่เกิน 200 ตร.ม.)",
+        "สำนักงานเขต เทศบาล หรือ อบต.",
+        "23/04/2027",
+        "ภายหลัง"
+      ],
+      [
+        "อบรมผู้สัมผัสอาหารและขอใบรับรองแพทย์",
+        "หน่วยอบรมที่ท้องถิ่นรับรอง",
+        "08/05/2027",
+        "ภายหลัง"
+      ],
+      ["ขอใบอนุญาตขายสุรา ถ้าขายเครื่องดื่มแอลกอฮอล์", "กรมสรรพสามิต", "08/05/2027", "ภายหลัง"],
+      ["ยื่นภาษีป้าย", "สำนักงานเขต เทศบาล หรือ อบต.", "23/05/2027", "ภายหลัง"]
+    ]
+  },
+  "restaurant-menu-template-th": {
+    "file": "/templates/restaurant-menu-template-th.xlsx",
+    "sheets": ["รายการอาหาร", "เมนูสำหรับพิมพ์", "วิธีใช้"],
+    "title": "รายการอาหาร",
+    "head": ["หมวด", "ชื่ออาหาร", "คำอธิบาย", "ราคา", "สารก่อภูมิแพ้", "แสดงในเมนู?"],
+    "rows": [
+      ["กาแฟ", "อเมริกาโน่", "ร้อนหรือเย็น", "65.00", "", "ใช่"],
+      ["กาแฟ", "ลาเต้", "เลือกนมโอ๊ตได้", "75.00", "นม", "ใช่"],
+      ["อาหารจานหลัก", "ผัดกะเพราไก่ไข่ดาว", "พร้อมข้าวสวย", "95.00", "ไข่ ถั่วเหลือง", "ใช่"],
+      ["อาหารจานหลัก", "ปลากะพงทอดน้ำปลา", "สำหรับสองคน", "320.00", "ปลา", ""],
+      ["อาหารจานหลัก", "ผัดไทยกุ้งสด", "กุ้ง ถั่วลิสง", "140.00", "กุ้ง ถั่วลิสง ไข่", "ใช่"],
+      ["ของหวาน", "ข้าวเหนียวมะม่วง", "กะทิสด", "120.00", "", "ใช่"]
+    ]
+  },
+  "printable-price-labels-th": {
+    "file": "/templates/printable-price-labels-th.xlsx",
+    "sheets": ["สินค้า", "ป้ายราคา", "วิธีใช้"],
+    "title": "สินค้า",
+    "head": [
+      "สินค้า",
+      "ราคา",
+      "หน่วยขาย",
+      "น้ำหนัก (กรัม)",
+      "ราคาต่อกก.",
+      "สารก่อภูมิแพ้หรือหมายเหตุ"
+    ],
+    "rows": [
+      ["ขนมปังซาวโดว์", "180.00", "ต่อก้อน", "500", "360.00", "กลูเตน"],
+      ["ครัวซองต์เนย", "85.00", "ต่อชิ้น", "65", "1,307.69", "กลูเตน นม ไข่"],
+      ["เค้กกล้วยหอม", "60.00", "ต่อชิ้น", "110", "545.45", "กลูเตน ไข่"],
+      ["บราวนี่", "75.00", "ต่อชิ้น", "80", "937.50", "กลูเตน นม ไข่"],
+      ["คุกกี้ช็อกโกแลต", "55.00", "ต่อชิ้น", "70", "785.71", "กลูเตน นม"]
+    ],
+    "pdf": "/templates/printable-price-labels-th.pdf"
   }
 }

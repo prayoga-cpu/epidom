@@ -29,6 +29,13 @@ export interface LandingTemplate {
   rows: string[][];
 }
 
+/** A picture of one sheet, drawn from the file by scripts/make-template-images.py. */
+export interface TemplatePicture {
+  src: string;
+  sheet: string;
+  height: number;
+}
+
 export type LandingBlock =
   | { type: "h2"; text: string }
   | { type: "p"; text: string }
@@ -37,6 +44,10 @@ export type LandingBlock =
   | { type: "steps"; items: Array<{ title: string; text: string }> }
   /** A short highlighted aside: a formula, an example, a caveat. */
   | { type: "callout"; text: string }
+  /** A comparison table. On a phone it scrolls inside its own frame. */
+  | { type: "table"; caption: string; head: string[]; rows: string[][] }
+  /** Links to other pages, as unprefixed paths. */
+  | { type: "links"; items: Array<{ path: string; label: string }> }
   /** Where the page's interactive tool renders (tool pages only). */
   | { type: "tool" };
 

@@ -1,15 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import { useI18n } from "@/components/lang/i18n-provider";
 import { trackEvent } from "@/lib/analytics";
-import type { LandingTemplate } from "../types";
+import type { LandingTemplate, TemplatePicture } from "../types";
 
 /**
  * The free file of a template page: download first, then what it looks like
  * inside. No form and no e-mail: the page says so, and it is what brings
  * people back.
  */
-export function TemplateDownload({ slug, template }: { slug: string; template: LandingTemplate }) {
+export function TemplateDownload({
+  slug,
+  template,
+  pictures = [],
+}: {
+  slug: string;
+  template: LandingTemplate;
+  pictures?: TemplatePicture[];
+}) {
   const { t } = useI18n();
   const track = (format: "xlsx" | "pdf") =>
     trackEvent("template_download", { event_category: "engagement", event_label: slug, format });
@@ -94,6 +103,31 @@ export function TemplateDownload({ slug, template }: { slug: string; template: L
         <p style={{ margin: "12px 0 0", fontSize: 13, color: "rgba(251,249,228,0.6)" }}>
           {t("landing.template.sheets")} {template.sheets.join(" · ")}
         </p>
+
+        {pictures.length > 0 && (
+          <div className="mt-4 grid gap-3 sm:mt-6 sm:gap-5">
+            {pictures.map((picture) => (
+              <figure key={picture.src} className="m-0">
+                <a
+                  href={picture.src}
+                  className="block overflow-hidden rounded-xl border border-white/12"
+                >
+                  <Image
+                    src={picture.src}
+                    alt={`${t("landing.template.picture")} ${picture.sheet} (${template.title})`}
+                    width={1200}
+                    height={picture.height}
+                    sizes="(max-width: 860px) 100vw, 820px"
+                    className="block h-auto w-full"
+                  />
+                </a>
+                <figcaption className="mt-1.5 text-xs" style={{ color: "rgba(251,249,228,0.6)" }}>
+                  {picture.sheet}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

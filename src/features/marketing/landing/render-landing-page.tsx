@@ -11,6 +11,7 @@ import { getLocalizedPath } from "@/lib/i18n-routing";
 import { BREADCRUMB_LABELS } from "@/lib/seo";
 import { LandingPageView } from "./components/landing-page-view";
 import { getLandingPage } from "./content";
+import { templatePictures } from "./content/template-images";
 import { buildLandingMetadata, landingUrl } from "./metadata";
 import { relatedLandingLinks } from "./registry";
 
@@ -63,6 +64,7 @@ export function LandingRoute({ slug, locale }: { slug: string; locale: Locale })
     label: link.label,
   }));
 
+  const pictures = templatePictures(page.slug);
   const url = landingUrl(page.slug, page.locale);
   const steps = page.blocks.find((block) => block.type === "steps");
 
@@ -74,6 +76,7 @@ export function LandingRoute({ slug, locale }: { slug: string; locale: Locale })
         description={page.metaDescription}
         inLanguage={page.locale}
         dateModified={page.updated}
+        images={pictures.map((picture) => `https://www.epidom.fr${picture.src}`)}
       />
       {steps?.type === "steps" && <HowToStructuredData name={page.h1} steps={steps.items} />}
       {page.group === "claude-connector" && (
@@ -95,7 +98,7 @@ export function LandingRoute({ slug, locale }: { slug: string; locale: Locale })
           { name: page.h1, url: landingUrl(page.slug, page.locale) },
         ]}
       />
-      <LandingPageView page={page} related={related} />
+      <LandingPageView page={page} related={related} pictures={pictures} />
     </>
   );
 }

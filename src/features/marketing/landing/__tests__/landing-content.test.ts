@@ -22,9 +22,13 @@ function texts(page: LandingPage): string[] {
         ? b.items
         : b.type === "steps"
           ? b.items.flatMap((s) => [s.title, s.text])
-          : "text" in b
-            ? [b.text]
-            : []
+          : b.type === "table"
+            ? [b.caption, ...b.head, ...b.rows.flat()]
+            : b.type === "links"
+              ? b.items.map((item) => item.label)
+              : "text" in b
+                ? [b.text]
+                : []
     ),
     ...page.faqs.flatMap((f) => [f.q, f.a]),
     page.cta.title,

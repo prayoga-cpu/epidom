@@ -1458,6 +1458,7 @@ export const thMarketing = {
       note: "ฟรี ไม่ต้องมีบัญชีและไม่ต้องให้อีเมล เปิดได้ใน Excel, Google Sheets และ LibreOffice",
       preview: "ตัวอย่าง:",
       sheets: "หน้าในไฟล์:",
+      picture: "ภาพของชีต:",
     },
     recipeCost: {
       ingredients: "วัตถุดิบ",

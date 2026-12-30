@@ -7,6 +7,7 @@ import { getAllDocsParams, getDocsGuide } from "@/features/marketing/docs/conten
 import { isStorefrontIndexable } from "@/features/storefront/lib/indexing";
 import { COMPETITOR_COMPARISONS } from "@/features/marketing/compare/registry";
 import { LANDING_PAGES } from "@/features/marketing/landing/content";
+import { templatePictures } from "@/features/marketing/landing/content/template-images";
 import { landingHreflang, landingUrl } from "@/features/marketing/landing/metadata";
 import type { LandingGroup } from "@/features/marketing/landing/registry";
 
@@ -120,6 +121,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
     priority: 0.7,
     alternates: { languages: landingHreflang(page.group as LandingGroup) },
+    images: templatePictures(page.slug).map((picture) => `${BASE_URL}${picture.src}`),
   }));
 
   let storefrontEntries: MetadataRoute.Sitemap = [];

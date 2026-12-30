@@ -10870,6 +10870,7 @@ staffOwnerMasterHint: "Compte master — accès complet à toutes les fonctionna
       note: "Gratuit, sans compte et sans e-mail. S'ouvre dans Excel, Google Sheets et LibreOffice.",
       preview: "Aperçu\u00a0:",
       sheets: "Feuilles du fichier\u00a0:",
+      picture: "Image de la feuille\u00a0:",
     },
     recipeCost: {
       ingredients: "Ingrédients",
