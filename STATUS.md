@@ -1,5 +1,10 @@
 # STATUS.md
 
+## 3.60.1 — IndexNow (2026-12-30)
+
+- [x] `scripts/indexnow.mjs` (`pnpm indexnow <url> …`, or `--all`) with its key file in `public/`. Run by hand after adding landing pages: they carry no `lastmod`, so nothing can detect them automatically
+- [ ] **Owner**: verify the site in Bing Webmaster Tools and submit the sitemap there
+
 ## 3.60.0 — Buying guides, three templates, file pictures (2026-12-30)
 
 - [x] **8 buying guides**: `best-pos` and `pos-price` × fr/en/id/th, first in the registry so every landing page links to them. New block types `table` and `links`

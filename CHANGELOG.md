@@ -9,6 +9,10 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.60.1] - 2026-12-30 · infra
+
+- **New pages reach Bing sooner.** Epidom can now tell Bing and other search engines when a page is added or changed, instead of waiting for them to notice
+
 ## [3.60.0] - 2026-12-30 · feat
 
 - **Two buying guides in four languages.** "What does a POS cost" and "Which POS to choose" answer the questions owners ask Google and AI assistants, with prices read on each vendor's own site on 30 December 2026, a worked yearly bill, and the cases where another product fits better than Epidom. Every other landing page links to them

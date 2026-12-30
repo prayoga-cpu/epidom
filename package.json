@@ -1,10 +1,11 @@
 {
   "name": "epidom",
-  "version": "3.60.0",
+  "version": "3.60.1",
   "private": true,
   "scripts": {
     "dev": "next dev --turbo",
     "build": "node scripts/migrate-deploy.mjs && tsx scripts/sync-changelog.ts && next build",
+    "indexnow": "node scripts/indexnow.mjs",
     "sync:changelog": "tsx scripts/sync-changelog.ts",
     "restore:backup": "tsx scripts/restore-from-backup.ts",
     "i18n:marketing": "tsx scripts/build-marketing-dictionaries.ts",
