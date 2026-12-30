@@ -51,8 +51,13 @@ Independent café, restaurant, bakery, coffee shop, warung (small Indonesian foo
 - [Kitchen cleaning schedule](https://www.epidom.fr/en/kitchen-cleaning-schedule): 18 tasks with a weekly sign-off, and a PDF to print
 - [Restaurant inventory template](https://www.epidom.fr/en/restaurant-inventory-template): stock count, usage and real food cost
 - [Cafe start-up costs](https://www.epidom.fr/en/cafe-start-up-costs): opening budget, 12-month forecast and break-even
-- In French: https://www.epidom.fr/business-plan-restaurant-excel, https://www.epidom.fr/fiche-technique-cuisine-excel, https://www.epidom.fr/releve-temperature-frigo, https://www.epidom.fr/plan-de-nettoyage-cuisine, https://www.epidom.fr/inventaire-restaurant-excel
-- In Indonesian: https://www.epidom.fr/id/modal-buka-cafe, https://www.epidom.fr/id/template-hpp-excel, https://www.epidom.fr/id/form-suhu-kulkas, https://www.epidom.fr/id/jadwal-kebersihan-dapur, https://www.epidom.fr/id/template-stock-opname-cafe
+- [Allergen matrix template](https://www.epidom.fr/en/allergen-matrix-template): chart filled in from your ingredients (Australia, UK and EU lists), and a PDF to print
+- [Restaurant roster template](https://www.epidom.fr/en/restaurant-roster-template): four weeks, split shifts, hours per person and labour cost
+- [Opening and closing checklist](https://www.epidom.fr/en/restaurant-opening-closing-checklist): 28 tasks, a till count, and a PDF to print
+- [Restaurant profit and loss template](https://www.epidom.fr/en/restaurant-profit-and-loss-template): twelve months, prime cost and a dashboard
+- [Drink and cocktail costing template](https://www.epidom.fr/en/drink-costing-template): cost per drink, pour cost, glasses per bottle
+- In French: https://www.epidom.fr/business-plan-restaurant-excel, https://www.epidom.fr/fiche-technique-cuisine-excel, https://www.epidom.fr/releve-temperature-frigo, https://www.epidom.fr/plan-de-nettoyage-cuisine, https://www.epidom.fr/inventaire-restaurant-excel, https://www.epidom.fr/tableau-allergenes-restaurant, https://www.epidom.fr/planning-restaurant-excel, https://www.epidom.fr/check-list-ouverture-fermeture-restaurant, https://www.epidom.fr/tableau-de-bord-restaurant-excel, https://www.epidom.fr/fiche-technique-cocktail-excel
+- In Indonesian: https://www.epidom.fr/id/modal-buka-cafe, https://www.epidom.fr/id/template-hpp-excel, https://www.epidom.fr/id/form-suhu-kulkas, https://www.epidom.fr/id/jadwal-kebersihan-dapur, https://www.epidom.fr/id/template-stock-opname-cafe, https://www.epidom.fr/id/daftar-alergen-menu, https://www.epidom.fr/id/template-jadwal-shift-excel, https://www.epidom.fr/id/sop-buka-tutup-cafe, https://www.epidom.fr/id/laporan-keuangan-cafe-excel, https://www.epidom.fr/id/template-hpp-minuman
 
 ## Guides by business and feature
 

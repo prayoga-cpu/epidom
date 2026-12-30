@@ -10,6 +10,7 @@ import { trackEvent } from "@/lib/analytics";
 import { config } from "@/proxy";
 import { TemplateDownload } from "../components/template-download";
 import { LANDING_PAGES } from "../content";
+import { relatedLandingLinks } from "../registry";
 
 const pages = LANDING_PAGES.filter((page) => page.tool === "template");
 const onDisk = (path: string) => resolve(process.cwd(), "public", path.slice(1));
@@ -17,10 +18,10 @@ const onDisk = (path: string) => resolve(process.cwd(), "public", path.slice(1))
 describe("template pages", () => {
   beforeEach(() => vi.mocked(trackEvent).mockClear());
 
-  it("exist in four languages, five templates each", () => {
-    expect(pages).toHaveLength(20);
+  it("exist in four languages, ten templates each", () => {
+    expect(pages).toHaveLength(40);
     for (const locale of ["fr", "en", "id", "th"])
-      expect(pages.filter((page) => page.locale === locale)).toHaveLength(5);
+      expect(pages.filter((page) => page.locale === locale)).toHaveLength(10);
   });
 
   it("set a template exactly when the page's tool is one", () => {
@@ -43,6 +44,17 @@ describe("template pages", () => {
       expect(/PDF/.test(metaTitle + metaDescription), slug).toBe(Boolean(template!.pdf));
       expect(existsSync(onDisk(`/templates/${slug}.pdf`)), slug).toBe(Boolean(template!.pdf));
     }
+  });
+
+  it("link first to the feature that replaces the spreadsheet", () => {
+    const first = (group: Parameters<typeof relatedLandingLinks>[0]) =>
+      relatedLandingLinks(group, "fr")[0].slug;
+    expect(first("staff-roster")).toBe("planning-personnel-restaurant");
+    expect(first("drink-costing")).toBe("gestion-stock-restaurant");
+    const links = relatedLandingLinks("allergen-chart", "en").map((link) => link.slug);
+    expect(links).toHaveLength(12);
+    expect(new Set(links).size).toBe(12);
+    expect(links).not.toContain("allergen-matrix-template");
   });
 
   it("download without a session: the proxy leaves /templates/ alone", () => {

@@ -9,6 +9,13 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.59.0] - 2026-12-30 · feat
+
+- **Five more free templates, ten in all.** An allergen chart that fills itself in from your ingredients, a four-week staff roster with labour cost, an opening and closing checklist with a till count, a monthly profit and loss with a dashboard, and a drink costing sheet for coffee, cocktails and wine by the glass. Each is an Excel file in French, English, Indonesian and Thai, with no account needed. The allergen chart and the checklist also come as a one-page PDF to print
+- **Twenty new pages explain them**, with steps, a worked example and answers to common questions. The allergen lists follow each country's official text, and the page names it
+- **The free tools now point first to the matching feature.** Under a template or calculator, the first link leads to the Epidom page that does the same job inside the app, for example from the roster file to staff scheduling
+- **On phones**, the new pages use the same compact layout as the other templates: download buttons right under the introduction, and a preview table that scrolls inside its frame
+
 ## [3.58.0] - 2026-12-30 · feat
 
 - **Five free templates, to download without an account.** A recipe costing sheet, a fridge temperature log, a kitchen cleaning schedule, a stock count and an opening budget with a 12-month forecast, each as an Excel file in French, English, Indonesian and Thai. The temperature log and the cleaning schedule also come as a one-page PDF to print. The files open in Excel, Google Sheets and LibreOffice

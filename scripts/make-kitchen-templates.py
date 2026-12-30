@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Builds the free kitchen templates of the search landing pages: five Excel
+"""Builds the free kitchen templates of the search landing pages: ten Excel
 workbooks (recipe costing, fridge temperatures, cleaning plan, stock count,
-opening budget) and two printable forms, one file per language, plus the previews the pages show.
+opening budget, allergen chart, staff roster, opening and closing checklist,
+profit and loss, drink costing) and four printable forms, one file per
+language, plus the previews the pages show.
 
     python3 scripts/make-kitchen-templates.py            # .xlsx + previews
     python3 scripts/make-kitchen-templates.py --html DIR # the printable forms as
@@ -625,6 +627,428 @@ def opening(l):
     preview(slug, file, [n_b, n_f, n_s, HELP[l]], n_s, tr(["Poste", "Montant d'exemple"], ["Group", "Example amount"], ["Kelompok", "Angka contoh"], ["หมวด", "ตัวเลขตัวอย่าง"])[l], out)
 
 
+# ── 6. Allergen chart ───────────────────────────────────────────────────────
+ALLERGEN_SLUG = tr("tableau-allergenes-restaurant", "allergen-matrix-template", "daftar-alergen-menu", "allergen-matrix-template-th")
+# fr: EU regulation 1169/2011 annex II. en: Food Standards Code (Australia, NZ), then the two extra ones of the UK and EU list.
+# id: BPOM regulation 31/2018 article 49. th: Ministry of Public Health notification 367, item 6. The last ones of id and th are extras.
+ALLERGENS = tr("Gluten;Crustacés;Œufs;Poissons;Arachides;Soja;Lait;Fruits à coque;Céleri;Moutarde;Sésame;Sulfites;Lupin;Mollusques".split(";"),
+               "Wheat;Gluten (rye, barley, oats);Crustacean;Mollusc;Egg;Fish;Milk;Peanut;Soy;Sesame;Tree nuts;Lupin;Sulphites;Celery (UK, EU);Mustard (UK, EU)".split(";"),
+               "Gluten;Telur;Ikan;Krustase;Moluska;Kacang tanah;Kedelai;Susu;Kacang pohon;Sulfit;Wijen (tambahan)".split(";"),
+               "กลูเตน;กุ้ง ปู กั้ง;ไข่;ปลา;ถั่วลิสง;ถั่วเหลือง;นม;ถั่วเปลือกแข็ง;ซัลไฟต์;หอย (เพิ่มเติม);งา (เพิ่มเติม)".split(";"))
+MARKS = tr(("oui", "traces"), ("yes", "may"), ("ya", "mungkin"), ("มี", "อาจมี"))
+
+
+def allergens(l):
+    slug, al, (yes, may) = ALLERGEN_SLUG[l], ALLERGENS[l], MARKS[l]
+    n_c, n_i, n_d = tr("Tableau", "Chart", "Tabel", "ตาราง")[l], tr("Ingrédients", "Ingredients", "Bahan", "วัตถุดิบ")[l], tr("Plats", "Dishes", "Menu", "เมนู")[l]
+    # ingredient: {allergen index: 1 contains, 2 may contain}
+    ING = tr([("Pâte brisée", {0: 1, 6: 1, 2: 2}), ("Œufs", {2: 1}), ("Crème liquide", {6: 1}), ("Lardons", {}), ("Vinaigrette maison", {9: 1, 11: 1}), ("Salade verte", {})],
+             [("Sourdough", {0: 1, 1: 1, 9: 2}), ("Eggs", {4: 1}), ("Feta", {6: 1}), ("Avocado", {}), ("Dukkah", {9: 1, 10: 1, 7: 2})],
+             [("Mie telur", {0: 1, 1: 1}), ("Telur", {1: 1}), ("Kecap manis", {6: 1, 0: 1}), ("Udang", {3: 1}), ("Saus kacang", {5: 1}), ("Sayur", {})],
+             [("เส้นจันท์", {}), ("กุ้งสด", {1: 1}), ("ไข่ไก่", {2: 1}), ("ถั่วลิสงคั่ว", {4: 1}), ("น้ำปลา", {3: 1}), ("เต้าหู้", {5: 1})])[l]
+    DISH = tr([("Quiche lorraine", [0, 1, 2, 3]), ("Salade de saison", [5, 4])], [("Avocado toast", [0, 3, 2]), ("Eggs with dukkah", [1, 0, 4])], [("Mie goreng udang", [0, 1, 2, 3, 5]), ("Gado-gado", [5, 1, 4])], [("ผัดไทยกุ้งสด", [0, 1, 2, 3, 4, 5]), ("ไข่เจียว", [2, 4])])[l]
+    NI, ND, K, n = 150, 40, 10, len(al)
+    il, dl = FIRST + NI - 1, FIRST + ND - 1
+    s = Sheet(n_i, tr("Allergènes de chaque ingrédient", "Allergens in each ingredient", "Alergen di setiap bahan", "สารก่อภูมิแพ้ในวัตถุดิบแต่ละอย่าง")[l],
+              tr(f"Lisez l'étiquette, puis choisissez « {yes} » ou « {may} ». Notez la date : sans date, le tableau affiche « à vérifier ».", f"Read the label, then choose “{yes}” (contains) or “{may}” (may contain). Add the date: without it, the chart says “to check”.", f"Baca label, lalu pilih “{yes}” atau “{may}”. Isi tanggal: tanpa tanggal, tabel menampilkan “cek dulu”.", f"อ่านฉลาก แล้วเลือก “{yes}” หรือ “{may}” ใส่วันที่ด้วย ถ้าไม่มีวันที่ ตารางจะขึ้นว่า “ต้องตรวจ”")[l], [30, 14] + [12] * n)
+    s.head([tr("Ingrédient", "Ingredient", "Bahan", "วัตถุดิบ")[l], tr("Étiquette lue le", "Label read on", "Label dibaca tgl", "วันที่อ่านฉลาก")[l]] + al)
+    s.heights[4] = 46
+    last = L(1 + n)
+    for i in range(NI):
+        r, d = FIRST + i, ING[i] if i < len(ING) else None
+        s.put(f"A{r}", d[0] if d else None, "text")
+        s.put(f"B{r}", D(YEAR, 1, 4) if d and i != len(ING) - 1 else None, "date")
+        for a in range(n):
+            s.put(f"{L(2 + a)}{r}", {1: yes, 2: may}.get(d[1].get(a)) if d else None, "text")
+    s.options(f"C{FIRST}:{last}{il}", [yes, may])
+    s.colour(f"C{FIRST}:{last}{il}", f'C{FIRST}="{yes}"', RED)
+    s.colour(f"C{FIRST}:{last}{il}", f'C{FIRST}="{may}"', AMBER)
+    p = Sheet(n_d, tr("Ce que contient chaque plat", "What goes into each dish", "Isi setiap menu", "ส่วนผสมของแต่ละเมนู")[l], tr("Choisissez les ingrédients dans la liste, sans oublier l'huile, la sauce et la garniture.", "Choose the ingredients from the list. Do not forget the oil, the sauce and the garnish.", "Pilih bahan dari daftar. Jangan lupa minyak, saus, dan taburan.", "เลือกวัตถุดิบจากรายการ อย่าลืมน้ำมัน ซอส และของโรยหน้า")[l], [32] + [18] * K)
+    p.head([tr("Plat", "Dish", "Menu", "เมนู")[l]] + [f"{tr('Ingrédient', 'Ingredient', 'Bahan', 'วัตถุดิบ')[l]} {i}" for i in range(1, K + 1)])
+    for i in range(ND):
+        r, d = FIRST + i, DISH[i] if i < len(DISH) else None
+        p.put(f"A{r}", d[0] if d else None, "text")
+        for k in range(K):
+            p.put(f"{L(1 + k)}{r}", ING[d[1][k]][0] if d and k < len(d[1]) else None, "text")
+    names = f"'{n_i}'!$A${FIRST}:$A${il}"
+    p.options(f"B{FIRST}:{L(K)}{dl}", names)
+    c = Sheet(n_c, tr("Tableau des allergènes de la carte", "Allergen chart for the menu", "Tabel alergen menu", "ตารางสารก่อภูมิแพ้ของเมนู")[l],
+              tr("Rempli tout seul depuis Plats et Ingrédients. ● : contient. (T) : traces possibles. Imprimez cette feuille.", "Filled in from Dishes and Ingredients. ● contains. (T) may contain. Print this sheet.", "Terisi otomatis dari sheet Menu dan Bahan. ● mengandung. (T) mungkin mengandung. Cetak sheet ini.", "กรอกให้เองจากหน้าเมนูและวัตถุดิบ ● คือมี (T) คืออาจมี พิมพ์หน้านี้ได้เลย")[l], [30] + [11] * n + [16])
+    todo, ok = tr(("à vérifier", "vérifié"), ("to check", "checked"), ("cek dulu", "sudah dicek"), ("ต้องตรวจ", "ตรวจแล้ว"))[l]
+    c.head([tr("Plat", "Dish", "Menu", "เมนู")[l]] + al + [tr("Étiquettes", "Labels", "Label", "ฉลาก")[l]])
+    c.heights[4] = 46
+    end, rows = L(n + 1), []
+    for i in range(ND):
+        r, d = FIRST + i, DISH[i] if i < len(DISH) else None
+        parts = [ING[x][1] for x in d[1]] if d else []
+        c.put(f"A{r}", d[0] if d else "", "ctext", f"IF('{n_d}'!A{r}=\"\",\"\",'{n_d}'!A{r})")
+        line = [d[0]] if d else None
+        for a in range(n):
+            col = f"'{n_i}'!{L(2 + a)}${FIRST}:{L(2 + a)}${il}"
+            count = lambda m: "+".join(f"IF('{n_d}'!${L(1 + k)}{r}=\"\",0,COUNTIFS({names},'{n_d}'!${L(1 + k)}{r},{col},\"{m}\"))" for k in range(K))
+            v = "●" if any(x.get(a) == 1 for x in parts) else "(T)" if any(x.get(a) == 2 for x in parts) else ""
+            c.put(f"{L(1 + a)}{r}", v, "ctext", f'IF($A{r}="","",IF({count(yes)}>0,"●",IF({count(may)}>0,"(T)","")))')
+            if d:
+                line.append(v)
+        seen = "+".join(f"IF('{n_d}'!{L(1 + k)}{r}=\"\",0,MIN(1,COUNTIFS({names},'{n_d}'!{L(1 + k)}{r},'{n_i}'!$B${FIRST}:$B${il},\">0\")))" for k in range(K))
+        st = (todo if any(x == len(ING) - 1 for x in d[1]) else ok) if d else ""
+        c.put(f"{end}{r}", st, "ctext", f"IF($A{r}=\"\",\"\",IF(OR(COUNTA('{n_d}'!B{r}:{L(K)}{r})=0,COUNTA('{n_d}'!B{r}:{L(K)}{r})>{seen}),\"{todo}\",\"{ok}\"))")
+        if d:
+            rows.append([line[0], ", ".join(al[a].split(" (")[0] for a in range(n) if line[1 + a] == "●") or "–", ", ".join(al[a].split(" (")[0] for a in range(n) if line[1 + a] == "(T)") or "–", st])
+    c.colour(f"B{FIRST}:{L(n)}{dl}", f'B{FIRST}="●"', RED)
+    c.colour(f"B{FIRST}:{L(n)}{dl}", f'B{FIRST}="(T)"', AMBER)
+    c.colour(f"{end}{FIRST}:{end}{dl}", f'{end}{FIRST}="{todo}"', AMBER)
+    c.colour(f"{end}{FIRST}:{end}{dl}", f'{end}{FIRST}="{ok}"', GREEN)
+    lines = tr(["Dans Ingrédients, inscrivez chaque produit que vous achetez et lisez son étiquette : les allergènes y sont écrits en gras ou soulignés.", "Tapez la date de lecture. Tant qu'un ingrédient n'a pas de date, les plats qui l'utilisent restent « à vérifier ».", "Dans Plats, choisissez les ingrédients de chaque plat, y compris huile de friture, sauces, bouillons et décor.", "Imprimez Tableau et gardez-le à la portée des clients. Réimprimez à chaque changement de carte ou de fournisseur.", "Ce fichier aide à s'organiser. Il ne remplace ni la lecture des étiquettes, ni la formation de l'équipe, ni l'avis d'un professionnel de l'hygiène."],
+               ["On Ingredients, list every product you buy and read its label: allergens are named there.", "Type the date you read it. Until an ingredient has a date, dishes using it stay “to check”.", "On Dishes, choose the ingredients of each dish, including frying oil, sauces, stock and garnish.", "Print Chart and keep it where staff and customers can see it. Print it again whenever the menu or a supplier changes.", "This file helps you stay organised. It does not replace reading labels, training your team or advice from a food safety professional."],
+               ["Di sheet Bahan, tulis setiap produk yang Anda beli dan baca labelnya: informasi alergen ada di dekat daftar bahan.", "Isi tanggal saat label dibaca. Selama tanggal kosong, menu yang memakai bahan itu tetap “cek dulu”.", "Di sheet Menu, pilih bahan setiap menu, termasuk minyak goreng, saus, kaldu, dan taburan.", "Cetak sheet Tabel dan simpan di tempat yang mudah dilihat. Cetak ulang setiap kali menu atau pemasok berubah.", "File ini membantu Anda rapi. File ini tidak menggantikan membaca label, melatih karyawan, atau saran ahli keamanan pangan."],
+               ["ในหน้าวัตถุดิบ ใส่สินค้าทุกอย่างที่ซื้อและอ่านฉลาก ข้อมูลสำหรับผู้แพ้อาหารจะอยู่บนฉลาก", "ใส่วันที่อ่านฉลาก ถ้ายังไม่มีวันที่ เมนูที่ใช้วัตถุดิบนั้นจะยังขึ้นว่า “ต้องตรวจ”", "ในหน้าเมนู เลือกวัตถุดิบของแต่ละจาน รวมน้ำมันทอด ซอส น้ำซุป และของโรยหน้า", "พิมพ์หน้าตารางและเก็บไว้ในที่ที่พนักงานและลูกค้าเห็น พิมพ์ใหม่ทุกครั้งที่เมนูหรือผู้ขายเปลี่ยน", "ไฟล์นี้ช่วยจัดระเบียบเท่านั้น ไม่ได้แทนการอ่านฉลาก การฝึกพนักงาน หรือคำแนะนำจากผู้เชี่ยวชาญด้านความปลอดภัยอาหาร"])[l]
+    file = f"{slug}.xlsx"
+    save(file, [c, s, p, help_sheet(l, lines, slug)])
+    preview(slug, file, [n_c, n_i, n_d, HELP[l]], n_c, tr(["Plat", "Contient", "Traces possibles", "Étiquettes"], ["Dish", "Contains", "May contain", "Labels"], ["Menu", "Mengandung", "Mungkin mengandung", "Label"], ["เมนู", "มี", "อาจมี", "ฉลาก"])[l], rows, f"{slug}.pdf")
+
+
+# ── 7. Staff roster ─────────────────────────────────────────────────────────
+ROSTER_SLUG = tr("planning-restaurant-excel", "restaurant-roster-template", "template-jadwal-shift-excel", "restaurant-roster-template-th")
+
+
+def roster(l):
+    slug = ROSTER_SLUG[l]
+    n_t, n_w, n_s = tr("Équipe", "Team", "Tim", "ทีม")[l], tr("Semaine", "Week", "Minggu", "สัปดาห์")[l], tr("Bilan", "Summary", "Ringkasan", "สรุป")[l]
+    TEAM = tr([("Camille", "Salle", 17, 35), ("Nadir", "Cuisine", 19, 39), ("Jo", "Salle", 16, 20)], [("Sam", "Barista", 32, 38), ("Alex", "Kitchen", 34, 38), ("Kim", "Floor", 31, 20)], [("Ayu", "Kasir", 20000, 40), ("Bagus", "Barista", 22000, 40), ("Dewi", "Dapur", 20000, 40)], [("ฝน", "บาริสต้า", 70, 48), ("ต้น", "ครัว", 75, 48), ("มิ้นท์", "เสิร์ฟ", 60, 24)])[l]
+    t = dt.time
+    SH = tr([(0, {1: (t(10), t(15)), 2: (t(10), t(15)), 4: (t(10), t(15)), 5: (t(10), t(15))}, 30), (0, {4: (t(18, 30), t(23)), 5: (t(18, 30), t(23, 30))}, 0), (1, {1: (t(9), t(17)), 2: (t(9), t(17)), 3: (t(9), t(17)), 4: (t(9), t(17)), 5: (t(9), t(17))}, 30), (2, {4: (t(18), t(23)), 5: (t(18), t(0, 30))}, 0)],
+            [(0, {0: (t(6, 30), t(14, 30)), 1: (t(6, 30), t(14, 30)), 2: (t(6, 30), t(14, 30)), 3: (t(6, 30), t(14, 30)), 4: (t(6, 30), t(14, 30))}, 30), (1, {0: (t(7), t(15)), 1: (t(7), t(15)), 3: (t(7), t(15)), 4: (t(7), t(15)), 5: (t(7), t(15))}, 30), (2, {4: (t(17), t(22)), 5: (t(8), t(15)), 6: (t(8), t(15))}, 30)],
+            [(0, {0: (t(8), t(16)), 1: (t(8), t(16)), 2: (t(8), t(16)), 3: (t(8), t(16)), 4: (t(8), t(16))}, 60), (1, {0: (t(8), t(16)), 2: (t(8), t(16)), 3: (t(15), t(23)), 4: (t(15), t(23)), 5: (t(15), t(23))}, 60), (2, {1: (t(15), t(23)), 2: (t(15), t(23)), 4: (t(15), t(23)), 5: (t(15), t(23)), 6: (t(15), t(23))}, 60)],
+            [(0, {0: (t(7), t(16)), 1: (t(7), t(16)), 2: (t(7), t(16)), 3: (t(7), t(16)), 4: (t(7), t(16))}, 60), (1, {1: (t(9), t(18)), 2: (t(9), t(18)), 3: (t(9), t(18)), 4: (t(9), t(18)), 5: (t(9), t(18))}, 60), (2, {5: (t(10), t(19)), 6: (t(10), t(19))}, 60)])[l]
+    sales = tr(6200, 11500, 14000000, 45000)[l]
+    NT, NL, NW = 25, 24, 4
+    tl, wl = FIRST + NT - 1, FIRST + NL - 1
+    e = Sheet(n_t, tr("Votre équipe", "Your team", "Tim Anda", "ทีมของคุณ")[l], WHITE[l], [26, 20, 22, 20])
+    e.head(tr(["Prénom", "Poste", "Coût d'une heure (chargé)", "Heures au contrat par semaine"], ["Name", "Role", "Cost per hour (with on-costs)", "Agreed hours per week"], ["Nama", "Posisi", "Biaya per jam", "Jam kerja per minggu"], ["ชื่อ", "ตำแหน่ง", "ค่าแรงต่อชั่วโมง", "ชั่วโมงที่ตกลงต่อสัปดาห์"])[l])
+    for i in range(NT):
+        d = TEAM[i] if i < len(TEAM) else (None,) * 4
+        for c, v, st in zip("ABCD", d, ("text", "text", "money", "num")):
+            e.put(f"{c}{FIRST + i}", v, st)
+    names, cost, contract = (f"'{n_t}'!${c}${FIRST}:${c}${tl}" for c in "ACD")
+    weeks, hours_by = [], {}
+    start0 = D(YEAR, 1, 4)  # a Monday
+    out, tot_h, tot_c = [], 0, 0
+    lab = tr(("Personnes présentes", "Heures du jour", "Coût de la semaine", "Ventes prévues HT", "Coût du personnel / ventes"), ("People on", "Hours that day", "Cost of the week", "Expected sales ex tax", "Labour cost / sales"), ("Jumlah orang", "Jam hari itu", "Biaya minggu ini", "Perkiraan omzet", "Biaya karyawan / omzet"), ("จำนวนคน", "ชั่วโมงของวัน", "ค่าแรงสัปดาห์นี้", "ยอดขายที่คาด (ก่อนภาษี)", "ค่าแรง / ยอดขาย"))[l]
+    for w in range(1, NW + 1):
+        s = Sheet(f"{n_w} {w}", f"{tr('Planning', 'Roster', 'Jadwal shift', 'ตารางกะ')[l]} · {n_w} {w}", tr("Une ligne par service : début, fin, pause en minutes. Deux services le même jour : deux lignes pour la même personne.", "One line per shift pattern: start, finish, break in minutes. Split shift: use two lines for the same person.", "Satu baris per orang: jam masuk, jam pulang, istirahat (menit). Shift terpisah: pakai dua baris untuk orang yang sama.", "หนึ่งบรรทัดต่อคน: เวลาเข้า เวลาออก พักกี่นาที ถ้าทำสองช่วงในวันเดียวให้ใช้สองบรรทัด")[l], [20] + [7.5] * 14 + [9, 10, 12] + [7] * 7)
+        s.head([tr("Prénom", "Name", "Nama", "ชื่อ")[l]] + [x for d in range(7) for x in (DAYS[l][d], "→")] + tr(["Pause (min)", "Heures", "Coût"], ["Break (min)", "Hours", "Cost"], ["Istirahat (menit)", "Jam", "Biaya"], ["พัก (นาที)", "ชั่วโมง", "ค่าแรง"])[l] + [f"{x} (h)" for x in DAYS[l]])
+        s.put("Q1", tr("Lundi", "Monday", "Senin", "วันจันทร์")[l], "ctext")
+        if w == 1:
+            s.put("R1", start0, "date")
+        else:
+            s.put("R1", start0 + dt.timedelta(7 * (w - 1)), "cdate", f"'{n_w} {w - 1}'!R1+7")
+        dayh, dayn, wc = [0] * 7, [0] * 7, 0
+        for i in range(NL):
+            r = FIRST + i
+            d = SH[i] if w == 1 and i < len(SH) else None
+            s.put(f"A{r}", TEAM[d[0]][0] if d else None, "text")
+            tot = 0
+            for g in range(7):
+                a, b = d[1].get(g, (None, None)) if d else (None, None)
+                s.put(f"{L(1 + 2 * g)}{r}", a, "time")
+                s.put(f"{L(2 + 2 * g)}{r}", b, "time")
+                if a:
+                    h = ((b.hour * 60 + b.minute - a.hour * 60 - a.minute) % 1440 - d[2]) / 60
+                    tot += h
+                    dayh[g] += h
+                    dayn[g] += 1
+            s.put(f"P{r}", d[2] if d else None, "num")
+            for g in range(7):  # hours of that day, past midnight included
+                x, y = L(1 + 2 * g), L(2 + 2 * g)
+                p_ = d[1].get(g) if d else None
+                v = ((p_[1].hour * 60 + p_[1].minute - p_[0].hour * 60 - p_[0].minute) % 1440 - d[2]) / 60 if p_ else ""
+                s.put(f"{L(18 + g)}{r}", v, "cnum", f'IF(OR({x}{r}="",{y}{r}=""),"",ROUND(IF({y}{r}<{x}{r},{y}{r}+1-{x}{r},{y}{r}-{x}{r})*24-$P{r}/60,2))')
+            s.put(f"Q{r}", round(tot, 6) if d else "", "cnum", f'IF($A{r}="","",SUM(S{r}:Y{r}))')
+            k = tot * TEAM[d[0]][2] if d else 0
+            wc += k
+            s.put(f"R{r}", k if d else "", "cmoney", f'IF($A{r}="","",Q{r}*IFERROR(INDEX({cost},MATCH($A{r},{names},0)),0))')
+            if d:
+                hours_by[d[0]] = hours_by.get(d[0], 0) + tot
+                out.append([TEAM[d[0]][0]] + [f"{a[0]:%H:%M}–{a[1]:%H:%M}" if (a := d[1].get(g)) else "" for g in range(7)] + [f"{tot:g}".replace(".", "," if l in ("fr", "id") else ".")])
+        s.options(f"A{FIRST}:A{wl}", names)
+        r = wl + 1
+        s.put(f"A{r}", lab[0], "ctext")
+        s.put(f"A{r + 1}", lab[1], "ctext")
+        for g in range(7):
+            x, y = L(1 + 2 * g), L(2 + 2 * g)
+            s.put(f"{x}{r}", dayn[g], "cnum", f"COUNT({x}{FIRST}:{x}{wl})")
+            s.put(f"{y}{r}", None, "ctext")
+            s.put(f"{x}{r + 1}", round(dayh[g], 6), "cnum", f"SUM({L(18 + g)}{FIRST}:{L(18 + g)}{wl})")
+            s.put(f"{y}{r + 1}", None, "ctext")
+        s.put(f"P{r}", None, "ctext")
+        s.put(f"Q{r}", round(sum(dayh), 6), "cnum", f"SUM(Q{FIRST}:Q{wl})")
+        s.put(f"R{r}", wc, "cmoney", f"SUM(R{FIRST}:R{wl})")
+        r += 3
+        s.put(f"A{r}", lab[2], "ctext"); s.put(f"B{r}", wc, "cmoney", f"R{wl + 1}")
+        s.put(f"A{r + 1}", lab[3], "ctext"); s.put(f"B{r + 1}", sales if w == 1 else None, "money")
+        s.put(f"A{r + 2}", lab[4], "ctext"); s.put(f"B{r + 2}", wc / sales if w == 1 else "", "cpct", f'IF(SUM(B{r + 1})=0,"",B{r}/B{r + 1})')
+        s.widths[1] = 11
+        if w == 1:
+            tot_h, tot_c = sum(dayh), wc
+        weeks.append(s)
+    b = Sheet(n_s, tr("Heures par personne, sur quatre semaines", "Hours per person over four weeks", "Jam per orang selama empat minggu", "ชั่วโมงต่อคน สี่สัปดาห์")[l], tr("Calculé tout seul. Rouge : plus d'heures que prévu au contrat.", "Calculated for you. Red: more hours than agreed.", "Terhitung otomatis. Merah: jam melebihi kesepakatan.", "คำนวณให้เอง สีแดงคือเกินชั่วโมงที่ตกลง")[l], [26, 16, 14, 14, 14, 14, 16])
+    b.head([tr("Prénom", "Name", "Nama", "ชื่อ")[l], tr("Contrat (h)", "Agreed (h)", "Kesepakatan (jam)", "ที่ตกลง (ชม.)")[l]] + [f"{n_w} {w}" for w in range(1, NW + 1)] + [tr("Écart total (h)", "Total difference (h)", "Selisih total (jam)", "ต่างรวม (ชม.)")[l]])
+    for i in range(NT):
+        r, d = FIRST + i, TEAM[i] if i < len(TEAM) else None
+        b.put(f"A{r}", d[0] if d else "", "ctext", f"IF('{n_t}'!A{r}=\"\",\"\",'{n_t}'!A{r})")
+        b.put(f"B{r}", d[3] if d else "", "cnum", f"IF($A{r}=\"\",\"\",'{n_t}'!D{r})")
+        for w in range(1, NW + 1):
+            ref = f"'{n_w} {w}'!"
+            b.put(f"{L(1 + w)}{r}", (round(hours_by.get(i, 0), 6) if w == 1 else 0) if d else "", "cnum", f'IF($A{r}="","",SUMIF({ref}$A${FIRST}:$A${wl},$A{r},{ref}$Q${FIRST}:$Q${wl}))')
+        # only the weeks that are planned count
+        b.put(f"G{r}", round(hours_by.get(i, 0) - d[3], 6) if d else "", "cnum", f'IF($A{r}="","",SUM(C{r}:F{r})-B{r}*COUNTIF(C{r}:F{r},">0"))')
+    b.colour(f"C{FIRST}:F{FIRST + NT - 1}", f'AND($A{FIRST}<>"",SUM(C{FIRST})>SUM($B{FIRST}))', RED)
+    lines = tr(["Dans Équipe, tapez les prénoms, le coût d'une heure charges comprises et les heures du contrat.", "Dans Semaine 1, changez la date du lundi : les autres semaines suivent. Tapez les heures comme 09:00.", "Un service qui finit après minuit est compté correctement : 18:00 → 00:30 donne six heures et demie.", "Pour une coupure, utilisez deux lignes pour la même personne. Bilan additionne les deux.", "Le fichier compte des heures. Il ne connaît ni votre convention collective, ni les majorations, ni les repos obligatoires : vérifiez-les avant d'afficher le planning."],
+               ["On Team, type the names, the cost of one hour including on-costs, and the agreed hours.", "On Week 1, change the Monday date: the other weeks follow. Type times like 09:00.", "A shift that ends after midnight is counted correctly: 18:00 → 00:30 is six and a half hours.", "For a split shift, use two lines for the same person. Summary adds them together.", "The file counts hours. It does not know your award, penalty rates or minimum rest between shifts: check those before you publish the roster."],
+               ["Di sheet Tim, isi nama, biaya per jam, dan jam kerja yang disepakati.", "Di Minggu 1, ganti tanggal hari Senin: minggu lain mengikuti. Tulis jam seperti 09:00.", "Shift yang selesai lewat tengah malam tetap benar: 18:00 → 00:30 dihitung enam setengah jam.", "Untuk shift terpisah, pakai dua baris untuk orang yang sama. Ringkasan menjumlahkannya.", "File ini menghitung jam. Aturan lembur, hari libur, dan istirahat minimum tidak dihitung: cek dulu aturan ketenagakerjaan yang berlaku."],
+               ["ในหน้าทีม ใส่ชื่อ ค่าแรงต่อชั่วโมง และชั่วโมงที่ตกลงกัน", "ในสัปดาห์ 1 เปลี่ยนวันที่ของวันจันทร์ สัปดาห์อื่นจะเปลี่ยนตาม พิมพ์เวลาแบบ 09:00", "กะที่เลิกหลังเที่ยงคืนนับถูกต้อง: 18:00 → 00:30 คือหกชั่วโมงครึ่ง", "ถ้าทำสองช่วงในวันเดียว ใช้สองบรรทัดสำหรับคนเดียวกัน หน้าสรุปจะรวมให้", "ไฟล์นี้นับชั่วโมงเท่านั้น ไม่ได้คิดค่าล่วงเวลา วันหยุด หรือเวลาพักตามกฎหมาย ตรวจสอบก่อนประกาศตาราง"])[l]
+    file = f"{slug}.xlsx"
+    save(file, [e, *weeks, b, help_sheet(l, lines, slug)])
+    out.append([lab[4], "", "", "", "", "", "", "", pct(tot_c / sales, l)])
+    preview(slug, file, [n_t, f"{n_w} 1 – {NW}", n_s, HELP[l]], f"{n_w} 1", [tr("Prénom", "Name", "Nama", "ชื่อ")[l]] + DAYS[l] + [tr("Heures", "Hours", "Jam", "ชั่วโมง")[l]], out)
+
+
+# ── 8. Opening and closing checklist ────────────────────────────────────────
+CHECK_SLUG = tr("check-list-ouverture-fermeture-restaurant", "restaurant-opening-closing-checklist", "sop-buka-tutup-cafe", "opening-closing-checklist-th")
+OPEN_TASKS = tr("Désactiver l'alarme, allumer lumières et ventilation;Relever la température de chaque frigo;Vérifier les livraisons et ranger le frais d'abord;Contrôler les dates et la rotation des produits;Se laver les mains, tenue propre;Allumer fours, plaques et machine à café;Mise en place : préparations du jour;Nettoyer tables, chaises et sanitaires;Compter le fond de caisse;Allumer la caisse, tester l'imprimante et le terminal de carte;Mettre à jour plats du jour et ruptures;Briefing : réservations, allergènes, suggestions;Sortir la terrasse et l'enseigne;Ouvrir la porte à l'heure".split(";"),
+                "Turn off the alarm, lights and ventilation on;Write down each fridge temperature;Check deliveries and put chilled food away first;Check use-by dates and rotate stock;Wash hands, clean uniform on;Turn on ovens, grill and coffee machine;Dial in the grinder and taste a shot;Prep list for the day done;Wipe tables, chairs and toilets;Count the float;Turn on the till, test the printer and card terminal;Update specials and sold-out items;Team brief: bookings, allergens, specials;Signs and outdoor seating out, doors open on time".split(";"),
+                "Matikan alarm, nyalakan lampu dan ventilasi;Catat suhu setiap kulkas;Cek barang datang, simpan bahan dingin lebih dulu;Cek tanggal kedaluwarsa, pakai yang lama dulu (FIFO);Cuci tangan, seragam bersih;Nyalakan mesin kopi, kompor, dan showcase;Kalibrasi grinder dan cicipi espresso;Siapkan bahan untuk hari ini;Bersihkan meja, kursi, dan toilet;Hitung uang modal kasir;Nyalakan kasir, tes printer dan QRIS;Perbarui menu habis dan promo hari ini;Briefing tim: menu, target, pembagian tugas;Pasang papan nama, buka tepat waktu".split(";"),
+                "ปิดสัญญาณกันขโมย เปิดไฟและระบบระบายอากาศ;จดอุณหภูมิตู้เย็นทุกตู้;ตรวจรับของ เก็บของสดก่อน;เช็กวันหมดอายุ ใช้ของเก่าก่อน;ล้างมือ ใส่ชุดสะอาด;เปิดเครื่องชงกาแฟ เตา และตู้แช่;ปรับเบอร์บดและชิมช็อตแรก;เตรียมวัตถุดิบของวัน;เช็ดโต๊ะ เก้าอี้ และทำความสะอาดห้องน้ำ;นับเงินทอนตั้งต้น;เปิดเครื่องคิดเงิน ทดสอบเครื่องพิมพ์และ QR พร้อมเพย์;อัปเดตเมนูที่หมดและโปรโมชัน;ประชุมสั้นก่อนเปิดร้าน;ตั้งป้าย เปิดร้านตรงเวลา".split(";"))
+CLOSE_TASKS = tr("Dernière commande annoncée en cuisine;Refroidir vite et filmer les préparations, noter la date;Jeter et noter les pertes;Nettoyer plans de travail, plaques et hotte;Laver et désinfecter planches et couteaux;Nettoyer la machine à café;Laver le sol, vider les poubelles;Relever la température de chaque frigo;Compter la caisse, comparer au total attendu;Imprimer le rapport du jour, mettre l'argent au coffre;Noter ce qu'il faut commander demain;Rentrer la terrasse, vérifier les toilettes;Couper gaz, fours et lumières;Fermer portes et fenêtres, activer l'alarme".split(";"),
+                 "Last orders called to the kitchen;Cool food quickly, cover it, label with the date;Bin and record waste;Clean benches, grill and range hood;Wash and sanitise boards and knives;Backflush and clean the coffee machine;Mop floors, empty bins;Write down each fridge temperature;Count the till, compare with the expected total;Print the day's report, cash in the safe;Write tomorrow's order list;Bring in outdoor seating, check the toilets;Gas, ovens and lights off;Lock doors and windows, alarm on".split(";"),
+                 "Umumkan last order ke dapur;Dinginkan, tutup, dan beri tanggal sisa bahan;Buang dan catat bahan terbuang;Bersihkan meja kerja, kompor, dan exhaust;Cuci dan sanitasi talenan serta pisau;Backflush dan bersihkan mesin kopi;Pel lantai, buang sampah;Catat suhu setiap kulkas;Hitung uang kasir, bandingkan dengan laporan;Tutup shift di kasir, simpan uang di brankas;Tulis daftar belanja besok;Masukkan kursi luar, cek toilet;Matikan gas, kompor, dan lampu;Kunci pintu dan jendela, nyalakan alarm".split(";"),
+                 "แจ้งครัวว่ารับออเดอร์สุดท้าย;ทำให้เย็นเร็ว ปิดฝา ติดวันที่;ทิ้งและจดของเสีย;ทำความสะอาดโต๊ะเตรียม เตา และฮูด;ล้างและฆ่าเชื้อเขียงกับมีด;ล้างย้อนและเช็ดเครื่องชงกาแฟ;ถูพื้น ทิ้งขยะ;จดอุณหภูมิตู้เย็นทุกตู้;นับเงินในลิ้นชัก เทียบกับยอดในระบบ;ปิดกะ เก็บเงินเข้าตู้เซฟ;จดรายการสั่งของพรุ่งนี้;เก็บโต๊ะด้านนอก เช็กห้องน้ำ;ปิดแก๊ส เตา และไฟ;ล็อกประตูหน้าต่าง เปิดสัญญาณกันขโมย".split(";"))
+
+
+def checklist(l):
+    slug = CHECK_SLUG[l]
+    n_o, n_c, n_k = tr("Ouverture", "Opening", "Buka", "เปิดร้าน")[l], tr("Fermeture", "Closing", "Tutup", "ปิดร้าน")[l], tr("Caisse", "Till count", "Kas", "เงินสด")[l]
+    ini = tr("CM", "SJ", "AY", "ฝน")[l]
+    sheets, N = [], 30
+    done = tr("Fait", "Done", "Selesai", "เสร็จแล้ว")[l]
+    for name, tasks, nex in ((n_o, OPEN_TASKS[l], len(OPEN_TASKS[l])), (n_c, CLOSE_TASKS[l], 12)):
+        s = Sheet(name, f"{tr('Check-list', 'Checklist', 'Checklist', 'เช็กลิสต์')[l]} · {name}", tr("Mettez vos initiales dans la case du jour quand la tâche est faite. Changez, ajoutez ou effacez des tâches.", "Write your initials in the day's cell when the task is done. Change, add or delete tasks.", "Tulis paraf di kolom hari saat tugas selesai. Ubah, tambah, atau hapus tugas sesuai tempat Anda.", "ลงชื่อย่อในช่องของวันเมื่อทำเสร็จ แก้ เพิ่ม หรือลบงานได้")[l], [6, 58] + [9] * 7)
+        s.head(["#", tr("Tâche", "Task", "Tugas", "งาน")[l]] + DAYS[l])
+        last = FIRST + N - 1
+        for i in range(N):
+            r = FIRST + i
+            t = tasks[i] if i < len(tasks) else None
+            s.put(f"A{r}", i + 1 if t else "", "cnum", f'IF(B{r}="","",ROW()-{FIRST - 1})')
+            s.put(f"B{r}", t, "text")
+            for g in range(7):
+                s.put(f"{L(2 + g)}{r}", ini if t and g == 0 and i < nex else None, "text")
+        r = last + 1
+        s.put(f"A{r}", None, "ctext")
+        s.put(f"B{r}", done, "ctext")
+        for g in range(7):
+            c = L(2 + g)
+            s.put(f"{c}{r}", nex / len(tasks) if g == 0 else 0, "cpct", f"IF(COUNTA($B{FIRST}:$B{last})=0,0,COUNTIFS($B{FIRST}:$B{last},\"<>\",{c}{FIRST}:{c}{last},\"<>\")/COUNTA($B{FIRST}:$B{last}))")
+        s.colour(f"C{r}:I{r}", f"C{r}=1", GREEN)
+        s.colour(f"C{r}:I{r}", f"AND(C{r}>0,C{r}<1)", AMBER)
+        sheets.append(s)
+    k = Sheet(n_k, tr("Comptage de la caisse, une ligne par jour", "Counting the till, one line per day", "Hitung kas, satu baris per hari", "นับเงินสด หนึ่งบรรทัดต่อวัน")[l], WHITE[l], [14, 16, 18, 18, 18, 16, 14, 30])
+    k.head(tr(["Jour", "Fond de caisse", "Ventes en espèces (caisse)", "Sorties d'espèces", "Espèces comptées", "Attendu", "Écart", "Explication"], ["Day", "Float", "Cash sales (till report)", "Cash paid out", "Cash counted", "Expected", "Difference", "Reason"], ["Hari", "Modal kas", "Penjualan tunai (laporan kasir)", "Uang keluar", "Uang dihitung", "Seharusnya", "Selisih", "Alasan"], ["วัน", "เงินทอนตั้งต้น", "ยอดขายเงินสด (จากระบบ)", "เงินสดจ่ายออก", "เงินที่นับได้", "ควรมี", "ส่วนต่าง", "สาเหตุ"])[l])
+    v = tr((150, 412.5, 20, 540.5), (300, 684, 25, 959), (500000, 1850000, 100000, 2245000), (1000, 4250, 200, 5030))[l]
+    for g in range(7):
+        r, d = FIRST + g, v if g == 0 else (None,) * 4
+        k.put(f"A{r}", DAYS[l][g], "text")
+        for c, x in zip("BCDE", d):
+            k.put(f"{c}{r}", x, "money")
+        k.put(f"F{r}", v[0] + v[1] - v[2] if g == 0 else "", "cmoney", f'IF(B{r}="","",B{r}+C{r}-D{r})')
+        k.put(f"G{r}", round(v[3] - v[0] - v[1] + v[2], 2) if g == 0 else "", "cmoney", f'IF(OR(F{r}="",E{r}=""),"",ROUND(E{r}-F{r},2))')
+        k.put(f"H{r}", None, "text")
+    k.colour("G5:G11", 'AND(G5<>"",SUM(G5)<>0)', RED)
+    k.colour("G5:G11", 'AND(G5<>"",SUM(G5)=0)', GREEN)
+    lines = tr(["Lisez les deux listes avec votre équipe et adaptez-les : ajoutez vos machines, effacez ce qui ne vous concerne pas.", "Une personne par liste et par jour. Elle met ses initiales, pas une croix : on sait à qui poser la question.", "La ligne Fait passe au vert quand tout est coché.", "Dans Caisse, écrivez le fond, les ventes en espèces et l'argent compté. L'écart se calcule tout seul.", "Copiez le fichier chaque lundi, ou imprimez le PDF et affichez-le près de la porte de service."],
+               ["Read both lists with your team and adapt them: add your machines, delete what does not apply.", "One person per list per day. They write initials, not a tick, so you know who to ask.", "The Done line turns green when everything is signed.", "On Till count, write the float, cash sales and counted cash. The difference is calculated.", "Copy the file each Monday, or print the PDF and hang it by the staff door."],
+               ["Baca kedua daftar bersama tim dan sesuaikan: tambah alat Anda, hapus yang tidak perlu.", "Satu orang per daftar per hari. Tulis paraf, bukan centang, supaya jelas siapa yang mengerjakan.", "Baris Selesai menjadi hijau saat semua sudah diparaf.", "Di sheet Kas, isi modal, penjualan tunai, dan uang yang dihitung. Selisih terhitung otomatis.", "Salin file setiap Senin, atau cetak PDF dan tempel di dekat pintu karyawan."],
+               ["อ่านทั้งสองรายการกับทีมแล้วปรับให้เข้ากับร้าน เพิ่มเครื่องของคุณ ลบสิ่งที่ไม่ใช้", "หนึ่งคนต่อหนึ่งรายการต่อวัน ลงชื่อย่อ ไม่ใช่แค่ติ๊ก จะได้รู้ว่าถามใคร", "แถวเสร็จแล้วจะเป็นสีเขียวเมื่อลงชื่อครบ", "ในหน้าเงินสด ใส่เงินทอนตั้งต้น ยอดขายเงินสด และเงินที่นับได้ ส่วนต่างคำนวณให้เอง", "คัดลอกไฟล์ทุกวันจันทร์ หรือพิมพ์ PDF ติดไว้ใกล้ประตูพนักงาน"])[l]
+    file = f"{slug}.xlsx"
+    save(file, [*sheets, k, help_sheet(l, lines, slug)])
+    o, c = OPEN_TASKS[l], CLOSE_TASKS[l]
+    preview(slug, file, [n_o, n_c, n_k, HELP[l]], f"{n_o} / {n_c}", [n_o, n_c], [[o[i], c[i]] for i in (0, 1, 3, 9, 10, 12)], f"{slug}.pdf")
+
+
+# ── 9. Profit and loss, month by month ──────────────────────────────────────
+PNL_SLUG = tr("tableau-de-bord-restaurant-excel", "restaurant-profit-and-loss-template", "laporan-keuangan-cafe-excel", "restaurant-profit-and-loss-template-th")
+
+
+def pnl(l):
+    slug = PNL_SLUG[l]
+    n_m, n_d = tr("Mois par mois", "Month by month", "Per bulan", "รายเดือน")[l], tr("Tableau de bord", "Dashboard", "Dashboard", "แดชบอร์ด")[l]
+    mul = tr(1, 1.8, 4000, 25)[l]
+    G = tr((("Ventes", ["Repas sur place", "Boissons", "Vente à emporter et livraison"]), ("Achats consommés", ["Nourriture", "Boissons", "Emballages"]), ("Personnel", ["Salaires bruts", "Charges patronales", "Extras"]), ("Autres charges", ["Loyer et charges", "Énergie et eau", "Commissions (livraison, carte)", "Assurances et comptable", "Logiciels et téléphone", "Entretien et réparations", "Publicité", "Intérêts d'emprunt"])),
+           (("Sales", ["Dine-in food", "Drinks", "Takeaway and delivery"]), ("Cost of goods sold", ["Food", "Drinks", "Packaging"]), ("Labour", ["Wages", "Super, leave and payroll taxes", "Casual staff"]), ("Other costs", ["Rent and outgoings", "Power, gas and water", "Commissions (delivery, card)", "Insurance and accounting", "Software and phone", "Repairs and maintenance", "Marketing", "Loan interest"])),
+           (("Pendapatan", ["Makanan (makan di tempat)", "Minuman", "Take away dan ojek online"]), ("HPP (bahan terpakai)", ["Bahan makanan", "Bahan minuman", "Kemasan"]), ("Karyawan", ["Gaji", "THR dan BPJS", "Tenaga harian"]), ("Biaya operasional", ["Sewa tempat", "Listrik, air, gas", "Komisi aplikasi dan QRIS", "Pajak dan izin", "Aplikasi dan internet", "Perbaikan alat", "Promosi", "Bunga pinjaman"])),
+           (("รายได้", ["อาหาร (ทานที่ร้าน)", "เครื่องดื่ม", "กลับบ้านและเดลิเวอรี"]), ("ต้นทุนขาย", ["วัตถุดิบอาหาร", "วัตถุดิบเครื่องดื่ม", "บรรจุภัณฑ์"]), ("พนักงาน", ["เงินเดือน", "ประกันสังคมและสวัสดิการ", "พนักงานรายวัน"]), ("ค่าใช้จ่ายอื่น", ["ค่าเช่า", "ค่าน้ำ ค่าไฟ แก๊ส", "ค่าคอมมิชชัน (เดลิเวอรี บัตร)", "ประกันและบัญชี", "ซอฟต์แวร์และอินเทอร์เน็ต", "ซ่อมบำรุง", "การตลาด", "ดอกเบี้ยเงินกู้"])))[l]
+    base = [[14000, 6000, 3000], [5200, 1400, 260], [5600, 1500, 400], [2600, 780, 720, 380, 140, 200, 150, 110]]
+    grow = [1, 0.94, 1.08]
+    rnd = tr(10, 10, 10000, 100)[l]
+    val = lambda g, i, m: round(base[g][i] * mul * (grow[m] if g != 3 or i in (1, 2) else 1) / rnd) * rnd
+    s = Sheet(n_m, tr("Résultat mois par mois, hors taxe", "Profit and loss by month, excluding tax", "Laporan laba rugi per bulan", "งบกำไรขาดทุนรายเดือน (ก่อนภาษี)")[l], tr("Tapez vos montants hors taxe, un mois par colonne. Changez les noms des lignes si besoin.", "Type your amounts excluding tax, one month per column. Rename lines if you need to.", "Isi angka Anda, satu bulan per kolom. Nama baris boleh diganti.", "กรอกยอดก่อนภาษี หนึ่งเดือนต่อคอลัมน์ เปลี่ยนชื่อบรรทัดได้")[l], [34] + [12] * 12 + [14, 12])
+    yr, share = tr(("Année", "% des ventes"), ("Year", "% of sales"), ("Setahun", "% dari omzet"), ("ทั้งปี", "% ของยอดขาย"))[l]
+    s.head([str(YEAR)] + [x[:9] if l != "th" else x for x in MONTHS[l]] + [yr, share])
+    TOT = tr("Total", "Total", "Total", "รวม")[l]
+    r, tot_rows, tv = FIRST, [], []
+    for g, (gname, items) in enumerate(G):
+        s.put(f"A{r}", gname, "chead")
+        for c in range(1, 15):
+            s.put(f"{L(c)}{r}", None, "chead")
+        r += 1
+        a = r
+        for i, it in enumerate(items):
+            s.put(f"A{r}", it, "text")
+            for m in range(12):
+                s.put(f"{L(1 + m)}{r}", val(g, i, m) if m < 3 else None, "money")
+            y = sum(val(g, i, m) for m in range(3))
+            s.put(f"N{r}", y, "cmoney", f"SUM(B{r}:M{r})")
+            tv.append((r, y))
+            r += 1
+        tot_rows.append(r)
+        s.put(f"A{r}", f"{TOT} · {gname}", "ctext")
+        for m in range(12):
+            s.put(f"{L(1 + m)}{r}", sum(val(g, i, m) for i in range(len(items))) if m < 3 else 0, "cmoney", f"SUM({L(1 + m)}{a}:{L(1 + m)}{r - 1})")
+        y = sum(val(g, i, m) for i in range(len(items)) for m in range(3))
+        s.put(f"N{r}", y, "cmoney", f"SUM(B{r}:M{r})")
+        tv.append((r, y))
+        r += 1
+    S_, C_, P_, O_ = tot_rows
+    T = lambda g, m: sum(val(g, i, m) for i in range(len(G[g][1])))
+    gross, res = tr(("Marge brute", "Résultat"), ("Gross profit", "Profit"), ("Laba kotor", "Laba bersih"), ("กำไรขั้นต้น", "กำไรสุทธิ"))[l]
+    R1, R2 = r, r + 1
+    for rr, nm, fm, fn in ((R1, gross, "{c}%d-{c}%d" % (S_, C_), lambda m: T(0, m) - T(1, m)), (R2, res, "{c}%d-{c}%d-{c}%d-{c}%d" % (S_, C_, P_, O_), lambda m: T(0, m) - T(1, m) - T(2, m) - T(3, m))):
+        s.put(f"A{rr}", nm, "chead")
+        for m in range(12):
+            s.put(f"{L(1 + m)}{rr}", fn(m) if m < 3 else 0, "cmoney", fm.format(c=L(1 + m)))
+        y = sum(fn(m) for m in range(3))
+        s.put(f"N{rr}", y, "cmoney", f"SUM(B{rr}:M{rr})")
+        tv.append((rr, y))
+    sy = dict(tv)[S_]
+    for rr, y in tv:
+        s.put(f"O{rr}", y / sy, "cpct", f'IF($N${S_}=0,"",N{rr}/$N${S_})')
+    s.colour(f"B{R2}:N{R2}", f"B{R2}<0", RED)
+    s.colour(f"B{R2}:N{R2}", f"B{R2}>0", GREEN)
+
+    # dashboard for one chosen month
+    d = Sheet(n_d, tr("Tableau de bord du mois", "Dashboard of the month", "Dashboard bulan ini", "แดชบอร์ดประจำเดือน")[l], tr("Choisissez le mois en B4 et vos objectifs en colonne E. Le reste se calcule.", "Choose the month in B4 and your targets in column E. The rest is calculated.", "Pilih bulan di B4 dan target Anda di kolom E. Sisanya dihitung otomatis.", "เลือกเดือนที่ B4 และใส่เป้าหมายในคอลัมน์ E ที่เหลือคำนวณให้")[l], [36, 18, 18, 18, 18, 20], freeze=False)
+    mlist = [x[:9] if l != "th" else x for x in MONTHS[l]]
+    d.put("A4", tr("Mois", "Month", "Bulan", "เดือน")[l], "ctext")
+    d.put("B4", mlist[2], "text")
+    d.options("B4", f"'{n_m}'!$B$4:$M$4")
+    idx = f"MATCH($B$4,'{n_m}'!$B$4:$M$4,0)"
+    d.head(tr(["Indicateur", "Ce mois", "Mois précédent", "% des ventes", "Votre objectif", "Verdict"], ["Figure", "This month", "Month before", "% of sales", "Your target", "Verdict"], ["Angka", "Bulan ini", "Bulan sebelumnya", "% dari omzet", "Target Anda", "Status"], ["ตัวเลข", "เดือนนี้", "เดือนก่อน", "% ของยอดขาย", "เป้าของคุณ", "ผล"])[l], 6)
+    ok, bad = tr(("Dans l'objectif", "À regarder"), ("On target", "Look into it"), ("Sesuai target", "Perlu dicek"), ("ตามเป้า", "ต้องดู"))[l]
+    prime = tr("Achats + personnel", "Prime cost (goods + labour)", "Prime cost (HPP + karyawan)", "ต้นทุนหลัก (วัตถุดิบ + พนักงาน)")[l]
+    row = lambda x: f"'{n_m}'!$B${x}:$M${x}"
+    IND = [(G[0][0], [S_], lambda m: T(0, m), None, 0), (G[1][0], [C_], lambda m: T(1, m), 0.3, 1), (G[2][0], [P_], lambda m: T(2, m), 0.33, 1), (prime, [C_, P_], lambda m: T(1, m) + T(2, m), 0.63, 1), (G[3][0], [O_], lambda m: T(3, m), 0.25, 1), (res, [R2], lambda m: T(0, m) - T(1, m) - T(2, m) - T(3, m), 0.1, -1)]
+    out = []
+    for i, (nm, rs, fn, goal, sense) in enumerate(IND):
+        r = 7 + i
+        get = lambda off: "+".join(f"INDEX({row(x)},1,{idx}{off})" for x in rs)
+        d.put(f"A{r}", nm, "ctext")
+        d.put(f"B{r}", fn(2), "cmoney", get(""))
+        d.put(f"C{r}", fn(1), "cmoney", f'IF({idx}=1,"",{get("-1")})')
+        sh = fn(2) / T(0, 2)
+        d.put(f"D{r}", sh, "cpct", f'IF(SUM($B$7)=0,"",B{r}/$B$7)')
+        d.put(f"E{r}", goal, "pct" if goal else "ctext")
+        v = "" if not goal else (ok if (sh <= goal if sense == 1 else sh >= goal) else bad)
+        d.put(f"F{r}", v, "ctext", None if not goal else f'IF(OR(D{r}="",E{r}=""),"",IF(D{r}{"<=" if sense == 1 else ">="}E{r},"{ok}","{bad}"))')
+        out.append([nm, money(fn(2), l, 0), pct(sh, l) if i else "", v])
+    d.colour("F7:F12", f'F7="{bad}"', RED)
+    d.colour("F7:F12", f'F7="{ok}"', GREEN)
+    lines = tr(["Prenez vos ventes dans la caisse et vos achats dans les factures, tous deux hors taxe. Un mois par colonne.", "Achats consommés : stock au début du mois, plus achats, moins stock à la fin. Sans inventaire, tapez les achats.", "Dans Tableau de bord, choisissez le mois. Les objectifs déjà inscrits sont des exemples : mettez les vôtres.", "Remplissez le fichier avant le 10 du mois suivant. Un chiffre vieux de trois mois ne sert plus à décider.", "Ce fichier sert à piloter. Il ne remplace ni les comptes ni les déclarations de votre expert-comptable."],
+               ["Take sales from your till and purchases from your invoices, both excluding tax. One month per column.", "Cost of goods sold: stock at the start of the month, plus purchases, minus stock at the end. No stock count? Type the purchases.", "On Dashboard, choose the month. The targets already there are examples: type your own.", "Fill it in before the 10th of the next month. A three-month-old number no longer helps you decide.", "This file is for running the business. It does not replace your accountant's books or tax returns."],
+               ["Ambil penjualan dari kasir dan belanja dari nota. Satu bulan per kolom.", "HPP: stok awal bulan, tambah belanja, kurangi stok akhir. Kalau belum stock opname, isi total belanja bahan.", "Di Dashboard, pilih bulannya. Target yang sudah terisi hanya contoh: ganti dengan target Anda.", "Isi sebelum tanggal 10 bulan berikutnya. Angka tiga bulan lalu sudah terlambat untuk mengambil keputusan.", "File ini untuk mengelola usaha. Bukan pengganti pembukuan resmi atau laporan pajak."],
+               ["เอายอดขายจากระบบขาย และยอดซื้อจากใบเสร็จ ใช้ยอดก่อนภาษีทั้งคู่ หนึ่งเดือนต่อคอลัมน์", "ต้นทุนขาย: สต็อกต้นเดือน บวกยอดซื้อ ลบสต็อกปลายเดือน ถ้าไม่ได้นับสต็อกให้ใส่ยอดซื้อ", "ในแดชบอร์ด เลือกเดือน เป้าที่ใส่ไว้เป็นตัวอย่าง ให้ใส่ของคุณเอง", "กรอกก่อนวันที่ 10 ของเดือนถัดไป ตัวเลขเก่าสามเดือนช่วยตัดสินใจไม่ได้แล้ว", "ไฟล์นี้ใช้บริหารร้าน ไม่ได้แทนบัญชีหรือการยื่นภาษีของผู้ทำบัญชี"])[l]
+    file = f"{slug}.xlsx"
+    save(file, [d, s, help_sheet(l, lines, slug)])
+    preview(slug, file, [n_d, n_m, HELP[l]], f"{n_d} · {mlist[2]}", tr(["Indicateur", "Ce mois", "% des ventes", "Verdict"], ["Figure", "This month", "% of sales", "Verdict"], ["Angka", "Bulan ini", "% dari omzet", "Status"], ["ตัวเลข", "เดือนนี้", "% ของยอดขาย", "ผล"])[l], out)
+
+
+# ── 10. Drink costing ───────────────────────────────────────────────────────
+DRINK_SLUG = tr("fiche-technique-cocktail-excel", "drink-costing-template", "template-hpp-minuman", "drink-costing-template-th")
+
+
+def drinks(l):
+    slug = DRINK_SLUG[l]
+    n_b, n_d, n_g = tr("Produits", "Products", "Bahan", "วัตถุดิบ")[l], tr("Boissons", "Drinks", "Minuman", "เครื่องดื่ม")[l], tr("Au verre", "By the glass", "Per gelas", "ขายเป็นแก้ว")[l]
+    B = tr([("Rhum blanc", 16, 700), ("Jus de citron vert", 6, 1000), ("Sirop de sucre", 4, 1000), ("Eau gazeuse", 0.6, 1000), ("Vodka", 14, 700), ("Bière de gingembre", 2.4, 1000)],
+           [("Vodka", 42, 700), ("Coffee liqueur", 38, 700), ("Espresso", 1.1, 60), ("Sugar syrup", 6, 1000), ("Milk", 2.4, 1000)],
+           [("Espresso", 5600, 40), ("Susu UHT", 20000, 1000), ("Gula aren cair", 45000, 1000), ("Teh (seduh)", 6000, 3000), ("Gula cair", 18000, 1000)],
+           [("เอสเปรสโซ", 9, 45), ("นมสด", 50, 1000), ("นมข้นหวาน", 28, 380), ("ไซรัปน้ำตาล", 45, 1000), ("ชาไทย (ชงแล้ว)", 24, 1000)])[l]
+    DR = tr([("Mojito", [(0, 50), (1, 25), (2, 20), (3, 60)], 0.35, 9), ("Moscow mule", [(4, 50), (1, 15), (5, 120)], 0.2, 9.5)],
+            [("Espresso martini", [(0, 40), (1, 20), (2, 30), (3, 10)], 0.15, 21), ("Flat white", [(2, 60), (4, 130)], 0.22, 5.5)],
+            [("Es kopi susu gula aren", [(0, 40), (1, 120), (2, 25)], 1700, 22000), ("Es teh jumbo", [(3, 400), (4, 40)], 1200, 6000)],
+            [("ลาเต้เย็น", [(0, 45), (1, 120), (2, 20)], 6, 65), ("ชาไทยเย็น", [(4, 180), (2, 30), (1, 30)], 6, 45)])[l]
+    tax, goal = tr((0.2, 0.22), (0.1, 0.25), (0, 0.35), (0.07, 0.3))[l]
+    NB, ND, K = 120, 40, 6
+    bl, dl = FIRST + NB - 1, FIRST + ND - 1
+    s = Sheet(n_b, tr("Prix d'achat de vos produits", "What your products cost", "Harga beli bahan minuman", "ราคาซื้อวัตถุดิบ")[l], WHITE[l], [32, 18, 18, 20, 18])
+    s.head(tr(["Produit", "Prix d'achat HT", "Contenu (ml)", "Perte (mousse, fond)", "Coût des 10 ml"], ["Product", "Price ex tax", "Contains (ml)", "Loss (foam, dregs)", "Cost per 10 ml"], ["Bahan", "Harga beli", "Isi (ml atau g)", "Terbuang", "Biaya per 10 ml"], ["วัตถุดิบ", "ราคาซื้อ", "ปริมาณ (ml)", "ส่วนที่เสีย", "ต้นทุนต่อ 10 ml"])[l])
+    for i in range(NB):
+        r, d = FIRST + i, B[i] if i < len(B) else (None,) * 3
+        s.put(f"A{r}", d[0], "text"); s.put(f"B{r}", d[1], "money"); s.put(f"C{r}", d[2], "num"); s.put(f"D{r}", None, "pct")
+        s.put(f"E{r}", d[1] / d[2] * 10 if d[0] else "", "cunit", f'IF(OR(B{r}="",SUM(C{r})=0),"",B{r}/C{r}/(1-D{r})*10)')
+    names, unit = f"'{n_b}'!$A${FIRST}:$A${bl}", f"'{n_b}'!$E${FIRST}:$E${bl}"
+    p = Sheet(n_d, tr("Vos boissons, une ligne chacune", "Your drinks, one line each", "Minuman Anda, satu baris per menu", "เครื่องดื่มของคุณ บรรทัดละเมนู")[l], tr("Choisissez jusqu'à six produits et tapez les ml. Taxe et objectif : à droite, en X4 et X6.", "Choose up to six products and type the ml. Tax and target are on the right, in X4 and X6.", "Pilih sampai enam bahan dan ketik ml. Pajak dan target ada di kanan, di X4 dan X6.", "เลือกได้หกอย่างแล้วพิมพ์ ml ภาษีและเป้าอยู่ด้านขวา ที่ X4 และ X6")[l], [28] + [18, 7] * K + [13, 13, 13, 13, 12, 13, 13, 3, 26, 12])
+    H = tr(["Boisson", "Produit", "ml", "Déco, paille, glace", "Coût total", "Prix de vente TTC", "Marge brute HT", "Coût / prix HT", "Coefficient", "Prix conseillé TTC"], ["Drink", "Product", "ml", "Garnish, ice, cup", "Total cost", "Price incl. tax", "Gross margin ex tax", "Pour cost", "Multiplier", "Suggested price incl. tax"], ["Minuman", "Bahan", "ml", "Cup, es, sedotan", "HPP per gelas", "Harga jual", "Laba kotor", "HPP / harga", "Kelipatan", "Saran harga jual"], ["เมนู", "วัตถุดิบ", "ml", "แก้ว น้ำแข็ง หลอด", "ต้นทุนต่อแก้ว", "ราคาขาย (รวมภาษี)", "กำไรขั้นต้น", "ต้นทุน / ราคา", "กี่เท่าของต้นทุน", "ราคาแนะนำ (รวมภาษี)"])[l]
+    p.head([H[0]] + [x for i in range(1, K + 1) for x in (f"{H[1]} {i}", H[2])] + H[3:])
+    # settings sit right of the table: W label, X value
+    p.put("W4", tr("Taux de TVA", "Tax rate (GST, VAT)", "Pajak dalam harga jual", "ภาษีมูลค่าเพิ่ม")[l], "ctext"); p.put("X4", tax, "pct")
+    p.put("W6", tr("Objectif : coût / prix HT", "Target pour cost", "Target HPP", "เป้าต้นทุน")[l], "ctext"); p.put("X6", goal, "pct")
+    out = []
+    for i in range(ND):
+        r, d = FIRST + i, DR[i] if i < len(DR) else None
+        p.put(f"A{r}", d[0] if d else None, "text")
+        for k in range(K):
+            x = d[1][k] if d and k < len(d[1]) else None
+            p.put(f"{L(1 + 2 * k)}{r}", B[x[0]][0] if x else None, "text")
+            p.put(f"{L(2 + 2 * k)}{r}", x[1] if x else None, "num")
+        p.put(f"N{r}", d[2] if d else None, "money")
+        c = sum(B[a][1] / B[a][2] * m for a, m in d[1]) + d[2] if d else ""
+        one = "+".join(f'IF({L(1 + 2 * k)}{r}="",0,IFERROR(INDEX({unit},MATCH({L(1 + 2 * k)}{r},{names},0))/10*{L(2 + 2 * k)}{r},0))' for k in range(K))
+        net = d[3] / (1 + tax) if d else ""
+        p.put(f"O{r}", c, "cmoney", f'IF($A{r}="","",{one}+N{r})')
+        p.put(f"P{r}", d[3] if d else None, "money")
+        no = f'OR($A{r}="",SUM(P{r})=0,SUM(O{r})=0)'
+        p.put(f"Q{r}", net - c if d else "", "cmoney", f'IF({no},"",P{r}/(1+$X$4)-O{r})')
+        p.put(f"R{r}", c / net if d else "", "cpct", f'IF({no},"",O{r}/(P{r}/(1+$X$4)))')
+        p.put(f"S{r}", round(net / c, 1) if d else "", "cnum", f'IF({no},"",ROUND(P{r}/(1+$X$4)/O{r},1))')
+        p.put(f"T{r}", c / goal * (1 + tax) if d else "", "cmoney", f'IF(SUM(O{r})=0,"",O{r}/$X$6*(1+$X$4))')
+        if d:
+            out.append([d[0], money(c, l), money(d[3], l), pct(c / net, l), money(net - c, l)])
+    for k in range(K):
+        p.options(f"{L(1 + 2 * k)}{FIRST}:{L(1 + 2 * k)}{dl}", names)
+    p.colour(f"R{FIRST}:R{dl}", f'AND(R{FIRST}<>"",SUM(R{FIRST})>$X$6)', RED)
+    p.colour(f"R{FIRST}:R{dl}", f'AND(R{FIRST}<>"",SUM(R{FIRST})<=$X$6)', GREEN)
+    g = Sheet(n_g, tr("Vin, bière, jus : combien de verres dans une bouteille", "Wine, beer, juice: how many glasses in a bottle", "Botol, galon, teko: jadi berapa gelas", "หนึ่งขวดได้กี่แก้ว")[l], WHITE[l], [30, 16, 16, 16, 16, 16, 18, 16])
+    g.head(tr(["Bouteille ou fût", "Prix d'achat HT", "Contenu (ml)", "Verre servi (ml)", "Verres par bouteille", "Coût du verre", "Prix du verre TTC", "Coût / prix HT"], ["Bottle or keg", "Price ex tax", "Contains (ml)", "Glass served (ml)", "Glasses per bottle", "Cost per glass", "Glass price incl. tax", "Pour cost"], ["Botol atau galon", "Harga beli", "Isi (ml)", "Isi per gelas (ml)", "Jadi berapa gelas", "Biaya per gelas", "Harga jual per gelas", "HPP / harga"], ["ขวดหรือถัง", "ราคาซื้อ", "ปริมาณ (ml)", "ต่อแก้ว (ml)", "ได้กี่แก้ว", "ต้นทุนต่อแก้ว", "ราคาต่อแก้ว", "ต้นทุน / ราคา"])[l])
+    GL = tr([("Côtes-du-rhône 75 cl", 6.5, 750, 125, 5), ("Fût de bière 30 L", 78, 30000, 250, 4)], [("House white 750 ml", 11, 750, 150, 12), ("Pale ale keg 50 L", 290, 50000, 425, 11)], [("Jus jeruk 1 L", 32000, 1000, 250, 18000), ("Teh galon 10 L", 20000, 10000, 400, 6000)], [("น้ำส้มคั้น 1 L", 90, 1000, 200, 55), ("ชามะนาว 5 L", 120, 5000, 250, 35)])[l]
+    for i in range(30):
+        r, d = FIRST + i, GL[i] if i < len(GL) else (None,) * 5
+        for c, x, st in zip("ABCDG", d, ("text", "money", "num", "num", "money")):
+            g.put(f"{c}{r}", x, st)
+        n = int(d[2] / d[3]) if d[0] else ""
+        g.put(f"E{r}", n, "cnum", f'IF(OR(SUM(C{r})=0,SUM(D{r})=0),"",INT(C{r}/D{r}))')
+        g.put(f"F{r}", d[1] / n if d[0] else "", "cmoney", f'IF(OR(E{r}="",SUM(E{r})=0,B{r}=""),"",B{r}/E{r})')
+        g.put(f"H{r}", d[1] / n / (d[4] / (1 + tax)) if d[0] else "", "cpct", f"IF(OR(F{r}=\"\",SUM(G{r})=0),\"\",F{r}/(G{r}/(1+'{n_d}'!$X$4)))")
+    g.colour("H5:H34", f"AND(H5<>\"\",SUM(H5)>'{n_d}'!$X$6)", RED)
+    g.colour("H5:H34", f"AND(H5<>\"\",SUM(H5)<='{n_d}'!$X$6)", GREEN)
+    lines = tr(["Dans Produits, tapez une fois chaque bouteille : prix d'achat hors taxe et contenu en ml. 70 cl = 700 ml.", "Dans Boissons, une ligne par recette. Choisissez les produits et tapez les ml servis.", "Ajoutez la déco, la paille et la glace : quelques centimes, mais à chaque verre.", "Réglez la TVA et votre objectif à droite du tableau. L'alcool et les boissons sans alcool n'ont pas toujours le même taux : faites deux fichiers si besoin.", "Quand un fournisseur change son prix, corrigez Produits. Toutes les boissons suivent."],
+               ["On Products, enter each bottle once: price excluding tax and contents in ml. 70 cl = 700 ml.", "On Drinks, one line per recipe. Choose the products and type the ml you pour.", "Add garnish, ice, straw or cup: small change, but on every drink.", "Set the tax rate and your target to the right of the table.", "When a supplier changes a price, correct it on Products. Every drink follows."],
+               ["Di sheet Bahan, isi setiap bahan satu kali: harga beli dan isinya dalam ml. Untuk bubuk, pakai gram.", "Di sheet Minuman, satu baris per menu. Pilih bahan dan ketik takaran per gelas.", "Tambahkan cup, tutup, sedotan, dan es batu: kecil, tapi keluar di setiap gelas.", "Atur target HPP di sebelah kanan tabel. Isi pajak hanya kalau harga jual sudah termasuk pajak.", "Saat harga susu atau gula naik, ubah di sheet Bahan. Semua menu ikut berubah."],
+               ["ในหน้าวัตถุดิบ ใส่แต่ละอย่างครั้งเดียว: ราคาซื้อและปริมาณเป็น ml ถ้าเป็นผงให้ใช้กรัม", "ในหน้าเครื่องดื่ม หนึ่งบรรทัดต่อหนึ่งสูตร เลือกวัตถุดิบและพิมพ์ปริมาณต่อแก้ว", "ใส่ค่าแก้ว ฝา หลอด และน้ำแข็งด้วย เล็กน้อยแต่จ่ายทุกแก้ว", "ตั้งภาษีและเป้าต้นทุนที่ด้านขวาของตาราง ถ้าไม่ได้จดทะเบียนภาษีมูลค่าเพิ่มให้ใส่ 0%", "เมื่อราคานมหรือเมล็ดกาแฟเปลี่ยน แก้ที่หน้าวัตถุดิบ ทุกเมนูจะเปลี่ยนตาม"])[l]
+    file = f"{slug}.xlsx"
+    save(file, [s, p, g, help_sheet(l, lines, slug)])
+    preview(slug, file, [n_b, n_d, n_g, HELP[l]], n_d, [H[0], H[4], H[5], H[7], H[6]], out)
+
+
 # ── printable forms (HTML, printed to PDF) ──────────────────────────────────
 def page_html(l, title, sub, body, slug):
     foot = f"{MADE[l]} epidom.fr{PREFIX[l]}/{slug}"
@@ -659,6 +1083,24 @@ def forms(folder):
         title = tr("Plan de nettoyage et de désinfection de la cuisine", "Kitchen cleaning schedule", "Jadwal kebersihan dapur", "แผนทำความสะอาดครัว")[l]
         sub = tr("Mettez vos initiales dans la case du jour quand la tâche est faite.", "Write your initials in the day's cell when the task is done.", "Tulis paraf di kolom hari saat tugas selesai.", "ลงชื่อย่อในช่องของวันเมื่อทำงานเสร็จ")[l]
         open(os.path.join(folder, f"{CLEAN_SLUG[l]}.html"), "w").write(page_html(l, title, sub, fields + f"<table><colgroup>{cols}</colgroup>{rows}</table>", CLEAN_SLUG[l]))
+        # allergen chart: the names across, blank dishes down
+        al = ALLERGENS[l]
+        dish = tr("Plat", "Dish", "Menu", "เมนู")[l]
+        date = tr("Mis à jour le", "Updated on", "Diperbarui tanggal", "ปรับปรุงเมื่อ")[l]
+        cols = '<col style="width:58mm">' + "<col>" * len(al)
+        rows = f"<tr><th>{dish}</th>" + "".join(f'<th style="height:15mm;font-size:6.4pt;padding:.4mm">{esc(a)}</th>' for a in al) + "</tr>"
+        rows += ('<tr style="height:6.4mm">' + "<td></td>" * (len(al) + 1) + "</tr>") * 22
+        title = tr("Tableau des allergènes", "Allergen chart", "Tabel alergen", "ตารางสารก่อภูมิแพ้")[l]
+        sub = tr("X : contient. T : traces possibles. Lisez l'étiquette de chaque ingrédient avant de remplir.", "X: contains. T: may contain. Read the label of every ingredient before filling this in.", "X: mengandung. T: mungkin mengandung. Baca label setiap bahan sebelum mengisi.", "X: มี T: อาจมี อ่านฉลากวัตถุดิบทุกอย่างก่อนกรอก")[l]
+        head = f'<div class="f"><span>{f1}</span><span>{date}</span><span>{f3}</span></div>'
+        open(os.path.join(folder, f"{ALLERGEN_SLUG[l]}.html"), "w").write(page_html(l, title, sub, head + f"<table><colgroup>{cols}</colgroup>{rows}</table>", ALLERGEN_SLUG[l]))
+        # opening and closing, side by side
+        half = lambda name, tasks: ('<table><colgroup><col style="width:72mm">' + "<col>" * 7 + f"</colgroup><tr><th>{name}</th>" + "".join(f'<th style="padding:.5mm;font-size:7.5pt">{x}</th>' for x in DAYS[l]) + "</tr>"
+                                    + "".join(f'<tr style="height:7.8mm;font-size:8pt"><td>{esc(t)}</td>' + "<td></td>" * 7 + "</tr>" for t in tasks) + ('<tr style="height:7.8mm">' + "<td></td>" * 8 + "</tr>") * 3 + "</table>")
+        title = tr("Check-list d'ouverture et de fermeture", "Opening and closing checklist", "Checklist buka dan tutup", "เช็กลิสต์เปิดและปิดร้าน")[l]
+        sub = tr("Mettez vos initiales dans la case du jour quand la tâche est faite.", "Write your initials in the day's cell when the task is done.", "Tulis paraf di kolom hari saat tugas selesai.", "ลงชื่อย่อในช่องของวันเมื่อทำงานเสร็จ")[l]
+        two = f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm">{half(tr("Ouverture", "Opening", "Buka", "เปิดร้าน")[l], OPEN_TASKS[l])}{half(tr("Fermeture", "Closing", "Tutup", "ปิดร้าน")[l], CLOSE_TASKS[l])}</div>'
+        open(os.path.join(folder, f"{CHECK_SLUG[l]}.html"), "w").write(page_html(l, title, sub, fields + two, CHECK_SLUG[l]))
 
 
 D = dt.date
@@ -669,7 +1111,7 @@ if __name__ == "__main__":
         sys.exit()
     os.makedirs(OUT, exist_ok=True)
     for lang in LANGS:
-        for build in (costing, temperatures, cleaning, stock, opening):
+        for build in (costing, temperatures, cleaning, stock, opening, allergens, roster, checklist, pnl, drinks):
             build(lang)
     with open(PREVIEW, "w") as fh:
         json.dump(previews, fh, ensure_ascii=False, indent=2)

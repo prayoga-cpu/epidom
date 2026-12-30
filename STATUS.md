@@ -1,5 +1,14 @@
 # STATUS.md
 
+## 3.59.0 — Five more free templates (2026-12-30)
+
+- [x] **20 landing pages** in 5 groups (`allergen-chart`, `staff-roster`, `opening-checklist`, `profit-loss`, `drink-costing`) × fr/en/id/th; demand checked with Google suggestions in each language first
+- [x] **Files** from the same `scripts/make-kitchen-templates.py`; 8 more PDFs (allergen chart, checklist), one page each
+- [x] **Allergen sources**: EU regulation 1169/2011 annex II and décret 2015-447 (fr); FSANZ, plus celery and mustard for the UK and EU (en); BPOM regulation 31/2018 article 49 (id); Ministry of Public Health notification 367 item 6 (th). Pages say Epidom does not track allergens
+- [x] **Related links**: `relatedLandingLinks()` puts the feature behind a tool first, 12 links instead of 10
+- [x] 30,076 formulas recalculated with HyperFormula: 0 differences
+- [ ] **Owner**: open one file in Excel itself; request indexing; wages, penalty rates and rest rules are deliberately not in the roster file
+
 ## 3.58.0 — Free kitchen templates (2026-12-30)
 
 Owners search for « fiche technique cuisine excel », "temperature log sheet pdf", "template hpp excel" and "kitchen cleaning schedule template" (Google suggestions, France, Australia, Indonesia). The site had calculators, but no file to take away.

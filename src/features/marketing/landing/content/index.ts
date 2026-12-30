@@ -9,6 +9,11 @@ import { kitchenDisplayPages } from "./kitchen-display";
 import { offlinePages } from "./offline";
 import { onlineOrderingPages } from "./online-ordering";
 import { openingBudgetPages } from "./opening-budget";
+import { allergenChartPages } from "./allergen-chart";
+import { staffRosterPages } from "./staff-roster";
+import { openingChecklistPages } from "./opening-checklist";
+import { profitLossPages } from "./profit-loss";
+import { drinkCostingPages } from "./drink-costing";
 import { qrMenuPages } from "./qr-menu";
 import { receiptPrinterPages } from "./receipt-printer";
 import { recipeCostPages } from "./recipe-cost";
@@ -33,6 +38,11 @@ export const LANDING_PAGES: readonly LandingPage[] = [
   ...cleaningSchedulePages,
   ...stockCountPages,
   ...openingBudgetPages,
+  ...allergenChartPages,
+  ...staffRosterPages,
+  ...openingChecklistPages,
+  ...profitLossPages,
+  ...drinkCostingPages,
   ...qrMenuPages,
   ...onlineOrderingPages,
   ...cafePages,

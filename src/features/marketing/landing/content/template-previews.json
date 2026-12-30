@@ -86,6 +86,91 @@
       ["Premier mois positif", "4"]
     ]
   },
+  "tableau-allergenes-restaurant": {
+    "file": "/templates/tableau-allergenes-restaurant.xlsx",
+    "sheets": ["Tableau", "Ingrédients", "Plats", "Aide"],
+    "title": "Tableau",
+    "head": ["Plat", "Contient", "Traces possibles", "Étiquettes"],
+    "rows": [
+      ["Quiche lorraine", "Gluten, Œufs, Lait", "–", "vérifié"],
+      ["Salade de saison", "Moutarde, Sulfites", "–", "à vérifier"]
+    ],
+    "pdf": "/templates/tableau-allergenes-restaurant.pdf"
+  },
+  "planning-restaurant-excel": {
+    "file": "/templates/planning-restaurant-excel.xlsx",
+    "sheets": ["Équipe", "Semaine 1 – 4", "Bilan", "Aide"],
+    "title": "Semaine 1",
+    "head": ["Prénom", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim", "Heures"],
+    "rows": [
+      ["Camille", "", "10:00–15:00", "10:00–15:00", "", "10:00–15:00", "10:00–15:00", "", "18"],
+      ["Camille", "", "", "", "", "18:30–23:00", "18:30–23:30", "", "9,5"],
+      [
+        "Nadir",
+        "",
+        "09:00–17:00",
+        "09:00–17:00",
+        "09:00–17:00",
+        "09:00–17:00",
+        "09:00–17:00",
+        "",
+        "37,5"
+      ],
+      ["Jo", "", "", "", "", "18:00–23:00", "18:00–00:30", "", "11,5"],
+      ["Coût du personnel / ventes", "", "", "", "", "", "", "", "22,0 %"]
+    ]
+  },
+  "check-list-ouverture-fermeture-restaurant": {
+    "file": "/templates/check-list-ouverture-fermeture-restaurant.xlsx",
+    "sheets": ["Ouverture", "Fermeture", "Caisse", "Aide"],
+    "title": "Ouverture / Fermeture",
+    "head": ["Ouverture", "Fermeture"],
+    "rows": [
+      [
+        "Désactiver l'alarme, allumer lumières et ventilation",
+        "Dernière commande annoncée en cuisine"
+      ],
+      [
+        "Relever la température de chaque frigo",
+        "Refroidir vite et filmer les préparations, noter la date"
+      ],
+      [
+        "Contrôler les dates et la rotation des produits",
+        "Nettoyer plans de travail, plaques et hotte"
+      ],
+      [
+        "Allumer la caisse, tester l'imprimante et le terminal de carte",
+        "Imprimer le rapport du jour, mettre l'argent au coffre"
+      ],
+      ["Mettre à jour plats du jour et ruptures", "Noter ce qu'il faut commander demain"],
+      ["Sortir la terrasse et l'enseigne", "Couper gaz, fours et lumières"]
+    ],
+    "pdf": "/templates/check-list-ouverture-fermeture-restaurant.pdf"
+  },
+  "tableau-de-bord-restaurant-excel": {
+    "file": "/templates/tableau-de-bord-restaurant-excel.xlsx",
+    "sheets": ["Tableau de bord", "Mois par mois", "Aide"],
+    "title": "Tableau de bord · Mars",
+    "head": ["Indicateur", "Ce mois", "% des ventes", "Verdict"],
+    "rows": [
+      ["Ventes", "24 840", "", ""],
+      ["Achats consommés", "7 410", "29,8 %", "Dans l'objectif"],
+      ["Personnel", "8 100", "32,6 %", "Dans l'objectif"],
+      ["Achats + personnel", "15 510", "62,4 %", "Dans l'objectif"],
+      ["Autres charges", "5 200", "20,9 %", "Dans l'objectif"],
+      ["Résultat", "4 130", "16,6 %", "Dans l'objectif"]
+    ]
+  },
+  "fiche-technique-cocktail-excel": {
+    "file": "/templates/fiche-technique-cocktail-excel.xlsx",
+    "sheets": ["Produits", "Boissons", "Au verre", "Aide"],
+    "title": "Boissons",
+    "head": ["Boisson", "Coût total", "Prix de vente TTC", "Coût / prix HT", "Marge brute HT"],
+    "rows": [
+      ["Mojito", "1,76", "9,00", "23,5 %", "5,74"],
+      ["Moscow mule", "1,58", "9,50", "19,9 %", "6,34"]
+    ]
+  },
   "recipe-costing-template": {
     "file": "/templates/recipe-costing-template.xlsx",
     "sheets": ["Ingredients", "Recipe 1 – 10", "Summary", "Help"],
@@ -171,6 +256,88 @@
       ["Monthly sales to break even", "20,571"],
       ["Customers per day to break even", "66"],
       ["First month above zero", "8"]
+    ]
+  },
+  "allergen-matrix-template": {
+    "file": "/templates/allergen-matrix-template.xlsx",
+    "sheets": ["Chart", "Ingredients", "Dishes", "Help"],
+    "title": "Chart",
+    "head": ["Dish", "Contains", "May contain", "Labels"],
+    "rows": [
+      ["Avocado toast", "Wheat, Gluten, Milk", "Sesame", "checked"],
+      ["Eggs with dukkah", "Wheat, Gluten, Egg, Sesame, Tree nuts", "Peanut", "to check"]
+    ],
+    "pdf": "/templates/allergen-matrix-template.pdf"
+  },
+  "restaurant-roster-template": {
+    "file": "/templates/restaurant-roster-template.xlsx",
+    "sheets": ["Team", "Week 1 – 4", "Summary", "Help"],
+    "title": "Week 1",
+    "head": ["Name", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Hours"],
+    "rows": [
+      [
+        "Sam",
+        "06:30–14:30",
+        "06:30–14:30",
+        "06:30–14:30",
+        "06:30–14:30",
+        "06:30–14:30",
+        "",
+        "",
+        "37.5"
+      ],
+      [
+        "Alex",
+        "07:00–15:00",
+        "07:00–15:00",
+        "",
+        "07:00–15:00",
+        "07:00–15:00",
+        "07:00–15:00",
+        "",
+        "37.5"
+      ],
+      ["Kim", "", "", "", "", "17:00–22:00", "08:00–15:00", "08:00–15:00", "17.5"],
+      ["Labour cost / sales", "", "", "", "", "", "", "", "26.2%"]
+    ]
+  },
+  "restaurant-opening-closing-checklist": {
+    "file": "/templates/restaurant-opening-closing-checklist.xlsx",
+    "sheets": ["Opening", "Closing", "Till count", "Help"],
+    "title": "Opening / Closing",
+    "head": ["Opening", "Closing"],
+    "rows": [
+      ["Turn off the alarm, lights and ventilation on", "Last orders called to the kitchen"],
+      ["Write down each fridge temperature", "Cool food quickly, cover it, label with the date"],
+      ["Check use-by dates and rotate stock", "Clean benches, grill and range hood"],
+      ["Count the float", "Print the day's report, cash in the safe"],
+      ["Turn on the till, test the printer and card terminal", "Write tomorrow's order list"],
+      ["Team brief: bookings, allergens, specials", "Gas, ovens and lights off"]
+    ],
+    "pdf": "/templates/restaurant-opening-closing-checklist.pdf"
+  },
+  "restaurant-profit-and-loss-template": {
+    "file": "/templates/restaurant-profit-and-loss-template.xlsx",
+    "sheets": ["Dashboard", "Month by month", "Help"],
+    "title": "Dashboard · March",
+    "head": ["Figure", "This month", "% of sales", "Verdict"],
+    "rows": [
+      ["Sales", "44,710", "", ""],
+      ["Cost of goods sold", "13,340", "29.8%", "On target"],
+      ["Labour", "14,590", "32.6%", "On target"],
+      ["Prime cost (goods + labour)", "27,930", "62.5%", "On target"],
+      ["Other costs", "9,360", "20.9%", "On target"],
+      ["Profit", "7,420", "16.6%", "On target"]
+    ]
+  },
+  "drink-costing-template": {
+    "file": "/templates/drink-costing-template.xlsx",
+    "sheets": ["Products", "Drinks", "By the glass", "Help"],
+    "title": "Drinks",
+    "head": ["Drink", "Total cost", "Price incl. tax", "Pour cost", "Gross margin ex tax"],
+    "rows": [
+      ["Espresso martini", "4.25", "21.00", "22.2%", "14.85"],
+      ["Flat white", "1.63", "5.50", "32.6%", "3.37"]
     ]
   },
   "template-hpp-excel": {
@@ -259,6 +426,101 @@
       ["Bulan pertama untung", "1"]
     ]
   },
+  "daftar-alergen-menu": {
+    "file": "/templates/daftar-alergen-menu.xlsx",
+    "sheets": ["Tabel", "Bahan", "Menu", "Bantuan"],
+    "title": "Tabel",
+    "head": ["Menu", "Mengandung", "Mungkin mengandung", "Label"],
+    "rows": [
+      ["Mie goreng udang", "Gluten, Telur, Krustase, Kedelai", "–", "cek dulu"],
+      ["Gado-gado", "Telur, Kacang tanah", "–", "cek dulu"]
+    ],
+    "pdf": "/templates/daftar-alergen-menu.pdf"
+  },
+  "template-jadwal-shift-excel": {
+    "file": "/templates/template-jadwal-shift-excel.xlsx",
+    "sheets": ["Tim", "Minggu 1 – 4", "Ringkasan", "Bantuan"],
+    "title": "Minggu 1",
+    "head": ["Nama", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min", "Jam"],
+    "rows": [
+      [
+        "Ayu",
+        "08:00–16:00",
+        "08:00–16:00",
+        "08:00–16:00",
+        "08:00–16:00",
+        "08:00–16:00",
+        "",
+        "",
+        "35"
+      ],
+      [
+        "Bagus",
+        "08:00–16:00",
+        "",
+        "08:00–16:00",
+        "15:00–23:00",
+        "15:00–23:00",
+        "15:00–23:00",
+        "",
+        "35"
+      ],
+      [
+        "Dewi",
+        "",
+        "15:00–23:00",
+        "15:00–23:00",
+        "",
+        "15:00–23:00",
+        "15:00–23:00",
+        "15:00–23:00",
+        "35"
+      ],
+      ["Biaya karyawan / omzet", "", "", "", "", "", "", "", "15,5%"]
+    ]
+  },
+  "sop-buka-tutup-cafe": {
+    "file": "/templates/sop-buka-tutup-cafe.xlsx",
+    "sheets": ["Buka", "Tutup", "Kas", "Bantuan"],
+    "title": "Buka / Tutup",
+    "head": ["Buka", "Tutup"],
+    "rows": [
+      ["Matikan alarm, nyalakan lampu dan ventilasi", "Umumkan last order ke dapur"],
+      ["Catat suhu setiap kulkas", "Dinginkan, tutup, dan beri tanggal sisa bahan"],
+      [
+        "Cek tanggal kedaluwarsa, pakai yang lama dulu (FIFO)",
+        "Bersihkan meja kerja, kompor, dan exhaust"
+      ],
+      ["Hitung uang modal kasir", "Tutup shift di kasir, simpan uang di brankas"],
+      ["Nyalakan kasir, tes printer dan QRIS", "Tulis daftar belanja besok"],
+      ["Briefing tim: menu, target, pembagian tugas", "Matikan gas, kompor, dan lampu"]
+    ],
+    "pdf": "/templates/sop-buka-tutup-cafe.pdf"
+  },
+  "laporan-keuangan-cafe-excel": {
+    "file": "/templates/laporan-keuangan-cafe-excel.xlsx",
+    "sheets": ["Dashboard", "Per bulan", "Bantuan"],
+    "title": "Dashboard · Maret",
+    "head": ["Angka", "Bulan ini", "% dari omzet", "Status"],
+    "rows": [
+      ["Pendapatan", "99.360.000", "", ""],
+      ["HPP (bahan terpakai)", "29.630.000", "29,8%", "Sesuai target"],
+      ["Karyawan", "32.400.000", "32,6%", "Sesuai target"],
+      ["Prime cost (HPP + karyawan)", "62.030.000", "62,4%", "Sesuai target"],
+      ["Biaya operasional", "20.800.000", "20,9%", "Sesuai target"],
+      ["Laba bersih", "16.530.000", "16,6%", "Sesuai target"]
+    ]
+  },
+  "template-hpp-minuman": {
+    "file": "/templates/template-hpp-minuman.xlsx",
+    "sheets": ["Bahan", "Minuman", "Per gelas", "Bantuan"],
+    "title": "Minuman",
+    "head": ["Minuman", "HPP per gelas", "Harga jual", "HPP / harga", "Laba kotor"],
+    "rows": [
+      ["Es kopi susu gula aren", "10.825", "22.000", "49,2%", "11.175"],
+      ["Es teh jumbo", "2.720", "6.000", "45,3%", "3.280"]
+    ]
+  },
   "recipe-costing-template-th": {
     "file": "/templates/recipe-costing-template-th.xlsx",
     "sheets": ["วัตถุดิบ", "สูตร 1 – 10", "สรุป", "วิธีใช้"],
@@ -345,6 +607,88 @@
       ["ยอดขายต่อเดือนที่คุ้มทุน", "141,538"],
       ["ลูกค้าต่อวันที่คุ้มทุน", "46"],
       ["เดือนแรกที่มีกำไร", "3"]
+    ]
+  },
+  "allergen-matrix-template-th": {
+    "file": "/templates/allergen-matrix-template-th.xlsx",
+    "sheets": ["ตาราง", "วัตถุดิบ", "เมนู", "วิธีใช้"],
+    "title": "ตาราง",
+    "head": ["เมนู", "มี", "อาจมี", "ฉลาก"],
+    "rows": [
+      ["ผัดไทยกุ้งสด", "กุ้ง ปู กั้ง, ไข่, ปลา, ถั่วลิสง, ถั่วเหลือง", "–", "ต้องตรวจ"],
+      ["ไข่เจียว", "ไข่, ปลา", "–", "ตรวจแล้ว"]
+    ],
+    "pdf": "/templates/allergen-matrix-template-th.pdf"
+  },
+  "restaurant-roster-template-th": {
+    "file": "/templates/restaurant-roster-template-th.xlsx",
+    "sheets": ["ทีม", "สัปดาห์ 1 – 4", "สรุป", "วิธีใช้"],
+    "title": "สัปดาห์ 1",
+    "head": ["ชื่อ", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา.", "ชั่วโมง"],
+    "rows": [
+      [
+        "ฝน",
+        "07:00–16:00",
+        "07:00–16:00",
+        "07:00–16:00",
+        "07:00–16:00",
+        "07:00–16:00",
+        "",
+        "",
+        "40"
+      ],
+      [
+        "ต้น",
+        "",
+        "09:00–18:00",
+        "09:00–18:00",
+        "09:00–18:00",
+        "09:00–18:00",
+        "09:00–18:00",
+        "",
+        "40"
+      ],
+      ["มิ้นท์", "", "", "", "", "", "10:00–19:00", "10:00–19:00", "16"],
+      ["ค่าแรง / ยอดขาย", "", "", "", "", "", "", "", "15.0%"]
+    ]
+  },
+  "opening-closing-checklist-th": {
+    "file": "/templates/opening-closing-checklist-th.xlsx",
+    "sheets": ["เปิดร้าน", "ปิดร้าน", "เงินสด", "วิธีใช้"],
+    "title": "เปิดร้าน / ปิดร้าน",
+    "head": ["เปิดร้าน", "ปิดร้าน"],
+    "rows": [
+      ["ปิดสัญญาณกันขโมย เปิดไฟและระบบระบายอากาศ", "แจ้งครัวว่ารับออเดอร์สุดท้าย"],
+      ["จดอุณหภูมิตู้เย็นทุกตู้", "ทำให้เย็นเร็ว ปิดฝา ติดวันที่"],
+      ["เช็กวันหมดอายุ ใช้ของเก่าก่อน", "ทำความสะอาดโต๊ะเตรียม เตา และฮูด"],
+      ["นับเงินทอนตั้งต้น", "ปิดกะ เก็บเงินเข้าตู้เซฟ"],
+      ["เปิดเครื่องคิดเงิน ทดสอบเครื่องพิมพ์และ QR พร้อมเพย์", "จดรายการสั่งของพรุ่งนี้"],
+      ["ประชุมสั้นก่อนเปิดร้าน", "ปิดแก๊ส เตา และไฟ"]
+    ],
+    "pdf": "/templates/opening-closing-checklist-th.pdf"
+  },
+  "restaurant-profit-and-loss-template-th": {
+    "file": "/templates/restaurant-profit-and-loss-template-th.xlsx",
+    "sheets": ["แดชบอร์ด", "รายเดือน", "วิธีใช้"],
+    "title": "แดชบอร์ด · มีนาคม",
+    "head": ["ตัวเลข", "เดือนนี้", "% ของยอดขาย", "ผล"],
+    "rows": [
+      ["รายได้", "621,000", "", ""],
+      ["ต้นทุนขาย", "185,200", "29.8%", "ตามเป้า"],
+      ["พนักงาน", "202,500", "32.6%", "ตามเป้า"],
+      ["ต้นทุนหลัก (วัตถุดิบ + พนักงาน)", "387,700", "62.4%", "ตามเป้า"],
+      ["ค่าใช้จ่ายอื่น", "130,100", "21.0%", "ตามเป้า"],
+      ["กำไรสุทธิ", "103,200", "16.6%", "ตามเป้า"]
+    ]
+  },
+  "drink-costing-template-th": {
+    "file": "/templates/drink-costing-template-th.xlsx",
+    "sheets": ["วัตถุดิบ", "เครื่องดื่ม", "ขายเป็นแก้ว", "วิธีใช้"],
+    "title": "เครื่องดื่ม",
+    "head": ["เมนู", "ต้นทุนต่อแก้ว", "ราคาขาย (รวมภาษี)", "ต้นทุน / ราคา", "กำไรขั้นต้น"],
+    "rows": [
+      ["ลาเต้เย็น", "22.47", "65.00", "37.0%", "38.27"],
+      ["ชาไทยเย็น", "14.03", "45.00", "33.4%", "28.03"]
     ]
   }
 }

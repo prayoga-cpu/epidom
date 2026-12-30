@@ -53,6 +53,36 @@ export const LANDING_GROUPS = {
     id: "modal-buka-cafe",
     th: "cafe-start-up-costs-th",
   },
+  "allergen-chart": {
+    fr: "tableau-allergenes-restaurant",
+    en: "allergen-matrix-template",
+    id: "daftar-alergen-menu",
+    th: "allergen-matrix-template-th",
+  },
+  "staff-roster": {
+    fr: "planning-restaurant-excel",
+    en: "restaurant-roster-template",
+    id: "template-jadwal-shift-excel",
+    th: "restaurant-roster-template-th",
+  },
+  "opening-checklist": {
+    fr: "check-list-ouverture-fermeture-restaurant",
+    en: "restaurant-opening-closing-checklist",
+    id: "sop-buka-tutup-cafe",
+    th: "opening-closing-checklist-th",
+  },
+  "profit-loss": {
+    fr: "tableau-de-bord-restaurant-excel",
+    en: "restaurant-profit-and-loss-template",
+    id: "laporan-keuangan-cafe-excel",
+    th: "restaurant-profit-and-loss-template-th",
+  },
+  "drink-costing": {
+    fr: "fiche-technique-cocktail-excel",
+    en: "drink-costing-template",
+    id: "template-hpp-minuman",
+    th: "drink-costing-template-th",
+  },
   "qr-menu": {
     fr: "menu-qr-code-gratuit",
     id: "menu-qr-code-gratis",
@@ -164,6 +194,26 @@ export const LANDING_LABELS: Record<string, string> = {
   "cafe-start-up-costs": "Cafe start-up costs",
   "modal-buka-cafe": "Modal buka cafe",
   "cafe-start-up-costs-th": "งบเปิดร้านกาแฟ",
+  "tableau-allergenes-restaurant": "Tableau des allergènes",
+  "allergen-matrix-template": "Allergen matrix template",
+  "daftar-alergen-menu": "Daftar alergen menu",
+  "allergen-matrix-template-th": "ตารางสารก่อภูมิแพ้",
+  "planning-restaurant-excel": "Planning restaurant (Excel)",
+  "restaurant-roster-template": "Restaurant roster template",
+  "template-jadwal-shift-excel": "Template jadwal shift",
+  "restaurant-roster-template-th": "ตารางกะ Excel",
+  "check-list-ouverture-fermeture-restaurant": "Check-list ouverture et fermeture",
+  "restaurant-opening-closing-checklist": "Opening and closing checklist",
+  "sop-buka-tutup-cafe": "SOP buka tutup cafe",
+  "opening-closing-checklist-th": "เช็กลิสต์เปิดปิดร้าน",
+  "tableau-de-bord-restaurant-excel": "Tableau de bord restaurant",
+  "restaurant-profit-and-loss-template": "Profit and loss template",
+  "laporan-keuangan-cafe-excel": "Laporan keuangan cafe",
+  "restaurant-profit-and-loss-template-th": "บัญชีร้านอาหาร Excel",
+  "fiche-technique-cocktail-excel": "Fiche technique cocktail",
+  "drink-costing-template": "Drink costing template",
+  "template-hpp-minuman": "Template HPP minuman",
+  "drink-costing-template-th": "ต้นทุนเครื่องดื่ม Excel",
   "calcul-cout-de-revient": "Calcul du coût de revient",
   "calcul-commission-uber-eats": "Calcul des commissions Uber Eats",
   "menu-qr-code-gratuit": "Menu QR code gratuit",
@@ -213,6 +263,37 @@ export const LANDING_LABELS: Record<string, string> = {
   "receipt-printer-pos-th": "เครื่องพิมพ์ใบเสร็จ",
   "claude-connector-pos-th": "ตัวเชื่อมต่อ Claude สำหรับ POS",
 };
+
+/** The feature page that does in Epidom what a free tool or template does by hand. */
+const FEATURE_FOR: Partial<Record<LandingGroup, LandingGroup>> = {
+  "recipe-cost": "stock-recipes",
+  commission: "online-ordering",
+  "recipe-costing-template": "stock-recipes",
+  "stock-count": "stock-recipes",
+  "allergen-chart": "qr-menu",
+  "staff-roster": "staff-scheduling",
+  "opening-checklist": "receipt-printer",
+  "profit-loss": "stock-recipes",
+  "drink-costing": "stock-recipes",
+};
+
+/**
+ * What a landing page links to next: first the feature page behind the tool,
+ * then the other pages of its language in registry order, `limit` in all.
+ */
+export function relatedLandingLinks(
+  group: LandingGroup,
+  locale: Locale,
+  limit = 12
+): Array<{ slug: string; label: string }> {
+  const own = landingSlugIn(group, locale);
+  const feature = FEATURE_FOR[group] && landingSlugIn(FEATURE_FOR[group], locale);
+  const links = landingLinksFor(locale).filter((link) => link.slug !== own);
+  return [
+    ...links.filter((link) => link.slug === feature),
+    ...links.filter((link) => link.slug !== feature),
+  ].slice(0, limit);
+}
 
 /** A language's landing pages in registry order (tools, then businesses, then features). */
 export function landingLinksFor(locale: Locale): Array<{ slug: string; label: string }> {

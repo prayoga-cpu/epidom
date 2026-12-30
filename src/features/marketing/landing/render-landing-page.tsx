@@ -12,7 +12,7 @@ import { BREADCRUMB_LABELS } from "@/lib/seo";
 import { LandingPageView } from "./components/landing-page-view";
 import { getLandingPage } from "./content";
 import { buildLandingMetadata, landingUrl } from "./metadata";
-import { landingLinksFor } from "./registry";
+import { relatedLandingLinks } from "./registry";
 
 /** What the Claude connector does, per language, for its SoftwareApplication markup. */
 const CONNECTOR_FEATURES = {
@@ -58,12 +58,10 @@ export function LandingRoute({ slug, locale }: { slug: string; locale: Locale })
   // (the proxy 308s the others before they get here).
   if (!page || page.locale !== locale) notFound();
 
-  // Other pages in the same language: tools and templates first, then
-  // businesses, then features. The registry's order decides.
-  const related = landingLinksFor(page.locale)
-    .filter((link) => link.slug !== page.slug)
-    .slice(0, 10)
-    .map((link) => ({ href: getLocalizedPath(`/${link.slug}`, page.locale), label: link.label }));
+  const related = relatedLandingLinks(page.group, page.locale).map((link) => ({
+    href: getLocalizedPath(`/${link.slug}`, page.locale),
+    label: link.label,
+  }));
 
   const url = landingUrl(page.slug, page.locale);
   const steps = page.blocks.find((block) => block.type === "steps");
@@ -82,7 +80,10 @@ export function LandingRoute({ slug, locale }: { slug: string; locale: Locale })
         <ClaudeConnectorStructuredData
           url={url}
           inLanguage={page.locale}
-          featureList={CONNECTOR_FEATURES[page.locale as keyof typeof CONNECTOR_FEATURES] ?? CONNECTOR_FEATURES.en}
+          featureList={
+            CONNECTOR_FEATURES[page.locale as keyof typeof CONNECTOR_FEATURES] ??
+            CONNECTOR_FEATURES.en
+          }
         />
       )}
       <BreadcrumbStructuredData

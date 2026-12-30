@@ -1,3 +1,4 @@
+import type { LandingGroup } from "./registry";
 import type { Locale } from "@/components/lang/i18n-provider";
 
 /**
@@ -48,7 +49,7 @@ export interface LandingPage {
   /** The only language this page exists in. */
   locale: Locale;
   /** Same intent across languages (hreflang); see LANDING_GROUPS. */
-  group: string;
+  group: LandingGroup;
   kind: LandingKind;
   tool?: LandingTool;
   /** Set exactly when `tool` is "template". */
