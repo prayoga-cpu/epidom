@@ -1,0 +1,350 @@
+{
+  "fiche-technique-cuisine-excel": {
+    "file": "/templates/fiche-technique-cuisine-excel.xlsx",
+    "sheets": ["Ingrédients", "Fiche 1 – 10", "Synthèse", "Aide"],
+    "title": "Quiche lorraine",
+    "head": ["Ingrédient", "Quantité", "Unité", "Perte (épluchage, parage)", "Coût"],
+    "rows": [
+      ["Pâte brisée", "250", "g", "", "0,75"],
+      ["Lardons", "200", "g", "", "1,80"],
+      ["Œufs", "4", "pièce", "", "1,40"],
+      ["Crème liquide", "400", "ml", "", "1,40"],
+      ["Coût par portion", "", "", "", "0,67"],
+      ["Coût matière à votre prix", "", "", "", "16,3 %"]
+    ]
+  },
+  "releve-temperature-frigo": {
+    "file": "/templates/releve-temperature-frigo.xlsx",
+    "sheets": ["Appareils", "Janvier – Décembre", "Actions", "Synthèse", "Aide"],
+    "title": "Janvier 2027",
+    "head": [
+      "Date",
+      "Frigo viandes · Matin",
+      "Frigo viandes · Soir",
+      "Frigo poissons · Matin",
+      "Frigo poissons · Soir",
+      "Congélateur · Matin",
+      "Congélateur · Soir"
+    ],
+    "rows": [
+      ["01/01/2027", "3", "4", "2", "2", "−19", "−18"],
+      ["02/01/2027", "3", "6", "1", "2", "−20", "−19"],
+      ["Maximum", "4", "4", "2", "2", "−18", "−18"]
+    ],
+    "pdf": "/templates/releve-temperature-frigo.pdf"
+  },
+  "plan-de-nettoyage-cuisine": {
+    "file": "/templates/plan-de-nettoyage-cuisine.xlsx",
+    "sheets": ["Plan", "Semaine 1 – 5", "Mensuel", "Aide"],
+    "title": "Plan",
+    "head": ["Zone ou matériel", "Fréquence", "Méthode"],
+    "rows": [
+      ["Plans de travail", "Après chaque service", "Laver, rincer, désinfecter, rincer"],
+      ["Planches et couteaux", "Après chaque service", "Laver, rincer, désinfecter, rincer"],
+      ["Sols de cuisine", "Chaque jour", "Balayer, laver, laisser sécher"],
+      ["Poubelles", "Chaque jour", "Vider, laver, désinfecter"],
+      ["Filtres de hotte", "Chaque semaine", "Dégraisser, rincer, sécher"],
+      ["Murs, portes, plafonds", "Chaque mois", "Laver, rincer"]
+    ],
+    "pdf": "/templates/plan-de-nettoyage-cuisine.pdf"
+  },
+  "inventaire-restaurant-excel": {
+    "file": "/templates/inventaire-restaurant-excel.xlsx",
+    "sheets": ["Inventaire", "Synthèse", "Aide"],
+    "title": "Inventaire",
+    "head": [
+      "Produit",
+      "Stock de départ",
+      "Achats",
+      "Stock compté",
+      "Consommé",
+      "Valeur consommée",
+      "À commander"
+    ],
+    "rows": [
+      ["Filet de poulet", "6", "20", "5", "21", "178,50", "3"],
+      ["Tomates", "4", "15", "3", "16", "38,40", "2"],
+      ["Crème liquide", "8", "24", "7", "25", "87,50", "0"],
+      ["Farine", "12", "25", "10", "27", "24,30", "0"],
+      ["Café en grains", "3", "10", "2", "11", "176,00", "2"]
+    ]
+  },
+  "business-plan-restaurant-excel": {
+    "file": "/templates/business-plan-restaurant-excel.xlsx",
+    "sheets": ["Budget", "Prévisionnel", "Synthèse", "Aide"],
+    "title": "Synthèse",
+    "head": ["Poste", "Montant d'exemple"],
+    "rows": [
+      ["Local", "8 500"],
+      ["Travaux", "17 000"],
+      ["Matériel", "20 700"],
+      ["Ouverture", "5 000"],
+      ["Trésorerie", "15 000"],
+      ["Total à financer", "66 200"],
+      ["Ventes à faire par mois pour ne rien perdre", "12 714"],
+      ["Clients par jour pour ne rien perdre", "55"],
+      ["Premier mois positif", "4"]
+    ]
+  },
+  "recipe-costing-template": {
+    "file": "/templates/recipe-costing-template.xlsx",
+    "sheets": ["Ingredients", "Recipe 1 – 10", "Summary", "Help"],
+    "title": "Avocado toast with eggs",
+    "head": ["Ingredient", "Quantity", "Unit", "Trim loss", "Cost"],
+    "rows": [
+      ["Sourdough, sliced", "2", "pc", "", "1.40"],
+      ["Avocado", "1", "pc", "10.0%", "2.22"],
+      ["Eggs", "2", "pc", "", "0.80"],
+      ["Feta", "30", "g", "", "0.48"],
+      ["Cost per portion", "", "", "", "4.90"],
+      ["Food cost at your price", "", "", "", "28.4%"]
+    ]
+  },
+  "temperature-log-sheet": {
+    "file": "/templates/temperature-log-sheet.xlsx",
+    "sheets": ["Equipment", "January – December", "Actions", "Summary", "Help"],
+    "title": "January 2027",
+    "head": [
+      "Date",
+      "Main fridge · AM",
+      "Main fridge · PM",
+      "Display fridge · AM",
+      "Display fridge · PM",
+      "Freezer · AM",
+      "Freezer · PM"
+    ],
+    "rows": [
+      ["01/01/2027", "3", "4", "4", "4", "−19", "−18"],
+      ["02/01/2027", "3", "7", "4", "3", "−20", "−19"],
+      ["Highest", "5", "5", "5", "5", "−18", "−18"]
+    ],
+    "pdf": "/templates/temperature-log-sheet.pdf"
+  },
+  "kitchen-cleaning-schedule": {
+    "file": "/templates/kitchen-cleaning-schedule.xlsx",
+    "sheets": ["Plan", "Week 1 – 5", "Monthly", "Help"],
+    "title": "Plan",
+    "head": ["Area or equipment", "How often", "Method"],
+    "rows": [
+      ["Benches and prep surfaces", "After each service", "Wash, rinse, sanitise, air dry"],
+      ["Chopping boards and knives", "After each service", "Wash, rinse, sanitise, air dry"],
+      ["Kitchen floor", "Daily", "Sweep, mop, let dry"],
+      ["Bins", "Daily", "Empty, wash, sanitise"],
+      ["Oven (inside)", "Weekly", "Degrease, rinse"],
+      ["Freezer", "Monthly", "Defrost, wash, sanitise"]
+    ],
+    "pdf": "/templates/kitchen-cleaning-schedule.pdf"
+  },
+  "restaurant-inventory-template": {
+    "file": "/templates/restaurant-inventory-template.xlsx",
+    "sheets": ["Stock count", "Summary", "Help"],
+    "title": "Stock count",
+    "head": [
+      "Item",
+      "Opening stock",
+      "Purchases",
+      "Closing count",
+      "Used",
+      "Value used",
+      "To order"
+    ],
+    "rows": [
+      ["Chicken breast", "6", "20", "5", "21", "252.00", "3"],
+      ["Tomatoes", "4", "15", "3", "16", "80.00", "2"],
+      ["Milk", "20", "90", "18", "92", "184.00", "0"],
+      ["Flour", "12", "25", "10", "27", "48.60", "0"],
+      ["Coffee beans", "5", "14", "3", "16", "512.00", "1"]
+    ]
+  },
+  "cafe-start-up-costs": {
+    "file": "/templates/cafe-start-up-costs.xlsx",
+    "sheets": ["Start-up costs", "Forecast", "Summary", "Help"],
+    "title": "Summary",
+    "head": ["Group", "Example amount"],
+    "rows": [
+      ["Premises", "12,750"],
+      ["Fit-out", "25,500"],
+      ["Equipment", "31,050"],
+      ["Opening", "7,500"],
+      ["Cash reserve", "22,500"],
+      ["Total to finance", "99,300"],
+      ["Monthly sales to break even", "20,571"],
+      ["Customers per day to break even", "66"],
+      ["First month above zero", "8"]
+    ]
+  },
+  "template-hpp-excel": {
+    "file": "/templates/template-hpp-excel.xlsx",
+    "sheets": ["Bahan", "Resep 1 – 10", "Ringkasan", "Bantuan"],
+    "title": "Es kopi susu gula aren",
+    "head": ["Bahan", "Takaran", "Satuan", "Susut", "Biaya"],
+    "rows": [
+      ["Biji kopi", "18", "g", "", "5.040"],
+      ["Susu UHT", "150", "ml", "", "3.000"],
+      ["Sirup gula aren", "20", "ml", "", "1.000"],
+      ["HPP per porsi", "", "", "", "10.540"],
+      ["Food cost di harga Anda", "", "", "", "37,6%"]
+    ]
+  },
+  "form-suhu-kulkas": {
+    "file": "/templates/form-suhu-kulkas.xlsx",
+    "sheets": ["Alat", "Januari – Desember", "Tindakan", "Ringkasan", "Bantuan"],
+    "title": "Januari 2027",
+    "head": [
+      "Tanggal",
+      "Kulkas dapur · Pagi",
+      "Kulkas dapur · Sore",
+      "Showcase · Pagi",
+      "Showcase · Sore",
+      "Freezer · Pagi",
+      "Freezer · Sore"
+    ],
+    "rows": [
+      ["01/01/2027", "3", "4", "4", "4", "−19", "−18"],
+      ["02/01/2027", "3", "7", "4", "3", "−20", "−19"],
+      ["Maksimal", "4", "4", "4", "4", "−18", "−18"]
+    ],
+    "pdf": "/templates/form-suhu-kulkas.pdf"
+  },
+  "jadwal-kebersihan-dapur": {
+    "file": "/templates/jadwal-kebersihan-dapur.xlsx",
+    "sheets": ["Jadwal", "Minggu 1 – 5", "Bulanan", "Bantuan"],
+    "title": "Jadwal",
+    "head": ["Area atau alat", "Frekuensi", "Cara"],
+    "rows": [
+      ["Meja kerja", "Setiap selesai pakai", "Cuci, bilas, sanitasi, keringkan"],
+      ["Talenan dan pisau", "Setiap selesai pakai", "Cuci, bilas, sanitasi, keringkan"],
+      ["Lantai dapur", "Harian", "Sapu, pel, keringkan"],
+      ["Tempat sampah", "Harian", "Kosongkan, cuci, sanitasi"],
+      ["Oven (dalam)", "Mingguan", "Bersihkan lemak, bilas"],
+      ["Freezer", "Bulanan", "Cairkan es, cuci, sanitasi"]
+    ],
+    "pdf": "/templates/jadwal-kebersihan-dapur.pdf"
+  },
+  "template-stock-opname-cafe": {
+    "file": "/templates/template-stock-opname-cafe.xlsx",
+    "sheets": ["Stock opname", "Ringkasan", "Bantuan"],
+    "title": "Stock opname",
+    "head": [
+      "Barang",
+      "Stok awal",
+      "Pembelian",
+      "Stok fisik",
+      "Terpakai",
+      "Nilai terpakai",
+      "Perlu dipesan"
+    ],
+    "rows": [
+      ["Ayam fillet", "6", "20", "5", "21", "1.155.000", "3"],
+      ["Tomat", "4", "15", "3", "16", "240.000", "2"],
+      ["Susu UHT", "20", "90", "18", "92", "1.840.000", "0"],
+      ["Gula aren", "5", "12", "4", "13", "520.000", "0"],
+      ["Biji kopi", "5", "14", "3", "16", "4.480.000", "1"]
+    ]
+  },
+  "modal-buka-cafe": {
+    "file": "/templates/modal-buka-cafe.xlsx",
+    "sheets": ["Modal awal", "Proyeksi", "Ringkasan", "Bantuan"],
+    "title": "Ringkasan",
+    "head": ["Kelompok", "Angka contoh"],
+    "rows": [
+      ["Tempat", "58.500.000"],
+      ["Renovasi", "63.000.000"],
+      ["Peralatan", "99.000.000"],
+      ["Pembukaan", "15.300.000"],
+      ["Kas cadangan", "45.000.000"],
+      ["Total modal", "280.800.000"],
+      ["Omzet titik impas (BEP) per bulan", "30.769.231"],
+      ["Pelanggan titik impas (BEP) per hari", "34"],
+      ["Bulan pertama untung", "1"]
+    ]
+  },
+  "recipe-costing-template-th": {
+    "file": "/templates/recipe-costing-template-th.xlsx",
+    "sheets": ["วัตถุดิบ", "สูตร 1 – 10", "สรุป", "วิธีใช้"],
+    "title": "ข้าวกะเพราหมูไข่ดาว",
+    "head": ["วัตถุดิบ", "ปริมาณ", "หน่วย", "ส่วนที่ตัดทิ้ง", "ต้นทุน"],
+    "rows": [
+      ["หมูสับ", "120", "g", "", "19.20"],
+      ["ข้าวสาร", "100", "g", "", "4.00"],
+      ["ใบกะเพรา", "15", "g", "", "2.25"],
+      ["ไข่ไก่", "1", "ชิ้น", "", "4.33"],
+      ["น้ำมันพืช", "15", "ml", "", "0.82"],
+      ["ต้นทุนต่อที่", "", "", "", "30.61"],
+      ["ต้นทุนอาหารตามราคาของคุณ", "", "", "", "34.5%"]
+    ]
+  },
+  "temperature-log-sheet-th": {
+    "file": "/templates/temperature-log-sheet-th.xlsx",
+    "sheets": ["อุปกรณ์", "มกราคม – ธันวาคม", "การแก้ไข", "สรุป", "วิธีใช้"],
+    "title": "มกราคม 2027",
+    "head": [
+      "วันที่",
+      "ตู้เย็นครัว · เช้า",
+      "ตู้เย็นครัว · เย็น",
+      "ตู้แช่หน้าร้าน · เช้า",
+      "ตู้แช่หน้าร้าน · เย็น",
+      "ตู้แช่แข็ง · เช้า",
+      "ตู้แช่แข็ง · เย็น"
+    ],
+    "rows": [
+      ["01/01/2027", "3", "4", "4", "4", "−19", "−18"],
+      ["02/01/2027", "3", "7", "4", "3", "−20", "−19"],
+      ["สูงสุด", "5", "5", "5", "5", "−18", "−18"]
+    ],
+    "pdf": "/templates/temperature-log-sheet-th.pdf"
+  },
+  "kitchen-cleaning-schedule-th": {
+    "file": "/templates/kitchen-cleaning-schedule-th.xlsx",
+    "sheets": ["แผน", "สัปดาห์ 1 – 5", "รายเดือน", "วิธีใช้"],
+    "title": "แผน",
+    "head": ["พื้นที่หรืออุปกรณ์", "ความถี่", "วิธีทำ"],
+    "rows": [
+      ["โต๊ะเตรียมอาหาร", "หลังใช้ทุกครั้ง", "ล้างด้วยน้ำยา ล้างน้ำสะอาด ฆ่าเชื้อ ผึ่งให้แห้ง"],
+      ["เขียงและมีด", "หลังใช้ทุกครั้ง", "ล้างด้วยน้ำยา ล้างน้ำสะอาด ฆ่าเชื้อ ผึ่งให้แห้ง"],
+      ["พื้นครัว", "ทุกวัน", "กวาด ถู ปล่อยให้แห้ง"],
+      ["ถังขยะ", "ทุกวัน", "เททิ้ง ล้าง ฆ่าเชื้อ"],
+      ["เตาอบ (ด้านใน)", "ทุกสัปดาห์", "ขจัดคราบมัน ล้างน้ำ"],
+      ["ตู้แช่แข็ง", "ทุกเดือน", "ละลายน้ำแข็ง ล้าง ฆ่าเชื้อ"]
+    ],
+    "pdf": "/templates/kitchen-cleaning-schedule-th.pdf"
+  },
+  "restaurant-inventory-template-th": {
+    "file": "/templates/restaurant-inventory-template-th.xlsx",
+    "sheets": ["นับสต็อก", "สรุป", "วิธีใช้"],
+    "title": "นับสต็อก",
+    "head": [
+      "รายการ",
+      "สต็อกต้นงวด",
+      "ซื้อเข้า",
+      "นับได้จริง",
+      "ใช้ไป",
+      "มูลค่าที่ใช้",
+      "ต้องสั่ง"
+    ],
+    "rows": [
+      ["อกไก่", "6", "20", "5", "21", "1,890.00", "3"],
+      ["มะเขือเทศ", "4", "15", "3", "16", "720.00", "2"],
+      ["นมสด", "20", "90", "18", "92", "4,416.00", "0"],
+      ["แป้งสาลี", "12", "25", "10", "27", "945.00", "0"],
+      ["เมล็ดกาแฟ", "5", "14", "3", "16", "7,680.00", "1"]
+    ]
+  },
+  "cafe-start-up-costs-th": {
+    "file": "/templates/cafe-start-up-costs-th.xlsx",
+    "sheets": ["เงินลงทุน", "ประมาณการ", "สรุป", "วิธีใช้"],
+    "title": "สรุป",
+    "head": ["หมวด", "ตัวเลขตัวอย่าง"],
+    "rows": [
+      ["สถานที่", "170,000"],
+      ["ตกแต่ง", "250,000"],
+      ["อุปกรณ์", "377,500"],
+      ["เปิดร้าน", "65,000"],
+      ["เงินสำรอง", "200,000"],
+      ["รวมเงินที่ต้องใช้", "1,062,500"],
+      ["ยอดขายต่อเดือนที่คุ้มทุน", "141,538"],
+      ["ลูกค้าต่อวันที่คุ้มทุน", "46"],
+      ["เดือนแรกที่มีกำไร", "3"]
+    ]
+  }
+}

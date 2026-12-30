@@ -9,6 +9,7 @@ import { trackEvent } from "@/lib/analytics";
 import { getLocalizedPath } from "@/lib/i18n-routing";
 import type { LandingBlock, LandingCta, LandingPage } from "../types";
 import { RecipeCostCalculator } from "./recipe-cost-calculator";
+import { TemplateDownload } from "./template-download";
 
 const PROSE = {
   fontSize: 16,
@@ -141,6 +142,8 @@ function Block({ block, page }: { block: LandingBlock; page: LandingPage }) {
 /** The page's interactive tool, in a container wider than the prose. */
 function Tool({ page }: { page: LandingPage }) {
   if (page.tool === "commission") return <MarginCalculatorSection preset={null} />;
+  if (page.tool === "template" && page.template)
+    return <TemplateDownload slug={page.slug} template={page.template} />;
   if (page.tool === "recipe-cost")
     return (
       <section className="epi-section" style={{ paddingTop: 8 }}>
@@ -225,20 +228,22 @@ export function LandingPageView({
             >
               {page.lede}
             </p>
-            <div style={{ marginTop: 28 }}>{ctaButton("hero")}</div>
+            {page.tool !== "template" && <div style={{ marginTop: 28 }}>{ctaButton("hero")}</div>}
           </div>
         </header>
 
-        <div className="epi-section" style={{ paddingTop: 24 }}>
-          <div
-            className="epi-container"
-            style={{ maxWidth: 760, display: "flex", flexDirection: "column", gap: 26 }}
-          >
-            {before.map((block, i) => (
-              <Block key={i} block={block} page={page} />
-            ))}
+        {before.length > 0 && (
+          <div className="epi-section" style={{ paddingTop: 24 }}>
+            <div
+              className="epi-container"
+              style={{ maxWidth: 760, display: "flex", flexDirection: "column", gap: 26 }}
+            >
+              {before.map((block, i) => (
+                <Block key={i} block={block} page={page} />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {toolAt >= 0 && <Tool page={page} />}
 

@@ -10740,6 +10740,13 @@ export const th = {
     },
   },
   landing: {
+    template: {
+      excel: "ดาวน์โหลดไฟล์ Excel",
+      pdf: "ดาวน์โหลด PDF สำหรับพิมพ์",
+      note: "ฟรี ไม่ต้องมีบัญชีและไม่ต้องให้อีเมล เปิดได้ใน Excel, Google Sheets และ LibreOffice",
+      preview: "ตัวอย่าง:",
+      sheets: "หน้าในไฟล์:",
+    },
     recipeCost: {
       ingredients: "วัตถุดิบ",
       ingredient: "วัตถุดิบ",

@@ -2,17 +2,22 @@ import type { Locale } from "@/components/lang/i18n-provider";
 import type { LandingPage } from "../types";
 import { bakeryPages } from "./bakery";
 import { cafePages } from "./cafe";
+import { cleaningSchedulePages } from "./cleaning-schedule";
 import { claudeConnectorPages } from "./claude-connector";
 import { commissionPages } from "./commission";
 import { kitchenDisplayPages } from "./kitchen-display";
 import { offlinePages } from "./offline";
 import { onlineOrderingPages } from "./online-ordering";
+import { openingBudgetPages } from "./opening-budget";
 import { qrMenuPages } from "./qr-menu";
 import { receiptPrinterPages } from "./receipt-printer";
 import { recipeCostPages } from "./recipe-cost";
+import { recipeCostingTemplatePages } from "./recipe-costing-template";
 import { restaurantPages } from "./restaurant";
 import { staffSchedulingPages } from "./staff-scheduling";
+import { stockCountPages } from "./stock-count";
 import { stockRecipesPages } from "./stock-recipes";
+import { temperatureLogPages } from "./temperature-log";
 
 /**
  * Every landing page, server-side only: the pages render from here, and only
@@ -23,6 +28,11 @@ import { stockRecipesPages } from "./stock-recipes";
 export const LANDING_PAGES: readonly LandingPage[] = [
   ...recipeCostPages,
   ...commissionPages,
+  ...recipeCostingTemplatePages,
+  ...temperatureLogPages,
+  ...cleaningSchedulePages,
+  ...stockCountPages,
+  ...openingBudgetPages,
   ...qrMenuPages,
   ...onlineOrderingPages,
   ...cafePages,

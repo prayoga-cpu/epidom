@@ -10823,6 +10823,13 @@ lifetime: "Lifetime access",
     },
   },
   landing: {
+    template: {
+      excel: "Download the Excel file",
+      pdf: "Download the printable PDF",
+      note: "Free, with no account and no email. Opens in Excel, Google Sheets and LibreOffice.",
+      preview: "Preview:",
+      sheets: "Sheets in the file:",
+    },
     recipeCost: {
       ingredients: "Ingredients",
       ingredient: "Ingredient",

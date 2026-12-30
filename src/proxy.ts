@@ -662,9 +662,11 @@ export const config = {
      *   their HTML, tracker.js and lang-switch.js, fetched by anonymous
      *   visitors from ads; see src/lib/sales-pages.ts. The /sales-page-N
      *   URLs themselves do come through here, for their language redirect.)
+     * - templates/ (public/templates: the free workbooks and forms of the
+     *   search landing pages, downloaded without an account)
      * - public files (images, etc.)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|sw.js|offline.html|manifest.webmanifest|sitemap.xml|robots.txt|llms.txt|\\.well-known|sales-pages/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|txt|xml)$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|sw.js|offline.html|manifest.webmanifest|sitemap.xml|robots.txt|llms.txt|\\.well-known|sales-pages/|templates/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|txt|xml)$).*)",
     /*
      * API calls are skipped above, EXCEPT those carrying a public-demo session
      * (its token starts with "demo_", see src/lib/demo/): those come through

@@ -10864,6 +10864,13 @@ staffOwnerMasterHint: "Compte master — accès complet à toutes les fonctionna
     },
   },
   landing: {
+    template: {
+      excel: "Télécharger le fichier Excel",
+      pdf: "Télécharger le PDF à imprimer",
+      note: "Gratuit, sans compte et sans e-mail. S'ouvre dans Excel, Google Sheets et LibreOffice.",
+      preview: "Aperçu\u00a0:",
+      sheets: "Feuilles du fichier\u00a0:",
+    },
     recipeCost: {
       ingredients: "Ingrédients",
       ingredient: "Ingrédient",

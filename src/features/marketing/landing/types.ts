@@ -10,7 +10,23 @@ import type { Locale } from "@/components/lang/i18n-provider";
 export type LandingKind = "tool" | "vertical" | "feature";
 
 /** The interactive tool a `{ type: "tool" }` block renders. */
-export type LandingTool = "recipe-cost" | "commission";
+export type LandingTool = "recipe-cost" | "commission" | "template";
+
+/**
+ * A free file the page gives away, with the preview it shows. Written by
+ * scripts/make-kitchen-templates.py from the same data as the workbook.
+ */
+export interface LandingTemplate {
+  /** The workbook, under /templates/. */
+  file: string;
+  /** The printable form, where the template has one. */
+  pdf?: string;
+  /** Sheet names, in order. */
+  sheets: string[];
+  title: string;
+  head: string[];
+  rows: string[][];
+}
 
 export type LandingBlock =
   | { type: "h2"; text: string }
@@ -35,6 +51,8 @@ export interface LandingPage {
   group: string;
   kind: LandingKind;
   tool?: LandingTool;
+  /** Set exactly when `tool` is "template". */
+  template?: LandingTemplate;
   /** <title>, ≤ 60 characters with the " — EPIDOM" suffix the page adds. */
   metaTitle: string;
   /** Search snippet, ≤ 160 characters. */

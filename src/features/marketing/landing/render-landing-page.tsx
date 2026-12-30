@@ -58,10 +58,11 @@ export function LandingRoute({ slug, locale }: { slug: string; locale: Locale })
   // (the proxy 308s the others before they get here).
   if (!page || page.locale !== locale) notFound();
 
-  // Other pages in the same language: tools first, then businesses, then features.
+  // Other pages in the same language: tools and templates first, then
+  // businesses, then features. The registry's order decides.
   const related = landingLinksFor(page.locale)
     .filter((link) => link.slug !== page.slug)
-    .slice(0, 8)
+    .slice(0, 10)
     .map((link) => ({ href: getLocalizedPath(`/${link.slug}`, page.locale), label: link.label }));
 
   const url = landingUrl(page.slug, page.locale);

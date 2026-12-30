@@ -1,5 +1,16 @@
 # STATUS.md
 
+## 3.58.0 — Free kitchen templates (2026-12-30)
+
+Owners search for « fiche technique cuisine excel », "temperature log sheet pdf", "template hpp excel" and "kitchen cleaning schedule template" (Google suggestions, France, Australia, Indonesia). The site had calculators, but no file to take away.
+
+- [x] **20 landing pages** in 5 groups (`recipe-costing-template`, `temperature-log`, `cleaning-schedule`, `stock-count`, `opening-budget`) × fr/en/id/th, tool `"template"`; the download block is `landing/components/template-download.tsx`
+- [x] **Files** in `public/templates/`, built by `scripts/make-kitchen-templates.py` (standard library only) with the preview JSON the pages show; 8 PDFs printed from its `--html` output
+- [x] **Proxy**: `/templates/` is excluded from the page matcher, or a visitor without a session would be sent to `/login`
+- [x] **Temperatures quoted**: France from annex I of the arrêté of 21 December 2009, Australia from Standard 3.2.2; Indonesia from a health-office checklist; Thailand as an example to check locally. The pages say Epidom is not food-safety software
+- [x] 20,704 formulas recalculated with HyperFormula: 0 differences
+- [ ] **Owner**: open one file once in Excel itself (not installed on the build machine) and request indexing of the 20 pages
+
 ## 3.57.1 — Public SEO URLs on the www host (2026-12-30)
 
 Every path on `https://epidom.fr` answers 308 to `https://www.epidom.fr`, but canonicals, hreflang, the sitemap, `robots.txt`, OG URLs and JSON-LD named the apex, so each page declared a redirect as its real address.

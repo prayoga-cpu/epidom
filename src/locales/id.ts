@@ -10862,6 +10862,13 @@ lifetime: "Akses seumur hidup",
     },
   },
   landing: {
+    template: {
+      excel: "Unduh file Excel",
+      pdf: "Unduh PDF siap cetak",
+      note: "Gratis, tanpa akun dan tanpa email. Bisa dibuka di Excel, Google Sheets, dan LibreOffice.",
+      preview: "Pratinjau:",
+      sheets: "Sheet di dalam file:",
+    },
     recipeCost: {
       ingredients: "Bahan",
       ingredient: "Bahan",

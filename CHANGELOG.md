@@ -9,6 +9,12 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.58.0] - 2026-12-30 · feat
+
+- **Five free templates, to download without an account.** A recipe costing sheet, a fridge temperature log, a kitchen cleaning schedule, a stock count and an opening budget with a 12-month forecast, each as an Excel file in French, English, Indonesian and Thai. The temperature log and the cleaning schedule also come as a one-page PDF to print. The files open in Excel, Google Sheets and LibreOffice
+- **Twenty new pages explain them.** Each one shows what is in the file, how to fill it in step by step, a worked example and the questions people ask. They are in the website's footer and next to the recipe cost and commission calculators
+- **On phones**, the download buttons come right under the introduction, and the preview table scrolls sideways inside its frame while the page stays still
+
 ## [3.57.1] - 2026-12-30 · fix
 
 - **Search engines are given the website's real address.** The site opens on www.epidom.fr, but its pages, its sitemap and its language links told Google and Bing that their address was epidom.fr, which only redirects. They all name www.epidom.fr now: the website, the public store pages and their menus, the sales pages, the sitemap, and the files for AI assistants. Links to epidom.fr and printed QR codes keep working as before. Nothing changes on screen, on phones or computers.
