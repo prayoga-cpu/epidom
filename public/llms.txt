@@ -35,7 +35,7 @@ Independent café, restaurant, bakery, coffee shop, warung (small Indonesian foo
 - [Comparisons](https://www.epidom.fr/en/compare): Epidom next to other POS and ordering tools
 - [Blog and guides](https://www.epidom.fr/en/blog)
 - [Minimum wage in Bali 2027](https://www.epidom.fr/en/blog/bali-minimum-wage-2027-cafe-restaurant): figures by area and what one employee costs a café
-- [1er janvier 2027 : ce qui change pour un restaurant](https://www.epidom.fr/fr/blog/1er-janvier-2027-ce-qui-change-restaurant): TVA, code APE, titres-restaurant (in French)
+- [1er janvier 2027 : ce qui change pour un restaurant](https://www.epidom.fr/blog/1er-janvier-2027-ce-qui-change-restaurant): TVA, code APE, titres-restaurant (in French)
 - [About](https://www.epidom.fr/en/about)
 - [Custom builds](https://www.epidom.fr/en/build-with-us): Enterprise, built with Prionation
 - [Changelog](https://www.epidom.fr/en/changelog): product release notes
