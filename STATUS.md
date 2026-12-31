@@ -1,5 +1,11 @@
 # STATUS.md
 
+## 3.61.0 — Start-of-2027 articles (2026-12-31)
+
+- [x] **3 blog posts**: `1er-janvier-2027-ce-qui-change-restaurant` (fr), `umk-bali-2027-biaya-karyawan-cafe` (id), `bali-minimum-wage-2027-cafe-restaurant` (en)
+- [x] **Sources read on 2026-12-31**: Service Public Entreprendre A19171 (VAT), Insee 8181066 (NAF 2025), GHR summary of law 2026-1238 (meal vouchers), PP 36/2021 articles 36 and 38, BPJS Ketenagakerjaan rates. Bali wages come from press reports of the governor's decree, cross-checked in several outlets
+- [ ] **Later**: update the French article when the meal-voucher ceiling decree is published; replace the wage articles in December 2027
+
 ## 3.60.1 — IndexNow (2026-12-30)
 
 - [x] `scripts/indexnow.mjs` (`pnpm indexnow <url> …`, or `--all`) with its key file in `public/`. Run by hand after adding landing pages: they carry no `lastmod`, so nothing can detect them automatically

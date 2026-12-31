@@ -2,6 +2,169 @@ import type { BlogPost } from "./types";
 
 export const enPosts: BlogPost[] = [
   {
+    slug: "bali-minimum-wage-2027-cafe-restaurant",
+    locale: "en",
+    title: "Minimum wage in Bali 2027: what a café or restaurant will pay",
+    description:
+      "Bali's 2027 minimum wage by area, from Canggu to Ubud, who has to pay it, and a worked example of what one employee really costs a café each month.",
+    date: "2026-12-31",
+    readMinutes: 5,
+    category: "Restaurants",
+    related: [
+      "restaurant-roster-template",
+      "restaurant-profit-and-loss-template",
+      "recipe-cost-calculator",
+      "restaurant-staff-scheduling",
+    ],
+    blocks: [
+      {
+        type: "p",
+        text: "From 1 January 2027, the minimum wage in Badung, the regency that covers Canggu, Seminyak, Kuta and Uluwatu, is Rp 4,900,000 a month. That is about 29% more than the Rp 3,791,002 of 2026. In the rest of Bali the increase is larger still, up to 42%.",
+      },
+      {
+        type: "p",
+        text: "This guide lists the figure for each area, explains who has to follow it, and works out what one employee really costs a café each month. The wages come from the Governor of Bali's decree on the 2027 minimum wage, as reported by several Indonesian news outlets at the end of 2026. We read them on 31 December 2026. Check with the local manpower office (Dinas Tenaga Kerja) before you sign a contract.",
+      },
+      {
+        type: "h2",
+        text: "Bali minimum wage 2027 by area",
+      },
+      {
+        type: "p",
+        text: "Indonesia sets a monthly minimum wage, not an hourly one. Each regency can have its own figure, called UMK. Where there is none, the provincial figure, called UMP, applies.",
+      },
+      {
+        type: "list",
+        items: [
+          "Badung (Canggu, Seminyak, Kuta, Jimbaran, Uluwatu, Nusa Dua): Rp 4,900,000, up 29.3% from Rp 3,791,002",
+          "Denpasar (including Sanur): Rp 4,787,251, up 36.8% from Rp 3,499,878",
+          "Gianyar (including Ubud): Rp 4,651,719, up 40.2% from Rp 3,316,798",
+          "Tabanan: Rp 4,589,012, up 39.6% from Rp 3,287,678",
+          "Bangli, Buleleng, Jembrana, Karangasem and Klungkung: the provincial figure, Rp 4,559,287, up 42.1% from Rp 3,207,459",
+        ],
+      },
+      {
+        type: "p",
+        text: "Star-rated hotels have a separate, higher figure. For four and five-star hotels in Badung it is Rp 5,000,000. If your café or restaurant is part of a hotel, ask which one applies to your team.",
+      },
+      {
+        type: "h2",
+        text: "Do small cafés have to pay it?",
+      },
+      {
+        type: "p",
+        text: "Not always. Article 36 of Government Regulation 36 of 2021 exempts micro and small businesses from the minimum wage. Their wage is set by agreement with the employee, with two floors: at least 50% of average consumption in the province, and at least 25% above the provincial poverty line.",
+      },
+      {
+        type: "p",
+        text: "Do not assume the exemption covers you. The business has to meet the official criteria for a micro or small business, and article 38 adds conditions, such as not being capital-intensive. A foreign-owned company should be especially careful here, because its registered size may not be small. Ask your accountant or the manpower office, and keep the wage agreement in writing.",
+      },
+      {
+        type: "p",
+        text: "There is a practical side too. Experienced baristas and cooks know the figure for their area. A café that pays well below it may be within the rules and still lose people, and hiring and training someone new costs more than it seems.",
+      },
+      {
+        type: "h2",
+        text: "The salary is not the full cost",
+      },
+      {
+        type: "p",
+        text: "On top of the salary, the employer pays contributions to the workers' social security body, BPJS Ketenagakerjaan. Its website lists the employer's share:",
+      },
+      {
+        type: "list",
+        items: [
+          "Work accident cover: 0.24% to 1.74%, depending on how risky the work is",
+          "Death cover: 0.3%",
+          "Old-age savings: 3.7%",
+          "Pension: 2%, up to a wage ceiling",
+        ],
+      },
+      {
+        type: "p",
+        text: "Then there is health cover, paid through a separate body, and the yearly holiday bonus known as THR. For someone who has worked a full year, THR is one month's wage. Put one twelfth aside each month, so it does not hit your cash all at once.",
+      },
+      {
+        type: "h2",
+        text: "A worked example: one employee in Canggu",
+      },
+      {
+        type: "p",
+        text: "This example uses the exact minimum wage and the lowest accident rate. It leaves out health cover, overtime, staff meals and service charge.",
+      },
+      {
+        type: "list",
+        items: [
+          "Salary: Rp 4,900,000",
+          "Employer's BPJS Ketenagakerjaan contributions, 6.24%: Rp 305,760",
+          "Holiday bonus set aside, one twelfth: Rp 408,333",
+          "Total each month: about Rp 5,614,000",
+          "The same calculation with the 2026 wage: about Rp 4,343,000",
+        ],
+      },
+      {
+        type: "p",
+        text: "The difference is about Rp 1,271,000 for each person each month. A café with four people on the minimum wage pays about Rp 5,082,000 more every month.",
+      },
+      {
+        type: "p",
+        text: "Now turn that into sales. If a coffee leaves you Rp 15,000 after ingredients, you need to sell about 339 more a month to cover the increase. That is 11 or 12 a day. Replace the numbers with your own: how many people, what they earned last year, and what one cup leaves you.",
+      },
+      {
+        type: "h2",
+        text: "Four ways to cover the increase",
+      },
+      {
+        type: "p",
+        text: "Start with the roster. Compare the hours you staff with the hours you sell. Many cafés have as many people at 2 in the afternoon as at 9 in the morning. Moving one short shift often saves more than letting someone go, and it does not make the busy hours worse.",
+      },
+      {
+        type: "p",
+        text: "Then recalculate the cost of your ten best sellers. Milk, coffee and gas prices moved during the year. A popular drink with a thin margin drains cash faster than a slow one.",
+      },
+      {
+        type: "p",
+        text: "Next, raise a few prices, not all of them. An extra Rp 2,000 on an item you sell 1,500 times a month brings in Rp 3,000,000, as long as people keep buying it. Choose items that customers do not use to compare you with the café next door.",
+      },
+      {
+        type: "p",
+        text: "Last, look at waste. Write down what you throw away for two weeks, then cut the order or the portion size on the top three ingredients.",
+      },
+      {
+        type: "h2",
+        text: "Mistakes to avoid",
+      },
+      {
+        type: "list",
+        items: [
+          "Using the figure for the wrong regency: Ubud is in Gianyar, and Sanur is in Denpasar",
+          "Planning for the salary only, then being surprised by contributions and the holiday bonus",
+          "Raising every price by the same percentage",
+          "Cutting staff in the busy hours, so the queue grows and sales fall",
+          "Relying on the small-business exemption without checking your registered size",
+        ],
+      },
+      {
+        type: "h2",
+        text: "What to do this week",
+      },
+      {
+        type: "list",
+        items: [
+          "Write down the 2027 figure for your area next to what each person earns today",
+          "Work out the full monthly cost per person, with contributions and the holiday bonus",
+          "Build the January roster around your busy hours",
+          "Recalculate the cost of your ten best sellers",
+          "Ask your accountant which rules apply to a business of your registered size",
+        ],
+      },
+      {
+        type: "p",
+        text: "The roster template below adds up hours and labour cost over four weeks, and the profit and loss template shows whether wages still make sense next to your sales. Both are free Excel files, with no account needed.",
+      },
+    ],
+  },
+  {
     slug: "ask-claude-about-your-cafe",
     locale: "en",
     title: "Ask Claude About Your Café: 12 Questions Worth Asking Your POS",

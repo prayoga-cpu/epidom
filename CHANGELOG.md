@@ -9,6 +9,12 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.61.0] - 2026-12-31 · feat
+
+- **Three articles for the start of 2027.** In French, what changes on 1 January for a restaurant, café or bakery: the end of the simplified VAT scheme, the new activity code and the meal-voucher reform, with a list for January. In Indonesian and English, the 2027 minimum wage in Bali area by area, who has to pay it, and what one employee really costs a café
+- **Each article separates what is official from what still waits for a decree**, names its source and links to the matching free templates
+- **The Prionation link in the footer** now opens the page in the visitor's language
+
 ## [3.60.1] - 2026-12-30 · infra
 
 - **New pages reach Bing sooner.** Epidom can now tell Bing and other search engines when a page is added or changed, instead of waiting for them to notice

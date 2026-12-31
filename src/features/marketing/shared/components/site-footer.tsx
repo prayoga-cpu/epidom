@@ -314,7 +314,7 @@ export const SiteFooter = memo(function SiteFooter() {
               {t("footer.infrastructuredBy")}
             </span>
             <Link
-              href="https://prionation.io"
+              href={`https://www.prionation.io/${locale === "fr" || locale === "id" ? locale : "en"}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{

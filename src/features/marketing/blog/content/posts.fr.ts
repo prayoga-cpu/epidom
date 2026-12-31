@@ -2,9 +2,160 @@ import type { BlogPost } from "./types";
 
 export const frPosts: BlogPost[] = [
   {
+    slug: "1er-janvier-2027-ce-qui-change-restaurant",
+    locale: "fr",
+    title: "1er janvier 2027\u00a0: ce qui change pour un restaurant, un café ou une boulangerie",
+    description:
+      "Fin du régime simplifié de TVA, nouveau code APE, réforme des titres-restaurant\u00a0: les dates sûres, ce qui attend un décret, et quoi faire en janvier.",
+    date: "2026-12-31",
+    readMinutes: 6,
+    category: "Opérations",
+    related: [
+      "tableau-de-bord-restaurant-excel",
+      "meilleur-logiciel-caisse-restaurant",
+      "calcul-cout-de-revient",
+      "etiquettes-prix-a-imprimer",
+    ],
+    blocks: [
+      {
+        type: "p",
+        text: "Trois changements touchent directement les restaurants, les cafés et les boulangeries au 1er janvier 2027\u00a0: le régime simplifié de TVA disparaît, votre code APE change, et la réforme des titres-restaurant commence. Aucun ne demande de tout réorganiser le premier jour. Mais le premier peut surprendre votre trésorerie, et le dernier peut coûter cher à partir de mars.",
+      },
+      {
+        type: "p",
+        text: "Ce guide sépare ce qui est écrit dans un texte officiel de ce qui attend encore un décret. Les informations ont été lues le 31 décembre 2026 sur les pages de Service Public Entreprendre, de l'Insee et du GHR, un syndicat de l'hôtellerie-restauration. Pour votre cas précis, votre expert-comptable a le dernier mot.",
+      },
+      {
+        type: "h2",
+        text: "1. La TVA\u00a0: le régime simplifié est supprimé",
+      },
+      {
+        type: "p",
+        text: "Jusqu'ici, beaucoup de petits établissements déclaraient la TVA une fois par an, avec deux acomptes en juillet et en décembre. Ce régime simplifié disparaît au 1er janvier 2027. Vous passez au régime réel normal, avec une déclaration appelée CA3. L'administration fait le changement elle-même\u00a0: vous n'avez aucune démarche à faire pour basculer.",
+      },
+      {
+        type: "list",
+        items: [
+          "Déclaration trimestrielle si votre chiffre d'affaires était inférieur à 1 million d'euros l'année précédente, et reste sous 1,1 million l'année en cours",
+          "Déclaration mensuelle au-delà de ces seuils",
+          "Première déclaration sur janvier ou sur le premier trimestre 2027, si votre exercice suit l'année civile",
+          "Pas d'acompte en juillet 2027 pour les entreprises en année civile, et pas d'acompte en décembre 2027 pour personne",
+          "Rien ne change pour vous si vous êtes en franchise de TVA, ou si vous déclariez déjà avec une CA3",
+        ],
+      },
+      {
+        type: "p",
+        text: "Votre dernière déclaration annuelle, celle qui porte sur 2026, reste à faire. Demandez la date à votre comptable et notez-la, car elle tombera au milieu de vos nouvelles déclarations.",
+      },
+      {
+        type: "h2",
+        text: "Ce que cela change pour votre trésorerie",
+      },
+      {
+        type: "p",
+        text: "Avec les acomptes, vous payiez selon l'année d'avant. Avec la CA3, vous payez selon ce que vous venez de vendre. Un bon trimestre donne donc une TVA plus élevée, quelques semaines plus tard.",
+      },
+      {
+        type: "p",
+        text: "Prenons un exemple simple, avec des chiffres inventés. Un café encaisse 33 000\u00a0€ TTC en un mois, uniquement à 10\u00a0%. La TVA contenue dans ces ventes est de 3 000\u00a0€. S'il a payé 900\u00a0€ de TVA sur ses achats et ses charges, il doit 2 100\u00a0€ pour ce mois. Sur un trimestre identique, cela fait 6 300\u00a0€ à sortir en une fois.",
+      },
+      {
+        type: "p",
+        text: "L'habitude à prendre est de mettre cette somme de côté chaque semaine, sur un compte séparé. Dans cet exemple, un peu moins de 500\u00a0€ par semaine suffisent. Pour l'estimer, il vous faut vos ventes par taux de TVA\u00a0: la restauration sur place, la vente à emporter et l'alcool ne suivent pas tous le même taux.",
+      },
+      {
+        type: "h2",
+        text: "2. Le code APE\u00a0: vérifiez le nouveau",
+      },
+      {
+        type: "p",
+        text: "Le code APE décrit votre activité principale. Au 1er janvier 2027, l'Insee passe à une nouvelle liste, la NAF 2025. Selon l'Insee, toutes les entreprises actives et tous leurs établissements reçoivent un code modifié.",
+      },
+      {
+        type: "p",
+        text: "Le code lui-même ne donne pas de droits, mais il sert à beaucoup d'organismes. Un café classé par erreur dans une autre activité peut perdre du temps avec son assureur, sa banque ou son logiciel de paie. Voici quoi faire en janvier\u00a0:",
+      },
+      {
+        type: "list",
+        items: [
+          "Cherchez votre établissement sur sirene.gouv.fr et lisez le code et son intitulé",
+          "Si l'activité ne correspond pas à ce que vous faites vraiment, demandez la rectification sur le même site",
+          "Donnez le nouveau code à votre comptable et à la personne qui fait vos bulletins de paie",
+          "Mettez à jour vos modèles de documents là où l'ancien code est écrit",
+        ],
+      },
+      {
+        type: "h2",
+        text: "3. Les titres-restaurant\u00a0: la réforme commence",
+      },
+      {
+        type: "p",
+        text: "La loi du 23 décembre 2026, publiée au Journal officiel du 24 décembre, s'applique par étapes entre janvier 2027 et juillet 2028. Voici les dates qui comptent quand vous acceptez des titres à la caisse, d'après le résumé publié par le GHR le 29 décembre.",
+      },
+      {
+        type: "list",
+        items: [
+          "1er janvier 2027\u00a0: les émetteurs ne peuvent plus accorder de remises aux employeurs qui achètent des titres",
+          "Toute l'année 2027\u00a0: vos clients peuvent encore acheter tout produit alimentaire avec leurs titres, y compris dans les supermarchés",
+          "1er mars 2027\u00a0: accepter un titre pour autre chose qu'un repas ou un produit alimentaire autorisé expose à une amende pouvant atteindre 15 000\u00a0€, ou le double de la valeur des titres si ce montant est plus élevé",
+          "1er janvier 2028\u00a0: les nouveaux titres sont tous dématérialisés, utilisables aussi le dimanche et les jours fériés, et chaque émetteur doit vous envoyer un relevé annuel des frais prélevés",
+          "1er juillet 2028\u00a0: un décret pourra plafonner les commissions prises aux restaurateurs",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Ce qui n'est pas encore connu",
+      },
+      {
+        type: "p",
+        text: "La loi prévoit un plafond par jour plus élevé au restaurant que dans les commerces alimentaires, de 20\u00a0% à 50\u00a0% de plus. Le montant exact dépend d'un décret. Tant qu'il n'est pas publié, ne changez pas vos affiches et n'annoncez pas de nouveau montant à vos clients\u00a0: demandez à votre émetteur quel plafond il applique aujourd'hui.",
+      },
+      {
+        type: "p",
+        text: "Le même doute vaut pour les commissions. Un rapport doit dire si les émetteurs reportent sur les restaurateurs ce qu'ils ne gagnent plus auprès des employeurs. D'ici là, regardez vos relevés de janvier et comparez-les à ceux de décembre. Si la commission monte, vous le verrez tout de suite.",
+      },
+      {
+        type: "h2",
+        text: "4. À prévoir plus tard dans l'année\u00a0: la facture électronique",
+      },
+      {
+        type: "p",
+        text: "Depuis septembre 2026, toute entreprise doit pouvoir recevoir des factures électroniques. À partir du 1er septembre 2027, les petites entreprises doivent aussi en émettre pour leurs clients professionnels, et transmettre les données de leurs ventes aux particuliers. Un restaurant est donc concerné, même s'il fait peu de factures.",
+      },
+      {
+        type: "p",
+        text: "Le changement de TVA et la facture électronique se croisent\u00a0: Service Public demande de prévenir votre plateforme de votre nouveau régime de TVA, pour qu'elle transmette vos données à la bonne fréquence. En régime trimestriel, c'est une fois par mois. En régime mensuel, les données de vente partent tous les dix jours.",
+      },
+      {
+        type: "h2",
+        text: "Votre liste pour janvier",
+      },
+      {
+        type: "list",
+        items: [
+          "Semaine 1\u00a0: demander à votre comptable si vous déclarez par mois ou par trimestre, et la date de la dernière déclaration annuelle",
+          "Semaine 1\u00a0: ouvrir un compte séparé pour la TVA, ou au moins noter chaque semaine le montant à garder",
+          "Semaine 2\u00a0: vérifier le code APE sur sirene.gouv.fr",
+          "Semaine 2\u00a0: prévenir votre plateforme de facturation de votre nouveau régime",
+          "Semaine 3\u00a0: expliquer à l'équipe ce qui peut être payé en titres-restaurant, avant le 1er mars",
+          "Semaine 4\u00a0: comparer la commission des titres de janvier avec celle de décembre",
+        ],
+      },
+      {
+        type: "p",
+        text: "Janvier est aussi un bon moment pour recalculer vos prix. Si vos achats ont augmenté en 2026, la carte de l'an dernier vous fait peut-être vendre un plat avec une marge trop faible. Prenez vos dix meilleures ventes, refaites leur coût, puis décidez.",
+      },
+      {
+        type: "p",
+        text: "Quel que soit votre outil de caisse, demandez à son éditeur comment sortir les ventes par taux de TVA et par mois, et gardez sa réponse par écrit. C'est le chiffre dont vous aurez besoin quatre fois par an, au lieu d'une. Le tableau de bord Excel et le calculateur ci-dessous sont gratuits et sans compte.",
+      },
+    ],
+  },
+  {
     slug: "interroger-claude-sur-votre-caisse",
     locale: "fr",
-    title: "Interroger Claude sur votre caisse\u00a0: 12 questions utiles pour un café ou un restaurant",
+    title:
+      "Interroger Claude sur votre caisse\u00a0: 12 questions utiles pour un café ou un restaurant",
     description:
       "Que demander à un assistant IA relié à votre caisse\u00a0: ventes, marge, stocks, équipe et carte, comment lire les réponses et où rester prudent.",
     date: "2026-11-05",

@@ -2,6 +2,172 @@ import type { BlogPost } from "./types";
 
 export const idPosts: BlogPost[] = [
   {
+    slug: "umk-bali-2027-biaya-karyawan-cafe",
+    locale: "id",
+    title: "UMK Bali 2027: daftar per kabupaten dan hitungan biaya karyawan kafe",
+    description:
+      "UMK Bali 2027 untuk Badung, Denpasar, Gianyar, Tabanan dan daerah lain, aturan untuk usaha kecil, dan contoh hitungan biaya karyawan kafe per bulan.",
+    date: "2026-12-31",
+    readMinutes: 4,
+    category: "Operasional",
+    related: [
+      "template-jadwal-shift-excel",
+      "laporan-keuangan-cafe-excel",
+      "kalkulator-hpp",
+      "jadwal-shift-karyawan",
+    ],
+    blocks: [
+      {
+        type: "p",
+        text: "Mulai 1 Januari 2027, UMK Badung menjadi Rp 4.900.000 per bulan, naik sekitar 29% dari Rp 3.791.002 di tahun 2026. Di daerah lain di Bali, kenaikannya lebih besar lagi. Untuk kafe dengan beberapa karyawan, ini perubahan biaya terbesar di awal tahun.",
+      },
+      {
+        type: "p",
+        text: "Artikel ini berisi angka per kabupaten, siapa yang wajib mengikutinya, dan contoh hitungan biaya satu karyawan sampai ke jumlah gelas kopi yang perlu terjual. Angka upah berasal dari Keputusan Gubernur Bali tentang upah minimum 2027, seperti diberitakan beberapa media pada akhir 2026. Kami membacanya pada 31 Desember 2026. Sebelum menandatangani kontrak, cek lagi ke Dinas Tenaga Kerja setempat.",
+      },
+      {
+        type: "h2",
+        text: "Daftar UMK Bali 2027",
+      },
+      {
+        type: "list",
+        items: [
+          "Badung: Rp 4.900.000 (2026: Rp 3.791.002, naik 29,3%)",
+          "Denpasar: Rp 4.787.251 (2026: Rp 3.499.878, naik 36,8%)",
+          "Gianyar: Rp 4.651.719 (2026: Rp 3.316.798, naik 40,2%)",
+          "Tabanan: Rp 4.589.012 (2026: Rp 3.287.678, naik 39,6%)",
+          "Bangli, Buleleng, Jembrana, Karangasem dan Klungkung: mengikuti UMP Bali, Rp 4.559.287 (2026: Rp 3.207.459, naik 42,1%)",
+        ],
+      },
+      {
+        type: "p",
+        text: "Hotel berbintang punya upah sektoral sendiri. Di Badung, hotel bintang 4 dan 5 mengikuti Rp 5.000.000. Kafe atau restoran yang menjadi bagian dari hotel sebaiknya menanyakan angka mana yang berlaku. Canggu, Seminyak, Kuta, Jimbaran, dan Uluwatu masuk Badung. Ubud masuk Gianyar. Sanur masuk Denpasar.",
+      },
+      {
+        type: "h2",
+        text: "Apakah kafe kecil wajib membayar UMK?",
+      },
+      {
+        type: "p",
+        text: "Belum tentu. Peraturan Pemerintah Nomor 36 Tahun 2021, pasal 36, mengecualikan usaha mikro dan usaha kecil dari ketentuan upah minimum. Upahnya ditetapkan lewat kesepakatan dengan karyawan, dengan dua batas bawah:",
+      },
+      {
+        type: "list",
+        items: [
+          "Paling sedikit 50% dari rata-rata konsumsi masyarakat di tingkat provinsi",
+          "Paling sedikit 25% di atas garis kemiskinan di tingkat provinsi",
+        ],
+      },
+      {
+        type: "p",
+        text: "Pengecualian ini hanya untuk usaha yang memenuhi kriteria mikro atau kecil, dan pasal 38 menambahkan syarat lain, misalnya tidak padat modal. Jangan menganggap usaha Anda otomatis termasuk. Cek skala usaha di NIB Anda, lalu tanyakan ke Dinas Tenaga Kerja. Simpan kesepakatan upah secara tertulis.",
+      },
+      {
+        type: "p",
+        text: "Ada juga sisi praktisnya. Barista dan juru masak yang berpengalaman tahu angka UMK. Kafe yang membayar jauh di bawahnya boleh saja sah secara aturan, tetapi lebih sulit mempertahankan orang. Biaya mencari dan melatih orang baru sering tidak terlihat di laporan.",
+      },
+      {
+        type: "h2",
+        text: "Biaya satu karyawan bukan hanya gaji",
+      },
+      {
+        type: "p",
+        text: "Di atas gaji, perusahaan membayar iuran BPJS Ketenagakerjaan. Menurut situs BPJS Ketenagakerjaan, bagian pemberi kerja adalah:",
+      },
+      {
+        type: "list",
+        items: [
+          "Jaminan Kecelakaan Kerja: 0,24% sampai 1,74%, tergantung tingkat risiko pekerjaan",
+          "Jaminan Kematian: 0,3%",
+          "Jaminan Hari Tua: 3,7%",
+          "Jaminan Pensiun: 2%, dengan batas upah tertentu",
+        ],
+      },
+      {
+        type: "p",
+        text: "Lalu ada BPJS Kesehatan dan THR. THR untuk karyawan yang sudah bekerja satu tahun adalah satu bulan upah, jadi sisihkan seperduabelas setiap bulan supaya tidak berat menjelang hari raya.",
+      },
+      {
+        type: "h2",
+        text: "Contoh hitungan: satu karyawan di Badung",
+      },
+      {
+        type: "p",
+        text: "Contoh ini memakai upah tepat UMK dan tingkat risiko kerja terendah. BPJS Kesehatan, lembur, makan, dan uang servis belum dihitung.",
+      },
+      {
+        type: "list",
+        items: [
+          "Gaji: Rp 4.900.000",
+          "BPJS Ketenagakerjaan bagian pemberi kerja, 6,24%: Rp 305.760",
+          "Cadangan THR, seperduabelas: Rp 408.333",
+          "Total per bulan: sekitar Rp 5.614.000",
+          "Hitungan yang sama dengan UMK 2026: sekitar Rp 4.343.000",
+        ],
+      },
+      {
+        type: "p",
+        text: "Selisihnya sekitar Rp 1.271.000 per orang per bulan. Untuk kafe dengan empat karyawan, biaya bulanan naik sekitar Rp 5.082.000.",
+      },
+      {
+        type: "p",
+        text: "Sekarang ubah menjadi penjualan. Jika satu gelas kopi menyisakan Rp 15.000 setelah bahan baku, Anda perlu menjual sekitar 339 gelas lagi per bulan untuk menutup kenaikan itu. Itu 11 sampai 12 gelas per hari. Ganti angkanya dengan milik Anda: jumlah karyawan, upah lama, dan sisa per gelas.",
+      },
+      {
+        type: "h2",
+        text: "Empat cara menutup kenaikan, dari yang paling ringan",
+      },
+      {
+        type: "p",
+        text: "Pertama, perbaiki jadwal. Bandingkan jam kerja dengan penjualan per jam. Banyak kafe menaruh orang sama banyak di jam 2 siang dan di jam 9 pagi. Memindahkan satu shift pendek sering menghemat lebih banyak daripada memotong orang.",
+      },
+      {
+        type: "p",
+        text: "Kedua, hitung ulang harga pokok dari sepuluh menu terlaris. Harga susu, kopi, dan gas ikut berubah selama setahun. Menu yang laris tetapi untungnya tipis paling cepat menggerus kas.",
+      },
+      {
+        type: "p",
+        text: "Ketiga, naikkan harga sedikit di menu yang tepat. Kenaikan Rp 2.000 di menu yang terjual 1.500 kali sebulan memberi Rp 3.000.000, selama jumlah pembeli tetap. Pilih menu yang tidak dijadikan patokan harga oleh pelanggan.",
+      },
+      {
+        type: "p",
+        text: "Keempat, kurangi bahan yang terbuang. Catat apa yang dibuang selama dua minggu, lalu kurangi pembelian atau ukuran porsi pada tiga bahan teratas.",
+      },
+      {
+        type: "h2",
+        text: "Kesalahan yang sering terjadi",
+      },
+      {
+        type: "list",
+        items: [
+          "Memakai UMK kota tempat tinggal, bukan kabupaten tempat kafe beroperasi",
+          "Menghitung gaji saja, lalu kaget saat iuran dan THR datang",
+          "Menaikkan semua harga dengan persentase yang sama",
+          "Memotong karyawan di jam ramai, sehingga antrean panjang dan penjualan ikut turun",
+          "Memakai pengecualian usaha kecil tanpa mengecek skala usaha dan tanpa kesepakatan tertulis",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Yang perlu dilakukan minggu ini",
+      },
+      {
+        type: "list",
+        items: [
+          "Catat UMK kabupaten Anda dan upah setiap karyawan saat ini",
+          "Cek skala usaha di NIB jika ingin memakai aturan usaha mikro dan kecil",
+          "Hitung biaya penuh per orang, termasuk iuran dan THR",
+          "Susun jadwal Januari berdasarkan jam ramai, bukan kebiasaan",
+          "Hitung ulang harga pokok sepuluh menu terlaris",
+        ],
+      },
+      {
+        type: "p",
+        text: "Template jadwal shift di bawah ini menghitung jam dan biaya karyawan untuk empat minggu. Template laporan keuangan menunjukkan apakah gaji masih sebanding dengan penjualan. Keduanya file Excel gratis dan bisa diunduh tanpa akun.",
+      },
+    ],
+  },
+  {
     slug: "tanya-claude-soal-kasir-anda",
     locale: "id",
     title: "Tanya Claude soal Kasir Anda: 12 Pertanyaan Berguna untuk Kafe dan Restoran",
@@ -20,7 +186,10 @@ export const idPosts: BlogPost[] = [
         type: "p",
         text: "Asisten AI yang terhubung ke kasir mengubah urutan kerja itu. Anda bertanya dengan bahasa sehari-hari, dan asisten membaca jawabannya dari data Anda sendiri. Panduan ini memuat dua belas pertanyaan yang berguna, menjelaskan seperti apa jawaban yang baik, dan jujur soal bagian mana yang tetap perlu Anda periksa sendiri. Panduan ini mengandaikan kasir Anda menyediakan koneksi seperti itu; konektor Claude di Epidom adalah salah satunya, dan masih berstatus Beta.",
       },
-      { type: "h2", text: "Pertama, apa yang bisa dan tidak bisa dilakukan asisten yang terhubung" },
+      {
+        type: "h2",
+        text: "Pertama, apa yang bisa dan tidak bisa dilakukan asisten yang terhubung",
+      },
       {
         type: "p",
         text: "Terhubung bukan berarti memegang kendali. Asisten hanya bisa menjangkau apa yang diizinkan akun Anda, dan di Epidom Anda memilih apakah ia hanya boleh membaca atau juga boleh mengubah. Menerima pembayaran, refund, kasir, dan absen sengaja tetap berada di dalam aplikasi kasir. Anggap asisten seperti rekan kerja yang cekatan dan bisa membuka laporan Anda, bukan manajer yang memegang kunci.",
@@ -168,7 +337,7 @@ export const idPosts: BlogPost[] = [
       },
       {
         type: "quote",
-        text: "Tujuannya bukan \"ngalahin\" GoFood atau GrabFood. Tujuannya biar nggak 100% bergantung ke mereka buat pelanggan yang udah kenal kamu.",
+        text: 'Tujuannya bukan "ngalahin" GoFood atau GrabFood. Tujuannya biar nggak 100% bergantung ke mereka buat pelanggan yang udah kenal kamu.',
       },
       { type: "h2", text: "Langkah praktis, urut dari yang paling gampang" },
       {
