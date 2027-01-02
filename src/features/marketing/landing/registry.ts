@@ -35,6 +35,18 @@ export const LANDING_GROUPS = {
     en: "delivery-app-commission-calculator",
     th: "delivery-app-commission-calculator-th",
   },
+  "menu-engineering": {
+    fr: "menu-engineering-restaurant",
+    en: "menu-engineering-calculator",
+    id: "menu-engineering-cafe",
+    th: "menu-engineering-calculator-th",
+  },
+  "break-even": {
+    fr: "seuil-de-rentabilite-restaurant",
+    en: "restaurant-break-even-calculator",
+    id: "kalkulator-bep",
+    th: "restaurant-break-even-calculator-th",
+  },
   "recipe-costing-template": {
     fr: "fiche-technique-cuisine-excel",
     en: "recipe-costing-template",
@@ -204,6 +216,14 @@ export function landingAlternates(group: LandingGroup): Partial<Record<Locale, s
  * so the site-wide footer doesn't ship every page's prose to the browser.
  */
 export const LANDING_LABELS: Record<string, string> = {
+  "menu-engineering-restaurant": "Menu engineering",
+  "menu-engineering-calculator": "Menu engineering calculator",
+  "menu-engineering-cafe": "Kalkulator menu engineering",
+  "menu-engineering-calculator-th": "เครื่องคำนวณ Menu Engineering",
+  "seuil-de-rentabilite-restaurant": "Seuil de rentabilité",
+  "restaurant-break-even-calculator": "Break-even calculator",
+  "kalkulator-bep": "Kalkulator BEP",
+  "restaurant-break-even-calculator-th": "คำนวณจุดคุ้มทุน",
   "fiche-technique-cuisine-excel": "Fiche technique cuisine (Excel)",
   "recipe-costing-template": "Recipe costing template",
   "template-hpp-excel": "Template HPP Excel",
@@ -318,6 +338,8 @@ export const LANDING_LABELS: Record<string, string> = {
 const FEATURE_FOR: Partial<Record<LandingGroup, LandingGroup>> = {
   "recipe-cost": "stock-recipes",
   commission: "online-ordering",
+  "menu-engineering": "stock-recipes",
+  "break-even": "pos-price",
   "recipe-costing-template": "stock-recipes",
   "stock-count": "stock-recipes",
   "allergen-chart": "qr-menu",

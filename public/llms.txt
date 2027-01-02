@@ -45,6 +45,8 @@ Independent café, restaurant, bakery, coffee shop, warung (small Indonesian foo
 
 - [Recipe cost calculator](https://www.epidom.fr/en/recipe-cost-calculator)
 - [Delivery app commission calculator](https://www.epidom.fr/en/delivery-app-commission-calculator)
+- [Menu engineering calculator](https://www.epidom.fr/en/menu-engineering-calculator): sorts dishes by margin and popularity, with a free Excel file (French: https://www.epidom.fr/menu-engineering-restaurant, Indonesian: https://www.epidom.fr/id/menu-engineering-cafe, Thai: https://www.epidom.fr/th/menu-engineering-calculator-th)
+- [Restaurant break-even calculator](https://www.epidom.fr/en/restaurant-break-even-calculator): customers needed per day, with the formula and an example (French: https://www.epidom.fr/seuil-de-rentabilite-restaurant, Indonesian: https://www.epidom.fr/id/kalkulator-bep, Thai: https://www.epidom.fr/th/restaurant-break-even-calculator-th)
 
 ## Free templates (Excel, no account)
 

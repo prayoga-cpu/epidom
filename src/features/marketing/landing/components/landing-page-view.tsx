@@ -8,6 +8,10 @@ import { usePosTrialHref } from "@/features/marketing/home/lib/use-pos-trial-hre
 import { trackEvent } from "@/lib/analytics";
 import { getLocalizedPath } from "@/lib/i18n-routing";
 import type { LandingBlock, LandingCta, LandingPage, TemplatePicture } from "../types";
+import type { FreeLimit } from "../content/free-limits";
+import { BreakEvenCalculator } from "./break-even-calculator";
+import { FreeLimits } from "./free-limits";
+import { MenuEngineeringTool } from "./menu-engineering-tool";
 import { RecipeCostCalculator } from "./recipe-cost-calculator";
 import { TemplateDownload } from "./template-download";
 
@@ -223,6 +227,18 @@ function Tool({ page, pictures }: { page: LandingPage; pictures?: TemplatePictur
         </div>
       </section>
     );
+  if (page.tool === "menu-engineering" || page.tool === "break-even")
+    return (
+      <section className="epi-section" style={{ paddingTop: 8, paddingBottom: 16 }}>
+        <div className="epi-container" style={{ maxWidth: 820 }}>
+          {page.tool === "break-even" ? (
+            <BreakEvenCalculator slug={page.slug} />
+          ) : (
+            <MenuEngineeringTool slug={page.slug} file={`/templates/${page.slug}.xlsx`} />
+          )}
+        </div>
+      </section>
+    );
   return null;
 }
 
@@ -236,10 +252,13 @@ export function LandingPageView({
   page,
   related,
   pictures,
+  limits = [],
 }: {
   page: LandingPage;
   related: Array<{ href: string; label: string }>;
   pictures?: TemplatePicture[];
+  /** What the free file or tool cannot do; empty on pages without one. */
+  limits?: FreeLimit[];
 }) {
   const { t, formatDateOnly } = useI18n();
   const ctaHref = useCtaHref(page.cta.target);
@@ -252,6 +271,8 @@ export function LandingPageView({
   // The tool renders between the article's first section and the rest.
   const toolAt = page.tool ? page.blocks.findIndex((b) => b.type === "tool") : -1;
   const before = toolAt >= 0 ? page.blocks.slice(0, toolAt) : page.blocks;
+  // A page that opens on its tool or file needs no button before it.
+  const toolFirst = toolAt === 0;
   const after = toolAt >= 0 ? page.blocks.slice(toolAt + 1) : [];
 
   const ctaButton = (where: string) => (
@@ -301,7 +322,7 @@ export function LandingPageView({
             >
               {page.lede}
             </p>
-            {page.tool !== "template" && <div style={{ marginTop: 28 }}>{ctaButton("hero")}</div>}
+            {!toolFirst && <div style={{ marginTop: 28 }}>{ctaButton("hero")}</div>}
           </div>
         </header>
 
@@ -319,6 +340,11 @@ export function LandingPageView({
         )}
 
         {toolAt >= 0 && <Tool page={page} pictures={pictures} />}
+        <FreeLimits
+          slug={page.slug}
+          limits={limits}
+          cta={{ href: ctaHref, label: page.cta.button }}
+        />
 
         {after.length > 0 && (
           <div className="epi-section" style={{ paddingTop: 24 }}>

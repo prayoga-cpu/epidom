@@ -1,5 +1,13 @@
 # STATUS.md
 
+## 3.62.0 — Free tools, their limits and the next step (2027-01-02)
+
+- [x] **8 landing pages** in 2 groups (`menu-engineering`, `break-even`) × fr/en/id/th; demand checked with Google suggestions in each language first
+- [x] **`FreeLimits` block** under every tool and template (`content/free-limits.ts`): each line is a feature listed on the pricing page. `opening-rules` has none on purpose: Epidom does not handle permits
+- [x] Events: `tool_use`, `tool_limit`, and `cta_click` with the label `landing_<slug>_limits_main|contact`
+- [x] The four workbooks recalculated with HyperFormula: 1,956 formulas, 0 problems
+- [ ] **Owner**: open one file in Excel itself; request indexing for the new pages
+
 ## 3.61.0 — Start-of-2027 articles (2026-12-31)
 
 - [x] **3 blog posts**: `1er-janvier-2027-ce-qui-change-restaurant` (fr), `umk-bali-2027-biaya-karyawan-cafe` (id), `bali-minimum-wage-2027-cafe-restaurant` (en)

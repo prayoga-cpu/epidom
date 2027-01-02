@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Builds the free kitchen templates of the search landing pages: thirteen Excel
+"""Builds the free kitchen templates of the search landing pages: fourteen Excel
 workbooks (recipe costing, fridge temperatures, cleaning plan, stock count,
 opening budget, allergen chart, staff roster, opening and closing checklist,
 profit and loss, drink costing, permit tracker, menu, price labels) and five printable
@@ -1234,6 +1234,66 @@ def labels(l):
     preview(slug, file, [n_p, n_l, HELP[l]], n_p, head, [[d[0], money(d[1], l), d[2], str(d[3]), money(perkg(d), l), d[4]] for d in X], f"{slug}.pdf")
 
 
+# ── 14. Menu engineering ────────────────────────────────────────────────────
+# The file behind the online calculator, which stops at 8 dishes. Same rule as
+# landing/lib/menu-engineering.ts; the page has its own preview (the tool).
+MENU_ENG_SLUG = tr("menu-engineering-restaurant", "menu-engineering-calculator", "menu-engineering-cafe", "menu-engineering-calculator-th")
+
+
+def menu_engineering(l):
+    slug, n = MENU_ENG_SLUG[l], 40
+    tabs = tr(["Plats", "Desserts", "Boissons"], ["Mains", "Desserts", "Drinks"], ["Minuman", "Makanan", "Camilan"], ["อาหารจานหลัก", "ของหวาน", "เครื่องดื่ม"])[l]
+    ex = tr([("Burger maison", 15.5, 5.2, 310), ("Entrecôte frites", 24, 11.2, 180), ("Pâtes fraîches", 13, 2.9, 250), ("Salade César", 13.5, 3.9, 90), ("Poisson du jour", 21, 8.2, 70)],
+            [("Smashed avocado", 19, 5.2, 310), ("Eggs benedict", 22, 7.4, 240), ("Chicken burger", 21, 8.1, 180), ("Grain salad", 18, 4.6, 70), ("Fish of the day", 29, 14.5, 60)],
+            [("Es kopi susu", 22000, 7500, 620), ("Cappuccino", 28000, 8500, 240), ("Americano", 20000, 4500, 210), ("Matcha latte", 32000, 13000, 90), ("Cokelat dingin", 28000, 12500, 60)],
+            [("ผัดกะเพราไก่", 80, 28, 520), ("ผัดไทยกุ้งสด", 120, 48, 260), ("ต้มยำกุ้ง", 160, 70, 110), ("ข้าวผัดหมู", 75, 25, 90), ("แกงเขียวหวาน", 110, 42, 80)])[l]
+    star, horse, puzzle, weak = tr(("Étoile", "Vache à lait", "Énigme", "Poids mort"), ("Star", "Workhorse", "Puzzle", "Weak dish"), ("Bintang", "Kuda beban", "Teka-teki", "Lemah"), ("ดาวเด่น", "ม้างาน", "ปริศนา", "เมนูอ่อน"))[l]
+    heads = tr(["Plat", "Prix hors taxe", "Coût des ingrédients", "Nombre vendu", "Marge par plat", "Part des ventes", "Marge totale", "Groupe"],
+               ["Dish", "Price excl. tax", "Ingredient cost", "Number sold", "Margin per dish", "Share of sales", "Total margin", "Group"],
+               ["Menu", "Harga sebelum pajak", "HPP bahan", "Jumlah terjual", "Margin per menu", "Porsi penjualan", "Total margin", "Kelompok"],
+               ["เมนู", "ราคาก่อนภาษี", "ต้นทุนวัตถุดิบ", "จำนวนที่ขายได้", "กำไรต่อจาน", "สัดส่วนยอดขาย", "กำไรรวม", "กลุ่ม"])[l]
+    side = tr(["Règle de popularité", "Plats comptés", "Se vend bien à partir de", "Marge moyenne"], ["Popularity rule", "Dishes counted", "Popular from", "Average margin"],
+              ["Aturan laris", "Menu dihitung", "Laris mulai", "Margin rata-rata"], ["เกณฑ์ขายดี", "จำนวนเมนูที่นับ", "ขายดีตั้งแต่", "กำไรเฉลี่ย"])[l]
+    title = tr("Menu engineering", "Menu engineering", "Menu engineering", "Menu Engineering")[l]
+    hint = tr("Une famille de plats par feuille, sur un mois. Renommez les feuilles si besoin.", "One category per sheet, for one month. Rename the sheets if you like.", "Satu kategori per sheet, untuk satu bulan. Nama sheet boleh diganti.", "หนึ่งหมวดต่อหนึ่งชีต ใช้ยอดขายหนึ่งเดือน เปลี่ยนชื่อชีตได้")[l]
+    a, b = FIRST, FIRST + n - 1
+    sheets = []
+    for t, tab in enumerate(tabs):
+        data = ex if t == 0 else []
+        s = Sheet(tab, f"{title} · {tab}", hint, [30, 13, 13, 13, 13, 13, 15, 16, 3, 26, 13])
+        s.head(heads)
+        sold = sum(x[3] for x in data)
+        avg = sum((x[1] - x[2]) * x[3] for x in data) / sold if sold else 0
+        cut = 0.7 / len(data) if data else 0
+        for i in range(n):
+            r = a + i
+            d = data[i] if i < len(data) else (None,) * 4
+            for c, v, st in zip("ABCD", d, ("text", "money", "money", "num")):
+                s.put(f"{c}{r}", v, st)
+            m = d[1] - d[2] if d[0] else ""
+            sh = d[3] / sold if d[0] else ""
+            grp = "" if not d[0] else (star if m >= avg else horse) if sh >= cut else (puzzle if m >= avg else weak)
+            ok = f"OR(B{r}=\"\",C{r}=\"\")"
+            s.put(f"E{r}", m, "cmoney", f'IF({ok},"",B{r}-C{r})')
+            s.put(f"F{r}", sh, "cpct", f'IF(OR(E{r}="",SUM($D${a}:$D${b})=0),"",D{r}/SUM($D${a}:$D${b}))')
+            s.put(f"G{r}", m * d[3] if d[0] else "", "cmoney", f'IF(E{r}="","",E{r}*D{r})')
+            s.put(f"H{r}", grp, "ctext", f'IF(F{r}="","",IF(F{r}>=$K$6,IF(E{r}>=$K$7,"{star}","{horse}"),IF(E{r}>=$K$7,"{puzzle}","{weak}")))')
+        for i, name in enumerate(side):
+            s.put(f"J{4 + i}", name, "ctext")
+        s.put("K4", 0.7, "pct")
+        s.put("K5", len(data), "cnum", f"COUNT(E{a}:E{b})")
+        s.put("K6", cut, "cpct", "IF(K5=0,0,K4/K5)")
+        s.put("K7", avg, "cmoney", f"IF(SUM(D{a}:D{b})=0,0,SUM(G{a}:G{b})/SUM(D{a}:D{b}))")
+        s.colour(f"H{a}:H{b}", f'H{a}="{star}"', GREEN)
+        s.colour(f"H{a}:H{b}", f'H{a}="{weak}"', RED)
+        sheets.append(s)
+    lines = tr(["Une feuille par famille : comparez les plats entre eux, et les boissons entre elles.", "Tapez le prix hors taxe, le coût des ingrédients et le nombre vendu sur un mois normal.", "Un plat se vend bien s'il atteint 70 % d'une part égale des ventes. Vous pouvez changer ce seuil en K4.", "Étoile : ne touchez à rien. Vache à lait : prix ou coût à revoir. Énigme : à mettre en avant. Poids mort : à retirer, sauf bonne raison.", "Changez une seule chose, puis refaites le tableau un mois plus tard."],
+               ["One sheet per category: compare mains with mains and drinks with drinks.", "Type the price excluding tax, the ingredient cost and the number sold in a normal month.", "A dish is popular when it reaches 70% of an equal share of sales. You can change that rule in K4.", "Star: leave it alone. Workhorse: review the price or the cost. Puzzle: promote it. Weak dish: take it off unless there is a good reason.", "Change one thing, then fill in the sheet again a month later."],
+               ["Satu sheet per kategori: bandingkan minuman dengan minuman, makanan dengan makanan.", "Isi harga sebelum pajak, HPP bahan, dan jumlah terjual di bulan biasa.", "Menu disebut laris kalau mencapai 70% dari bagian rata penjualan. Aturan ini bisa diubah di K4.", "Bintang: biarkan. Kuda beban: tinjau harga atau HPP. Teka-teki: promosikan. Lemah: hapus kecuali ada alasan kuat.", "Ubah satu hal saja, lalu isi lagi bulan depan."],
+               ["หนึ่งชีตต่อหนึ่งหมวด เทียบอาหารกับอาหาร เครื่องดื่มกับเครื่องดื่ม", "กรอกราคาก่อนภาษี ต้นทุนวัตถุดิบ และจำนวนที่ขายได้ในเดือนปกติ", "เมนูขายดีคือทำได้อย่างน้อย 70% ของส่วนแบ่งที่เท่ากัน เปลี่ยนเกณฑ์ได้ที่ K4", "ดาวเด่น: ไม่ต้องเปลี่ยน ม้างาน: ดูราคาหรือต้นทุน ปริศนา: ช่วยโปรโมต เมนูอ่อน: เอาออกถ้าไม่มีเหตุผลดี", "เปลี่ยนทีละอย่าง แล้วกรอกใหม่เดือนถัดไป"])[l]
+    save(f"{slug}.xlsx", sheets + [help_sheet(l, lines, slug)])
+
+
 def page_html(l, title, sub, body, slug):
     foot = f"{MADE[l]} epidom.fr{PREFIX[l]}/{slug}"
     return f"""<!doctype html><html lang="{l}"><meta charset="utf-8"><title>{html.escape(title)}</title><style>
@@ -1301,7 +1361,7 @@ if __name__ == "__main__":
         sys.exit()
     os.makedirs(OUT, exist_ok=True)
     for lang in LANGS:
-        for build in (costing, temperatures, cleaning, stock, opening, allergens, roster, checklist, pnl, drinks, rules, menu, labels):
+        for build in (costing, temperatures, cleaning, stock, opening, allergens, roster, checklist, pnl, drinks, rules, menu, labels, menu_engineering):
             build(lang)
     with open(PREVIEW, "w") as fh:
         json.dump(previews, fh, ensure_ascii=False, indent=2)

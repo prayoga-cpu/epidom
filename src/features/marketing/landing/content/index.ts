@@ -1,6 +1,7 @@
 import type { Locale } from "@/components/lang/i18n-provider";
 import type { LandingPage } from "../types";
 import { bakeryPages } from "./bakery";
+import { breakEvenPages } from "./break-even";
 import { cafePages } from "./cafe";
 import { cleaningSchedulePages } from "./cleaning-schedule";
 import { claudeConnectorPages } from "./claude-connector";
@@ -15,6 +16,7 @@ import { openingChecklistPages } from "./opening-checklist";
 import { profitLossPages } from "./profit-loss";
 import { drinkCostingPages } from "./drink-costing";
 import { openingRulesPages } from "./opening-rules";
+import { menuEngineeringPages } from "./menu-engineering";
 import { menuTemplatePages } from "./menu-template";
 import { priceLabelPages } from "./price-labels";
 import { bestPosPages } from "./best-pos";
@@ -38,6 +40,8 @@ import { temperatureLogPages } from "./temperature-log";
 export const LANDING_PAGES: readonly LandingPage[] = [
   ...recipeCostPages,
   ...commissionPages,
+  ...menuEngineeringPages,
+  ...breakEvenPages,
   ...recipeCostingTemplatePages,
   ...temperatureLogPages,
   ...cleaningSchedulePages,

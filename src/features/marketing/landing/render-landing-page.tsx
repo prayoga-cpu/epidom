@@ -11,6 +11,7 @@ import { getLocalizedPath } from "@/lib/i18n-routing";
 import { BREADCRUMB_LABELS } from "@/lib/seo";
 import { LandingPageView } from "./components/landing-page-view";
 import { getLandingPage } from "./content";
+import { freeLimits } from "./content/free-limits";
 import { templatePictures } from "./content/template-images";
 import { buildLandingMetadata, landingUrl } from "./metadata";
 import { relatedLandingLinks } from "./registry";
@@ -98,7 +99,12 @@ export function LandingRoute({ slug, locale }: { slug: string; locale: Locale })
           { name: page.h1, url: landingUrl(page.slug, page.locale) },
         ]}
       />
-      <LandingPageView page={page} related={related} pictures={pictures} />
+      <LandingPageView
+        page={page}
+        related={related}
+        pictures={pictures}
+        limits={page.tool ? freeLimits(page.group, page.locale) : []}
+      />
     </>
   );
 }

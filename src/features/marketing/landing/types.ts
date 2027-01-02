@@ -11,7 +11,12 @@ import type { Locale } from "@/components/lang/i18n-provider";
 export type LandingKind = "tool" | "vertical" | "feature";
 
 /** The interactive tool a `{ type: "tool" }` block renders. */
-export type LandingTool = "recipe-cost" | "commission" | "template";
+export type LandingTool =
+  | "recipe-cost"
+  | "commission"
+  | "menu-engineering"
+  | "break-even"
+  | "template";
 
 /**
  * A free file the page gives away, with the preview it shows. Written by

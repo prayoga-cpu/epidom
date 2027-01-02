@@ -9,6 +9,13 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.62.0] - 2027-01-02 · feat
+
+- **Two new free calculators in four languages.** Menu engineering sorts your dishes by margin and by sales, and says which to keep, reprice, promote or remove. Break-even tells you how many customers a day you need before you make money. Nothing you type is sent or saved
+- **A free Excel file goes with the first one:** 40 dishes per category and three categories, where the online version stops at eight dishes
+- **Every free template and calculator now says what it cannot do**, next to what Epidom does instead and the plan that includes it, with a button to the plans and a link to write to us. Before, the only button was at the bottom of the page
+- **On phones**, the new tools use compact rows, 16 px boxes that do not make an iPhone zoom, and nothing scrolls sideways
+
 ## [3.61.0] - 2026-12-31 · feat
 
 - **Three articles for the start of 2027.** In French, what changes on 1 January for a restaurant, café or bakery: the end of the simplified VAT scheme, the new activity code and the meal-voucher reform, with a list for January. In Indonesian and English, the 2027 minimum wage in Bali area by area, who has to pay it, and what one employee really costs a café
