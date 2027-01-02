@@ -16,6 +16,8 @@ export type LandingTool =
   | "commission"
   | "menu-engineering"
   | "break-even"
+  | "recipe-scaler"
+  | "tip-split"
   | "template";
 
 /**

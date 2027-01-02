@@ -9,6 +9,13 @@ page, the in-app changelog, and the dashboard "What's new" notification.
 Format: `## [version] - YYYY-MM-DD · tag` where `tag` ∈ `feat | fix | infra | ux`.
 Bump the version in `package.json` and `src/lib/version.ts` with every release.
 
+## [3.63.0] - 2027-01-02 · feat
+
+- **Scale a recipe** to more or fewer portions, or to a total dough weight. Every quantity follows, each ingredient shows as a percentage of the flour, and one button copies the list for the kitchen. Free, in four languages
+- **Share tips or a service charge** by hours and points. The shares add up to the exact amount, and you can print a sheet for the team to sign. The Indonesian page follows the official hotel rule (3%, 2% and 95%), and the French and English pages say who may take part, from the legal texts
+- **Both say where they stop:** twelve ingredients or twelve people, then a free Excel file, then what Epidom does instead and the plan that includes it
+- **On phones**, compact rows, 16 px boxes and nothing that scrolls sideways
+
 ## [3.62.0] - 2027-01-02 · feat
 
 - **Two new free calculators in four languages.** Menu engineering sorts your dishes by margin and by sales, and says which to keep, reprice, promote or remove. Break-even tells you how many customers a day you need before you make money. Nothing you type is sent or saved

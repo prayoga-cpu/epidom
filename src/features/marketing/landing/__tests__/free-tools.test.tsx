@@ -18,6 +18,8 @@ import { freeLimits } from "../content/free-limits";
 import { computeBreakEven } from "../lib/break-even";
 import { analyseMenu, DISH_LIMIT } from "../lib/menu-engineering";
 import { parseAmount } from "../lib/parse-amount";
+import { SCALER_LIMIT, scaleRecipe, toGrams } from "../lib/recipe-scaler";
+import { splitTips, TEAM_LIMIT } from "../lib/tip-split";
 
 const open = (slug: string) => {
   const page = getLandingPage(slug)!;
@@ -100,6 +102,96 @@ describe("computeBreakEven", () => {
     const base = { fixedCosts: 100, averageSpend: 10, openDays: 20, customersPerDay: 0 };
     expect(computeBreakEven({ ...base, variableShare: 1 })).toBeNull();
     expect(computeBreakEven({ ...base, variableShare: 0.5 })?.result).toBeNull();
+  });
+});
+
+describe("scaleRecipe", () => {
+  const dough = [
+    { quantity: 1000, unit: "g", flour: true },
+    { quantity: 680, unit: "g", flour: false },
+    { quantity: 20, unit: "g", flour: false },
+    { quantity: 10, unit: "g", flour: false },
+  ];
+  it("matches the French page's worked example, by portions and by weight", () => {
+    const r = scaleRecipe(dough, { by: "portions", makes: 4, wanted: 14 })!;
+    expect(r.rows.map((x) => x.quantity)).toEqual([3500, 2380, 70, 35]);
+    expect(r.rows.map((x) => x.share)).toEqual([1, 0.68, 0.02, 0.01]);
+    expect(r.grams).toBe(5985);
+    expect(Math.round(scaleRecipe(dough, { by: "weight", grams: 5000 })!.rows[0]!.quantity)).toBe(
+      2924
+    );
+  });
+  it("leaves pieces out of the weight, and says so", () => {
+    const r = scaleRecipe([...dough, { quantity: 3, unit: "pcs", flour: false }], {
+      by: "portions",
+      makes: 1,
+      wanted: 2,
+    })!;
+    expect([r.rows[4]!.quantity, r.rows[4]!.share, r.grams, r.unweighed]).toEqual([
+      6,
+      null,
+      3420,
+      1,
+    ]);
+    expect([toGrams(2, "KG"), toGrams(1, "มล."), toGrams(1, "cups")]).toEqual([2000, 1, null]);
+    expect(scaleRecipe(dough, { by: "portions", makes: 0, wanted: 5 })).toBeNull();
+  });
+});
+
+describe("splitTips", () => {
+  it("adds up to the pool exactly, and matches the pages' examples", () => {
+    const fr = splitTips(
+      [35, 28, 20, 12].map((hours, i) => ({ hours, points: i === 3 ? 0.5 : 1 })),
+      { amount: 640, setAside: 0, equal: 0, unit: 0.01 }
+    )!;
+    expect(fr.shares).toEqual([251.68, 201.35, 143.82, 43.15]);
+    const id = splitTips(
+      [176, 176, 160, 88].map((hours, i) => ({ hours, points: i === 0 ? 1.5 : 1 })),
+      { amount: 12_000_000, setAside: 0.05, equal: 0.5, unit: 1 }
+    )!;
+    expect(id.setAside).toBe(600_000);
+    expect(id.shares).toEqual([3_612_209, 2_883_140, 2_750_581, 2_154_070]);
+    for (let amount = 1; amount < 400; amount += 7.13) {
+      const r = splitTips(
+        [7, 11, 13, 0, 5].map((hours) => ({ hours, points: 1 })),
+        { amount, setAside: 0, equal: 0.3, unit: 0.01 }
+      )!;
+      expect(r.shares.reduce((a, b) => a + b, 0)).toBeCloseTo(r.shared, 6);
+      expect(r.shares[3]).toBe(0);
+    }
+  });
+  it("needs an amount and somebody's hours", () => {
+    const pool = { amount: 0, setAside: 0, equal: 0, unit: 1 };
+    expect(splitTips([{ hours: 5, points: 1 }], pool)).toBeNull();
+    expect(splitTips([{ hours: 0, points: 1 }], { ...pool, amount: 50 })).toBeNull();
+  });
+});
+
+describe("the recipe scaler and tip pages", () => {
+  it("scales the example, then stops at its limit with the costing file", () => {
+    open("recipe-scaler");
+    expect(screen.getByText("3,500 g")).toBeInTheDocument();
+    const add = screen.getByRole("button", { name: "Add an ingredient" });
+    for (let i = 5; i < SCALER_LIMIT; i++) fireEvent.click(add);
+    expect(add).toBeDisabled();
+    expect(within(screen.getByRole("status")).getByRole("link")).toHaveAttribute(
+      "href",
+      "/templates/recipe-costing-template.xlsx"
+    );
+  });
+  it("shares the example, offers the roster file at the limit, and has no deduction outside Indonesia", () => {
+    const { unmount } = open("tip-split-calculator");
+    expect(screen.getByText("$417.69")).toBeInTheDocument();
+    expect(screen.queryByText("Set aside first, %")).toBeNull();
+    const add = screen.getByRole("button", { name: "Add a person" });
+    for (let i = 4; i < TEAM_LIMIT; i++) fireEvent.click(add);
+    expect(within(screen.getByRole("status")).getByRole("link")).toHaveAttribute(
+      "href",
+      "/templates/restaurant-roster-template.xlsx"
+    );
+    unmount();
+    open("kalkulator-service-charge");
+    expect(screen.getByRole("textbox", { name: "Disisihkan dulu, %" })).toHaveValue("5");
   });
 });
 

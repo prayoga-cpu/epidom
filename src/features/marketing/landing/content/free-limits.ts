@@ -263,6 +263,41 @@ const ROWS = {
     ],
     th: ["เทียบแผนกับสิ่งที่เกิดขึ้นจริง", "ยอดขายและค่าใช้จ่ายจริงของคุณ วันต่อวัน"],
   },
+  batch: {
+    plan: "Operations",
+    en: [
+      "Take the ingredients out of stock when you cook the batch",
+      "Log a production batch: its ingredients leave the stock",
+    ],
+    fr: [
+      "Retirer les ingrédients du stock quand vous produisez",
+      "Notez une production\u00a0: ses ingrédients sortent du stock",
+    ],
+    id: [
+      "Mengurangi stok bahan saat Anda memproduksi",
+      "Catat satu produksi: bahannya langsung berkurang dari stok",
+    ],
+    th: ["ตัดสต็อกวัตถุดิบเมื่อผลิต", "บันทึกการผลิตหนึ่งครั้ง วัตถุดิบจะถูกตัดจากสต็อก"],
+  },
+  serviceTotal: {
+    plan: "Operations",
+    en: [
+      "Add up the month's service charge: you type it in",
+      "The finance report shows the service charge billed over the period",
+    ],
+    fr: [
+      "Additionner le service du mois\u00a0: vous le tapez",
+      "Le rapport financier affiche le service facturé sur la période",
+    ],
+    id: [
+      "Menjumlahkan service charge sebulan: Anda mengetiknya",
+      "Laporan keuangan menampilkan service charge yang ditagih selama periode itu",
+    ],
+    th: [
+      "รวมเซอร์วิสชาร์จทั้งเดือนให้ คุณต้องพิมพ์เอง",
+      "รายงานการเงินแสดงเซอร์วิสชาร์จที่เรียกเก็บในช่วงนั้น",
+    ],
+  },
 } as const satisfies Record<string, Row>;
 
 const BY_GROUP: Partial<Record<LandingGroup, ReadonlyArray<keyof typeof ROWS>>> = {
@@ -282,6 +317,8 @@ const BY_GROUP: Partial<Record<LandingGroup, ReadonlyArray<keyof typeof ROWS>>> 
   "price-labels": ["priceTill", "menuLive", "salesCount"],
   "menu-engineering": ["salesCount", "priceFollow", "multi"],
   "break-even": ["startData", "channel", "multi"],
+  "recipe-scaler": ["batch", "priceFollow", "stockSale"],
+  "tip-split": ["clock", "serviceTotal", "rosterShare"],
 };
 
 export function freeLimits(group: LandingGroup, locale: Locale): FreeLimit[] {

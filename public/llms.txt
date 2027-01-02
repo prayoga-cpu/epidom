@@ -47,6 +47,8 @@ Independent café, restaurant, bakery, coffee shop, warung (small Indonesian foo
 - [Delivery app commission calculator](https://www.epidom.fr/en/delivery-app-commission-calculator)
 - [Menu engineering calculator](https://www.epidom.fr/en/menu-engineering-calculator): sorts dishes by margin and popularity, with a free Excel file (French: https://www.epidom.fr/menu-engineering-restaurant, Indonesian: https://www.epidom.fr/id/menu-engineering-cafe, Thai: https://www.epidom.fr/th/menu-engineering-calculator-th)
 - [Restaurant break-even calculator](https://www.epidom.fr/en/restaurant-break-even-calculator): customers needed per day, with the formula and an example (French: https://www.epidom.fr/seuil-de-rentabilite-restaurant, Indonesian: https://www.epidom.fr/id/kalkulator-bep, Thai: https://www.epidom.fr/th/restaurant-break-even-calculator-th)
+- [Recipe scaler with baker's percentages](https://www.epidom.fr/en/recipe-scaler): more or fewer portions, or a total dough weight (French: https://www.epidom.fr/convertisseur-quantite-recette, Indonesian: https://www.epidom.fr/id/kalkulator-resep, Thai: https://www.epidom.fr/th/recipe-scaler-th)
+- [Tip split calculator](https://www.epidom.fr/en/tip-split-calculator): shares a pool by hours and points, exact to the cent, with a sheet to sign and the US, UK and French rules (French: https://www.epidom.fr/calcul-repartition-pourboires, Indonesian with the 95% hotel rule: https://www.epidom.fr/id/kalkulator-service-charge, Thai: https://www.epidom.fr/th/tip-split-calculator-th)
 
 ## Free templates (Excel, no account)
 

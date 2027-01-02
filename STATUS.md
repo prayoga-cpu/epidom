@@ -1,5 +1,13 @@
 # STATUS.md
 
+## 3.63.0 — Recipe scaler and tip split (2027-01-02)
+
+- [x] **8 landing pages** in 2 groups (`recipe-scaler`, `tip-split`) × fr/en/id/th; demand checked with Google suggestions first
+- [x] **Legal texts read on 2027-01-02**: Code du travail L3244-1, R3244-1, R3244-2; 29 CFR 531.52, 531.54, 531.55; GOV.UK tips at work and the code of practice (revised 1 January 2027); Permenaker 7/2016 articles 2 to 5, 8, 9, 14, 15
+- [x] The "set aside" box exists on the Indonesian page only: the French, British and US rules quoted do not let the employer keep a part
+- [x] `printHtml` prints the sheet from a hidden frame; names typed are escaped, never sent
+- [ ] **Owner**: request indexing for the new pages
+
 ## 3.62.0 — Free tools, their limits and the next step (2027-01-02)
 
 - [x] **8 landing pages** in 2 groups (`menu-engineering`, `break-even`) × fr/en/id/th; demand checked with Google suggestions in each language first

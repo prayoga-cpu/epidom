@@ -24,6 +24,8 @@ import { posPricePages } from "./pos-price";
 import { qrMenuPages } from "./qr-menu";
 import { receiptPrinterPages } from "./receipt-printer";
 import { recipeCostPages } from "./recipe-cost";
+import { recipeScalerPages } from "./recipe-scaler";
+import { tipSplitPages } from "./tip-split";
 import { recipeCostingTemplatePages } from "./recipe-costing-template";
 import { restaurantPages } from "./restaurant";
 import { staffSchedulingPages } from "./staff-scheduling";
@@ -42,6 +44,8 @@ export const LANDING_PAGES: readonly LandingPage[] = [
   ...commissionPages,
   ...menuEngineeringPages,
   ...breakEvenPages,
+  ...recipeScalerPages,
+  ...tipSplitPages,
   ...recipeCostingTemplatePages,
   ...temperatureLogPages,
   ...cleaningSchedulePages,

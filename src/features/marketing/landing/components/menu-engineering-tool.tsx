@@ -1,12 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
 import { INTL_LOCALES, useI18n, type Locale } from "@/components/lang/i18n-provider";
 import { cn } from "@/lib/utils";
 import { analyseMenu, DISH_LIMIT, type DishClass } from "../lib/menu-engineering";
 import { parseAmount } from "../lib/parse-amount";
-import { TOOL_CARD, TOOL_CURRENCY, TOOL_INPUT, ToolLimit, useToolUse } from "./tool-ui";
+import {
+  RemoveButton,
+  TOOL_CARD,
+  TOOL_CURRENCY,
+  TOOL_INPUT,
+  ToolLimit,
+  useToolUse,
+} from "./tool-ui";
 
 type Row = { key: number; name: string; price: string; cost: string; sold: string };
 type Example = ReadonlyArray<readonly [name: string, price: string, cost: string, sold: string]>;
@@ -251,32 +258,5 @@ export function MenuEngineeringTool({ slug, file }: { slug: string; file: string
         </a>
       </p>
     </div>
-  );
-}
-
-function RemoveButton({
-  label,
-  disabled,
-  onClick,
-  className,
-}: {
-  label: string;
-  disabled: boolean;
-  onClick: () => void;
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      className={cn(
-        "text-epi-cream-50/60 hover:text-epi-cream-50 inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/10 disabled:opacity-30",
-        className
-      )}
-    >
-      <Trash2 className="size-4" aria-hidden="true" />
-    </button>
   );
 }

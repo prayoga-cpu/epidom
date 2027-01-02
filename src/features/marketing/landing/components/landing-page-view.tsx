@@ -13,7 +13,9 @@ import { BreakEvenCalculator } from "./break-even-calculator";
 import { FreeLimits } from "./free-limits";
 import { MenuEngineeringTool } from "./menu-engineering-tool";
 import { RecipeCostCalculator } from "./recipe-cost-calculator";
+import { RecipeScalerTool } from "./recipe-scaler-tool";
 import { TemplateDownload } from "./template-download";
+import { TipSplitTool } from "./tip-split-tool";
 
 const PROSE = {
   fontSize: 16,
@@ -214,6 +216,16 @@ function Block({ block, page }: { block: LandingBlock; page: LandingPage }) {
   }
 }
 
+/** Tools that share one narrow column. */
+const COMPACT_TOOLS = {
+  "menu-engineering": (slug: string) => (
+    <MenuEngineeringTool slug={slug} file={`/templates/${slug}.xlsx`} />
+  ),
+  "break-even": (slug: string) => <BreakEvenCalculator slug={slug} />,
+  "recipe-scaler": (slug: string) => <RecipeScalerTool slug={slug} />,
+  "tip-split": (slug: string) => <TipSplitTool slug={slug} />,
+};
+
 /** The page's interactive tool, in a container wider than the prose. */
 function Tool({ page, pictures }: { page: LandingPage; pictures?: TemplatePicture[] }) {
   if (page.tool === "commission") return <MarginCalculatorSection preset={null} />;
@@ -227,15 +239,12 @@ function Tool({ page, pictures }: { page: LandingPage; pictures?: TemplatePictur
         </div>
       </section>
     );
-  if (page.tool === "menu-engineering" || page.tool === "break-even")
+  const compact = COMPACT_TOOLS[page.tool as keyof typeof COMPACT_TOOLS];
+  if (compact)
     return (
       <section className="epi-section" style={{ paddingTop: 8, paddingBottom: 16 }}>
         <div className="epi-container" style={{ maxWidth: 820 }}>
-          {page.tool === "break-even" ? (
-            <BreakEvenCalculator slug={page.slug} />
-          ) : (
-            <MenuEngineeringTool slug={page.slug} file={`/templates/${page.slug}.xlsx`} />
-          )}
+          {compact(page.slug)}
         </div>
       </section>
     );

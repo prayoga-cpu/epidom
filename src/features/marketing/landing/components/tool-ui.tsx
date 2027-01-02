@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Trash2 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 import type { Locale } from "@/components/lang/i18n-provider";
 
 /** Pieces the free tools share: inputs, the first-use event, and the "that is the limit" note. */
@@ -61,5 +63,32 @@ export function ToolLimit({
         </a>
       </p>
     </div>
+  );
+}
+
+export function RemoveButton({
+  label,
+  disabled,
+  onClick,
+  className,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      className={cn(
+        "text-epi-cream-50/60 hover:text-epi-cream-50 inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/10 disabled:opacity-30",
+        className
+      )}
+    >
+      <Trash2 className="size-4" aria-hidden="true" />
+    </button>
   );
 }
